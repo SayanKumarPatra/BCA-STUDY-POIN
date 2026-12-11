@@ -8,6 +8,9 @@ import type { Order, OrderItem } from '../../src/types';
 
 export const ordersRouter = Router();
 
+const SAFE_IMAGE_MIMES = new Set(['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif']);
+const SAFE_IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif']);
+
 const screenshotStorage = multer.diskStorage({
   destination: (_req, _file, cb) => {
     if (!fs.existsSync(PUBLIC_UPLOADS_DIR)) {
@@ -16,7 +19,8 @@ const screenshotStorage = multer.diskStorage({
     cb(null, PUBLIC_UPLOADS_DIR);
   },
   filename: (_req, file, cb) => {
-    const ext = path.extname(file.originalname || '') || '.png';
+    const rawExt = path.extname(file.originalname || '').toLowerCase();
+    const ext = SAFE_IMAGE_EXTS.has(rawExt) ? rawExt : '.png';
     const safeName = `pay_${Date.now()}_${crypto.randomBytes(3).toString('hex')}${ext}`;
     cb(null, safeName);
   },
@@ -26,10 +30,11 @@ const uploadScreenshot = multer({
   storage: screenshotStorage,
   limits: { fileSize: 10 * 1024 * 1024 },
   fileFilter: (_req, file, cb) => {
-    if (file.mimetype.startsWith('image/')) {
+    const rawExt = path.extname(file.originalname || '').toLowerCase();
+    if (SAFE_IMAGE_MIMES.has(file.mimetype) && (!rawExt || SAFE_IMAGE_EXTS.has(rawExt))) {
       cb(null, true);
     } else {
-      cb(new Error('Only image screenshots are allowed.'));
+      cb(new Error('Only safe raster image screenshots (PNG, JPG, WEBP, GIF) are allowed.'));
     }
   },
 });
@@ -216,12 +221,25 @@ ordersRouter.post('/verify-payment', async (req, res) => {
       });
     }
 
+    // Validate screenshot URL scheme (allow only local /uploads, https URLs, or raster image data URIs)
+    let safeScreenshotUrl: string | undefined;
+    if (typeof paymentScreenshotUrl === 'string' && paymentScreenshotUrl.trim()) {
+      const candidate = paymentScreenshotUrl.trim();
+      if (
+        candidate.startsWith('/uploads/') ||
+        candidate.startsWith('https://') ||
+        /^data:image\/(png|jpeg|jpg|webp|gif);base64,[A-Za-z0-9+/=]+$/i.test(candidate)
+      ) {
+        safeScreenshotUrl = candidate;
+      }
+    }
+
     // Keep order status as pending verification until admin manually reviews and approves
     const submittedAt = new Date().toISOString();
     db.updateOrder(orderId, {
       paymentStatus: 'pending',
-      paymentReference: referenceId,
-      ...(paymentScreenshotUrl ? { paymentScreenshotUrl: String(paymentScreenshotUrl) } : {}),
+      paymentReference: String(referenceId).slice(0, 140),
+      ...(safeScreenshotUrl ? { paymentScreenshotUrl: safeScreenshotUrl } : {}),
     });
 
     // Grant purchases with status 'pending_approval' (Admin verification gate)

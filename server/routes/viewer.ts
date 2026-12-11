@@ -9,6 +9,16 @@ import type { ViewerSession } from '../../src/types';
 
 export const viewerRouter = Router();
 
+const RESOLVED_PDF_DIR = path.resolve(PDF_STORAGE_DIR);
+
+function resolveSafePdfPath(privateStoragePath: string): string | null {
+  const safeBase = path.basename(String(privateStoragePath || ''));
+  if (!safeBase || safeBase === '.' || safeBase === '..') return null;
+  const resolved = path.resolve(RESOLVED_PDF_DIR, safeBase);
+  if (!resolved.startsWith(RESOLVED_PDF_DIR + path.sep)) return null;
+  return resolved;
+}
+
 /**
  * POST /api/viewer/session
  * Validates purchase & strict Device Binding before issuing a short-lived viewer session token
@@ -65,19 +75,36 @@ viewerRouter.post('/session', async (req, res) => {
       };
     }
 
-    // 1. Check verified purchase and access approval status
+    // 1. Check verified purchase and access approval status (strictly enforced)
     let purchaseStatus = db.getPurchaseStatus(student.id, productId);
     if (purchaseStatus !== 'active') {
-      const studentOrders = db.getStudentOrders(student.id);
-      const isVerifiedInOrder = studentOrders.some(
-        (o) => o.paymentStatus === 'verified' && o.selectedProductIds.includes(productId)
+      const cleanEmail = (student.email || '').trim().toLowerCase();
+      const cleanMobile = (student.mobile || '').replace(/\D/g, '');
+      const studentOrders = db.getOrders().filter((o) => {
+        const oEmail = (o.studentEmail || '').trim().toLowerCase();
+        const oMobile = (o.studentMobile || '').replace(/\D/g, '');
+        return (
+          o.userId === student.id ||
+          o.userId === userId ||
+          (cleanEmail && oEmail === cleanEmail) ||
+          (cleanMobile.length >= 10 && oMobile === cleanMobile)
+        );
+      });
+      const verifiedOrder = studentOrders.find(
+        (o) =>
+          o.paymentStatus === 'verified' &&
+          (o.selectedProductIds.includes(productId) ||
+            (o.items || []).some((it) => it.productId === productId))
       );
-      if (isVerifiedInOrder) {
+      if (verifiedOrder) {
         purchaseStatus = 'active';
-        db.grantPurchases(student.id, studentOrders[0]?.orderId || 'ORD-VERIFIED', [productId], 'active');
+        db.grantPurchases(student.id, verifiedOrder.orderId || 'ORD-VERIFIED', [productId], 'active');
       } else {
         const hasPendingOrder = studentOrders.some(
-          (o) => o.paymentStatus === 'pending' && o.selectedProductIds.includes(productId)
+          (o) =>
+            o.paymentStatus === 'pending' &&
+            (o.selectedProductIds.includes(productId) ||
+              (o.items || []).some((it) => it.productId === productId))
         );
         if (hasPendingOrder) {
           return res.status(403).json({
@@ -86,6 +113,11 @@ viewerRouter.post('/session', async (req, res) => {
             message: 'আপনার পেমেন্ট ভেরিফিকেশন চলছে। অ্যাডমিন অ্যাক্সেস দিলেই এই বিষয়ের প্রশ্নপত্র দেখতে পাবেন।',
           });
         }
+        return res.status(403).json({
+          success: false,
+          error: 'ACCESS_DENIED',
+          message: 'এই বিষয়ের জন্য কোনো ভেরিফাইড ক্রয় রেকর্ড পাওয়া যায়নি।',
+        });
       }
     }
 
@@ -212,10 +244,10 @@ viewerRouter.get('/manifest', async (req, res) => {
       return res.status(404).json({ success: false, error: 'Product not found' });
     }
 
-    // Inspect actual physical PDF page count from private storage
-    const fullPath = path.join(PDF_STORAGE_DIR, path.basename(product.privateStoragePath));
+    // Inspect actual physical PDF page count from confined private storage
+    const fullPath = resolveSafePdfPath(product.privateStoragePath);
     let verifiedPageCount = product.pageCount || 1;
-    if (fs.existsSync(fullPath)) {
+    if (fullPath && fs.existsSync(fullPath)) {
       try {
         const actualCount = await pdfService.inspectPdfPageCount(fullPath);
         if (actualCount > 0) {
@@ -281,8 +313,8 @@ viewerRouter.get('/page', async (req, res) => {
       return res.status(404).json({ success: false, error: 'Document not found' });
     }
 
-    const fullPath = path.join(PDF_STORAGE_DIR, path.basename(product.privateStoragePath));
-    if (!fs.existsSync(fullPath)) {
+    const fullPath = resolveSafePdfPath(product.privateStoragePath);
+    if (!fullPath || !fs.existsSync(fullPath)) {
       return res.status(404).json({
         success: false,
         error: 'FILE_NOT_FOUND',
@@ -357,8 +389,8 @@ viewerRouter.get('/document', async (req, res) => {
       return res.status(404).json({ success: false, error: 'Document not found' });
     }
 
-    const fullPath = path.join(PDF_STORAGE_DIR, path.basename(product.privateStoragePath));
-    if (!fs.existsSync(fullPath)) {
+    const fullPath = resolveSafePdfPath(product.privateStoragePath);
+    if (!fullPath || !fs.existsSync(fullPath)) {
       return res.status(404).json({
         success: false,
         error: 'FILE_NOT_FOUND',

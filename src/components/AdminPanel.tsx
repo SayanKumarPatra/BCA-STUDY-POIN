@@ -968,6 +968,8 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
             <AdminDashboardView
               stats={effectiveStats}
               pendingOrders={pendingOrders}
+              recentOrders={orders.slice(0, 8)}
+              buyersCount={customers.filter((c) => c.purchasedSubjectCount > 0).length}
               dateRange={dateRange}
               customStartDate={customStartDate}
               customEndDate={customEndDate}

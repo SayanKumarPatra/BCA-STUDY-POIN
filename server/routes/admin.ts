@@ -35,6 +35,9 @@ const upload = multer({
   },
 });
 
+const SAFE_ADMIN_IMAGE_MIMES = new Set(['image/png', 'image/jpeg', 'image/jpg', 'image/webp', 'image/gif']);
+const SAFE_ADMIN_IMAGE_EXTS = new Set(['.png', '.jpg', '.jpeg', '.webp', '.gif']);
+
 // Configure multer for public image uploads (banners, product covers, QR codes)
 const imageStorage = multer.diskStorage({
   destination: (req, file, cb) => {
@@ -44,8 +47,10 @@ const imageStorage = multer.diskStorage({
     cb(null, PUBLIC_UPLOADS_DIR);
   },
   filename: (req, file, cb) => {
-    const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_');
-    cb(null, `img_${Date.now()}_${safeName}`);
+    const rawExt = path.extname(file.originalname || '').toLowerCase();
+    const ext = SAFE_ADMIN_IMAGE_EXTS.has(rawExt) ? rawExt : '.png';
+    const base = path.basename(file.originalname || 'image', rawExt).replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 48);
+    cb(null, `img_${Date.now()}_${base}${ext}`);
   },
 });
 
@@ -53,13 +58,11 @@ const imageUpload = multer({
   storage: imageStorage,
   limits: { fileSize: 10 * 1024 * 1024 }, // 10 MB
   fileFilter: (req, file, cb) => {
-    if (
-      file.mimetype.startsWith('image/') ||
-      /\.(png|jpe?g|webp|gif|svg)$/i.test(file.originalname)
-    ) {
+    const rawExt = path.extname(file.originalname || '').toLowerCase();
+    if (SAFE_ADMIN_IMAGE_MIMES.has(file.mimetype) && (!rawExt || SAFE_ADMIN_IMAGE_EXTS.has(rawExt))) {
       cb(null, true);
     } else {
-      cb(new Error('Only valid image files (PNG, JPG, WEBP, SVG) are allowed.'));
+      cb(new Error('Only valid raster image files (PNG, JPG, WEBP, GIF) are allowed.'));
     }
   },
 });

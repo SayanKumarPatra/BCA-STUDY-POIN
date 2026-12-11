@@ -31,12 +31,13 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
 }) => {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'verified' | 'rejected'>('all');
+  const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'amount_desc' | 'pending_first'>('newest');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return orders.filter((o) => {
+    const list = orders.filter((o) => {
       if (statusFilter === 'pending' && o.paymentStatus !== 'pending') return false;
       if (statusFilter === 'verified' && o.paymentStatus !== 'verified') return false;
       if (statusFilter === 'rejected' && o.paymentStatus !== 'rejected' && o.paymentStatus !== 'failed') {
@@ -62,7 +63,30 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
         (o.items || []).some((it) => (it.subjectName || '').toLowerCase().includes(q))
       );
     });
-  }, [orders, search, statusFilter, dateFrom, dateTo]);
+
+    return [...list].sort((a, b) => {
+      if (sortBy === 'oldest') {
+        return new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime();
+      }
+      if (sortBy === 'amount_desc') {
+        return (Number(b.totalAmount) || 0) - (Number(a.totalAmount) || 0);
+      }
+      if (sortBy === 'pending_first') {
+        const rank = (s: string) => (s === 'pending' ? 0 : s === 'verified' ? 1 : 2);
+        const diff = rank(a.paymentStatus) - rank(b.paymentStatus);
+        if (diff !== 0) return diff;
+      }
+      return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+    });
+  }, [orders, search, statusFilter, sortBy, dateFrom, dateTo]);
+
+  const filteredVerifiedRevenue = useMemo(
+    () =>
+      filtered
+        .filter((o) => o.paymentStatus === 'verified')
+        .reduce((sum, o) => sum + (Number(o.totalAmount) || 0), 0),
+    [filtered]
+  );
 
   const counts = useMemo(() => {
     return {
@@ -168,7 +192,29 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
                 title="To Date"
               />
             </div>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as any)}
+              aria-label="Sort orders"
+              className="px-2.5 py-1.5 rounded-xl bg-black/55 border border-white/20 text-[#FFE7A3] text-xs font-semibold focus:outline-none focus:border-[#FFD34E] cursor-pointer"
+            >
+              <option value="newest">Sort: Newest First</option>
+              <option value="pending_first">Sort: Pending First</option>
+              <option value="amount_desc">Sort: Highest Amount</option>
+              <option value="oldest">Sort: Oldest First</option>
+            </select>
           </div>
+        </div>
+
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] text-white/70">
+          <span>
+            Showing <strong className="text-white tabular-nums">{filtered.length}</strong> of{' '}
+            <strong className="text-white tabular-nums">{orders.length}</strong> orders
+          </span>
+          <span>
+            Verified in view:{' '}
+            <strong className="text-[#FFD34E] tabular-nums">{formatInr(filteredVerifiedRevenue)}</strong>
+          </span>
         </div>
       </div>
 
@@ -314,12 +360,13 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
 }) => {
   const [search, setSearch] = useState('');
   const [onlyBuyers, setOnlyBuyers] = useState(false);
+  const [sortBy, setSortBy] = useState<'recent' | 'spent_desc' | 'subjects_desc' | 'name_asc'>('recent');
   const [dateFrom, setDateFrom] = useState('');
   const [dateTo, setDateTo] = useState('');
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return customers.filter((c) => {
+    const list = customers.filter((c) => {
       if (onlyBuyers && c.purchasedSubjectCount === 0) return false;
       if (dateFrom && c.lastPurchaseDate) {
         if (c.lastPurchaseDate.slice(0, 10) < dateFrom) return false;
@@ -338,7 +385,16 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
         c.purchasedPackageNames.some((p) => p.toLowerCase().includes(q))
       );
     });
-  }, [customers, search, onlyBuyers, dateFrom, dateTo]);
+
+    return [...list].sort((a, b) => {
+      if (sortBy === 'spent_desc') return (b.totalAmountSpent || 0) - (a.totalAmountSpent || 0);
+      if (sortBy === 'subjects_desc') return (b.purchasedSubjectCount || 0) - (a.purchasedSubjectCount || 0);
+      if (sortBy === 'name_asc') return (a.fullName || '').localeCompare(b.fullName || '');
+      const da = a.lastPurchaseDate || a.registeredAt || '';
+      const db = b.lastPurchaseDate || b.registeredAt || '';
+      return db.localeCompare(da);
+    });
+  }, [customers, search, onlyBuyers, sortBy, dateFrom, dateTo]);
 
   const handleExport = () => {
     exportCsv(
@@ -452,6 +508,17 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
                 title="Last Purchase To"
               />
             </div>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as any)}
+              aria-label="Sort customers"
+              className="px-2.5 py-1.5 rounded-xl bg-black/55 border border-white/20 text-[#FFE7A3] text-xs font-semibold focus:outline-none focus:border-[#FFD34E] cursor-pointer"
+            >
+              <option value="recent">Sort: Latest Activity</option>
+              <option value="spent_desc">Sort: Highest Spend</option>
+              <option value="subjects_desc">Sort: Most Subjects</option>
+              <option value="name_asc">Sort: Name (A–Z)</option>
+            </select>
           </div>
         </div>
       </div>

@@ -15,11 +15,14 @@ import {
 } from 'lucide-react';
 import type { AdminDashboardStats, Order } from '../../types';
 import type { AdminNavTab, DateRangePreset } from './adminTypes';
-import { formatInr } from './adminTypes';
+import { formatDateTimeIST, formatInr } from './adminTypes';
+import { OrderStatusBadge } from './AdminModals';
 
 interface AdminDashboardViewProps {
   stats: AdminDashboardStats | null;
   pendingOrders: Order[];
+  recentOrders?: Order[];
+  buyersCount?: number;
   dateRange: DateRangePreset;
   customStartDate: string;
   customEndDate: string;
@@ -34,6 +37,8 @@ interface AdminDashboardViewProps {
 export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
   stats,
   pendingOrders,
+  recentOrders = [],
+  buyersCount = 0,
   dateRange,
   customStartDate,
   customEndDate,
@@ -82,12 +87,12 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       tab: 'orders' as AdminNavTab,
     },
     {
-      label: "Today's Revenue",
-      value: formatInr(s.todayRevenue),
+      label: 'Total Revenue',
+      value: formatInr(s.totalRevenue),
       sub:
         todayPendingAmt > 0
-          ? `+ ${formatInr(todayPendingAmt)} pending approval today`
-          : `${formatInr(s.totalRevenue)} lifetime verified`,
+          ? `Today ${formatInr(s.todayRevenue)} · +${formatInr(todayPendingAmt)} pending`
+          : `Today ${formatInr(s.todayRevenue)} · ${formatInr(s.filteredRevenue)} in range`,
       icon: IndianRupee,
       tab: 'reports' as AdminNavTab,
     },
@@ -99,9 +104,9 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
       tab: 'orders' as AdminNavTab,
     },
     {
-      label: 'Total Customers',
+      label: 'Users & Buyers',
       value: String(s.totalCustomers),
-      sub: `${s.activeDevices} active reading devices`,
+      sub: `${buyersCount} paid buyers · ${s.activeDevices} active devices`,
       icon: Users,
       tab: 'customers' as AdminNavTab,
     },
@@ -404,6 +409,64 @@ export const AdminDashboardView: React.FC<AdminDashboardViewProps> = ({
             })}
           </div>
         </div>
+      </div>
+
+      {/* Recent Purchases & Latest Transactions */}
+      <div className="liquid-glass-card rounded-2xl overflow-hidden">
+        <div className="px-4 sm:px-5 py-3.5 bg-black/40 border-b border-white/10 flex items-center justify-between gap-2">
+          <div>
+            <h3 className="text-sm font-bold text-white">Recent Purchases &amp; Latest Transactions</h3>
+            <p className="text-[11px] text-white/60">
+              Latest real orders from database — click any row to inspect proof &amp; subjects
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigateTab('orders')}
+            className="text-xs font-bold text-[#FFD34E] hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
+          >
+            <span>View All ({s.totalOrders})</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {recentOrders.length > 0 ? (
+          <div className="divide-y divide-white/10">
+            {recentOrders.slice(0, 6).map((ord) => (
+              <div
+                key={ord.orderId}
+                onClick={() => onSelectOrder(ord)}
+                className="px-4 sm:px-5 py-3 hover:bg-[#970014]/25 cursor-pointer transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+              >
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-mono text-xs font-bold text-[#FFD34E]">{ord.orderId}</span>
+                    <span className="text-xs font-bold text-white truncate">{ord.studentName}</span>
+                    <span className="text-[11px] text-white/60 truncate">
+                      {ord.studentEmail || ord.studentMobile || '—'}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-white/65 mt-0.5 truncate">
+                    {ord.packageName || `${ord.items?.length || ord.selectedProductIds?.length || 0} Subjects`} ·{' '}
+                    Ref: <span className="font-mono text-[#FFE7A3]/90">{ord.paymentReference || 'Screenshot'}</span> ·{' '}
+                    {formatDateTimeIST(ord.createdAt)}
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                  <span className="font-black text-sm text-[#FFD34E] tabular-nums">
+                    {formatInr(ord.totalAmount)}
+                  </span>
+                  <OrderStatusBadge status={ord.paymentStatus} />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div className="py-10 text-center text-xs text-white/55">
+            No transactions loaded yet.
+          </div>
+        )}
       </div>
     </div>
   );

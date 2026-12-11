@@ -22,7 +22,14 @@ export const VALID_ADMIN_KEYS = new Set([
 
 export function isValidAdminKey(key: any): boolean {
   if (!key || typeof key !== 'string') return false;
-  return VALID_ADMIN_KEYS.has(key.trim());
+  const candidate = Buffer.from(key.trim(), 'utf8');
+  for (const valid of VALID_ADMIN_KEYS) {
+    const expected = Buffer.from(valid, 'utf8');
+    if (candidate.length === expected.length && crypto.timingSafeEqual(candidate, expected)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 /**
