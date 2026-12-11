@@ -6,7 +6,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
-import { HeroBannerSlider } from './components/HeroBannerSlider';
+import { ExamCountdownSection } from './components/ExamCountdownSection';
 import { CheckoutModal } from './components/CheckoutModal';
 import { PurchasedContent } from './components/PurchasedContent';
 import { SecurePdfViewer } from './components/SecurePdfViewer';
@@ -342,14 +342,9 @@ function AppContent() {
         ) : (
           /* Public Storefront Layout Clean & Streamlined */
           <>
-            {/* 2. Sliding Banner Carousel directly beneath the Navbar */}
+            {/* 2. BCA 3rd Semester External Examination – 2026 Countdown & Schedule Section */}
             <div className="pt-1 px-2 sm:px-4">
-              <HeroBannerSlider
-                banners={banners}
-                onExploreClick={() => {
-                  document.getElementById('packages-pricing')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-              />
+              <ExamCountdownSection />
             </div>
 
             {/* 3. BCA STUDY POINT – Package Selection & Pricing Section */}

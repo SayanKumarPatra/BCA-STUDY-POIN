@@ -208,3 +208,48 @@
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+
+/* --- Exam Schedule Single-Row Highlight Animations (White + Brand Red) --- */
+@keyframes examNextRowPulse {
+  0%, 100% {
+    background-color: #FEF2F2;
+    box-shadow: inset 0 0 0 1.5px rgba(200, 16, 46, 0.45);
+  }
+  50% {
+    background-color: #FEE2E2;
+    box-shadow: inset 0 0 0 1.5px rgba(200, 16, 46, 0.8);
+  }
+}
+
+@keyframes examDayRowBlink {
+  0%, 100% {
+    background-color: #FEE2E2;
+    box-shadow: inset 0 0 0 2px #C8102E;
+  }
+  50% {
+    background-color: #FECACA;
+    box-shadow: inset 0 0 0 2px rgba(200, 16, 46, 0.4);
+  }
+}
+
+.exam-row-next-pulse {
+  animation: examNextRowPulse 2.8s ease-in-out infinite;
+}
+
+.exam-row-live-blink {
+  animation: examDayRowBlink 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exam-row-next-pulse {
+    animation: none !important;
+    background-color: #FEF2F2;
+    box-shadow: inset 0 0 0 1.5px rgba(200, 16, 46, 0.65);
+  }
+  .exam-row-live-blink {
+    animation: none !important;
+    background-color: #FEE2E2;
+    box-shadow: inset 0 0 0 2px #C8102E;
+  }
+}
+
