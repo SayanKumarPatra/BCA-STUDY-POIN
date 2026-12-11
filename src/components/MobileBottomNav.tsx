@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Home, GraduationCap } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import type { AppView } from '../types';
@@ -18,12 +18,39 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   onOpenAuth,
 }) => {
   const { isLoggedIn } = useAuth();
+  const [myNotesAuthPending, setMyNotesAuthPending] = useState(false);
+
+  // Keep My Notes active state synced cleanly with real view changes
+  useEffect(() => {
+    if (currentView !== 'auth') {
+      setMyNotesAuthPending(false);
+    }
+  }, [currentView]);
+
+  const isHomeActive = currentView === 'catalog';
+  const isMyNotesActive =
+    currentView === 'purchased' || (currentView === 'auth' && myNotesAuthPending);
 
   const handleHomeClick = () => {
+    setMyNotesAuthPending(false);
     if (currentView !== 'catalog') {
       setCurrentView('catalog');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleMyNotesClick = () => {
+    if (isLoggedIn) {
+      setMyNotesAuthPending(false);
+      if (currentView !== 'purchased') {
+        setCurrentView('purchased');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      setMyNotesAuthPending(true);
+      onOpenAuth();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -35,41 +62,65 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
       <button
         type="button"
         onClick={handleHomeClick}
-        className={`flex flex-col items-center justify-center min-w-[112px] py-1.5 px-4 rounded-xl transition-colors cursor-pointer ${
-          currentView === 'catalog'
-            ? 'bg-[#FFF1F2] text-[#C8102E]'
-            : 'text-[#1F2937] hover:text-[#C8102E]'
+        aria-current={isHomeActive ? 'page' : undefined}
+        className={`relative flex flex-col items-center justify-center min-w-[116px] py-1.5 px-4 rounded-xl transition-all duration-200 ease-out active:scale-95 cursor-pointer ${
+          isHomeActive
+            ? 'bg-[#FFF1F2] text-[#C8102E] ring-1 ring-[#FECDD3] shadow-[0_2px_8px_rgba(200,16,46,0.12)]'
+            : 'bg-transparent text-[#1F2937] hover:bg-neutral-50 hover:text-[#C8102E]'
         }`}
       >
-        <Home
-          className="w-5 h-5 mb-0.5"
-          strokeWidth={currentView === 'catalog' ? 2.4 : 2}
+        <span
+          aria-hidden="true"
+          className={`absolute top-0.5 h-[2.5px] w-7 rounded-full bg-[#C8102E] transition-all duration-200 ease-out ${
+            isHomeActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+          }`}
         />
-        <span className="text-[11px] font-bold tracking-tight leading-none">Home</span>
+        <Home
+          className={`w-5 h-5 mb-0.5 transition-transform duration-200 ease-out ${
+            isHomeActive ? 'scale-110 -translate-y-[1px] text-[#C8102E]' : 'scale-100'
+          }`}
+          strokeWidth={isHomeActive ? 2.4 : 2}
+        />
+        <span
+          className={`text-[11px] tracking-tight leading-none transition-colors duration-200 ${
+            isHomeActive ? 'font-extrabold text-[#C8102E]' : 'font-bold'
+          }`}
+        >
+          Home
+        </span>
       </button>
 
       {/* 2. My Notes Tab (Right Side) */}
       <button
         type="button"
         data-tour="my-notes-mobile"
-        onClick={() => {
-          if (isLoggedIn) {
-            setCurrentView('purchased');
-          } else {
-            onOpenAuth();
-          }
-        }}
-        className={`flex flex-col items-center justify-center min-w-[112px] py-1.5 px-4 rounded-xl transition-colors cursor-pointer ${
-          currentView === 'purchased'
-            ? 'bg-[#FFF1F2] text-[#C8102E]'
-            : 'text-[#1F2937] hover:text-[#C8102E]'
+        onClick={handleMyNotesClick}
+        aria-current={isMyNotesActive ? 'page' : undefined}
+        className={`relative flex flex-col items-center justify-center min-w-[116px] py-1.5 px-4 rounded-xl transition-all duration-200 ease-out active:scale-95 cursor-pointer ${
+          isMyNotesActive
+            ? 'bg-[#FFF1F2] text-[#C8102E] ring-1 ring-[#FECDD3] shadow-[0_2px_8px_rgba(200,16,46,0.12)]'
+            : 'bg-transparent text-[#1F2937] hover:bg-neutral-50 hover:text-[#C8102E]'
         }`}
       >
-        <GraduationCap
-          className="w-5 h-5 mb-0.5"
-          strokeWidth={currentView === 'purchased' ? 2.4 : 2}
+        <span
+          aria-hidden="true"
+          className={`absolute top-0.5 h-[2.5px] w-7 rounded-full bg-[#C8102E] transition-all duration-200 ease-out ${
+            isMyNotesActive ? 'opacity-100 scale-x-100' : 'opacity-0 scale-x-0'
+          }`}
         />
-        <span className="text-[11px] font-bold tracking-tight leading-none">My Notes</span>
+        <GraduationCap
+          className={`w-5 h-5 mb-0.5 transition-transform duration-200 ease-out ${
+            isMyNotesActive ? 'scale-110 -translate-y-[1px] text-[#C8102E]' : 'scale-100'
+          }`}
+          strokeWidth={isMyNotesActive ? 2.4 : 2}
+        />
+        <span
+          className={`text-[11px] tracking-tight leading-none transition-colors duration-200 ${
+            isMyNotesActive ? 'font-extrabold text-[#C8102E]' : 'font-bold'
+          }`}
+        >
+          My Notes
+        </span>
       </button>
     </nav>
   );
