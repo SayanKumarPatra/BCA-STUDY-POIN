@@ -303,3 +303,20 @@
     display: none !important;
   }
 }
+
+/* --- Continuous Single-Line Seamless Notice Marquee --- */
+@keyframes bcaMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.bca-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: bcaMarqueeScroll 26s linear infinite;
+}

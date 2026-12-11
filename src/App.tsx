@@ -6,6 +6,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
+import { NoticeMarqueeBar } from './components/NoticeMarqueeBar';
 import { ExamCountdownSection } from './components/ExamCountdownSection';
 import { CheckoutModal } from './components/CheckoutModal';
 import { PurchasedContent } from './components/PurchasedContent';
@@ -342,6 +343,11 @@ function AppContent() {
         ) : (
           /* Public Storefront Layout Clean & Streamlined */
           <>
+            {/* 1.5. Compact Single-Line Bengali Notice Marquee directly above Exam Countdown */}
+            <div className="px-2.5 sm:px-4">
+              <NoticeMarqueeBar siteSettings={siteSettings} />
+            </div>
+
             {/* 2. BCA 3rd Semester External Examination – 2026 Countdown & Schedule Section */}
             <div className="px-2.5 sm:px-4">
               <ExamCountdownSection />
