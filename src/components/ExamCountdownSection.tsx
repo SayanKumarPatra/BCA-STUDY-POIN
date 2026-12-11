@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, CheckCircle2, Calendar, Clock } from 'lucide-react';
 import {
   BCA_3RD_SEM_EXAM_SCHEDULE_2026,
   computeExamScheduleSnapshot,
@@ -13,15 +13,17 @@ export const ExamCountdownSection: React.FC = () => {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [isMobileScheduleOpen, setIsMobileScheduleOpen] = useState<boolean>(false);
 
+  const snapshot = useMemo(() => computeExamScheduleSnapshot(nowMs), [nowMs]);
+
   useEffect(() => {
+    if (snapshot.allCompleted) return;
+
     const timer = window.setInterval(() => {
       setNowMs(Date.now());
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, []);
-
-  const snapshot = useMemo(() => computeExamScheduleSnapshot(nowMs), [nowMs]);
+  }, [snapshot.allCompleted]);
 
   const countdownUnits = [
     { label: 'Days', value: padTwo(snapshot.countdown.days) },
@@ -46,15 +48,54 @@ export const ExamCountdownSection: React.FC = () => {
           </span>
         </div>
 
-        {/* Compact Centered Countdown + Single-Line Next Exam Info */}
+        {/* Dynamic Automatic Status Zone: Countdown | Exam Starts Today | All Completed */}
         <div className="px-2.5 py-2.5 sm:px-4 sm:py-3 border-b border-neutral-200 bg-white">
-          {snapshot.allCompleted ? (
-            <div className="py-1.5 text-center">
-              <p className="text-sm sm:text-base font-extrabold text-[#9E0B22]">
-                All Examinations Completed!
+          {snapshot.displayMode === 'all-completed' ? (
+            /* STATE 4: ALL EXAMINATIONS COMPLETED */
+            <div className="rounded-lg border border-red-200 bg-red-50/70 px-3 py-3 sm:py-3.5 text-center">
+              <div className="inline-flex items-center justify-center gap-2 text-[#9E0B22]">
+                <CheckCircle2 className="w-5 h-5 sm:w-6 sm:h-6 shrink-0" aria-hidden="true" />
+                <span className="text-sm sm:text-base md:text-lg font-extrabold tracking-tight text-black">
+                  ALL EXAMINATIONS COMPLETED!
+                </span>
+              </div>
+              <p className="mt-1 text-[11px] sm:text-xs font-semibold text-neutral-700">
+                All 6 papers of BCA 3rd Semester External Examination 2026 have concluded. Best wishes for your results!
               </p>
             </div>
+          ) : snapshot.displayMode === 'exam-starts-today' && snapshot.activeExamDayItem ? (
+            /* STATE 2: EXAM STARTS TODAY */
+            <div className="rounded-lg border-2 border-[#9E0B22] bg-red-50 px-3 py-2.5 sm:px-4 sm:py-3 text-center exam-row-live-blink">
+              <div className="inline-block px-2.5 py-0.5 rounded bg-[#9E0B22] text-white text-[11px] sm:text-xs font-extrabold tracking-wider uppercase">
+                EXAM STARTS TODAY!
+              </div>
+              <h2 className="mt-1.5 text-sm sm:text-base font-extrabold text-black leading-snug">
+                {snapshot.activeExamDayItem.subject}
+              </h2>
+              <div className="mt-1 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-bold text-black">
+                <span className="inline-flex items-center gap-1">
+                  <Calendar className="w-3.5 h-3.5 text-[#9E0B22] shrink-0" aria-hidden="true" />
+                  <span className="tabular-nums">
+                    {snapshot.activeExamDayItem.fullDateDisplay}, {snapshot.activeExamDayItem.day}
+                  </span>
+                </span>
+                <span className="text-neutral-400" aria-hidden="true">
+                  ·
+                </span>
+                <span className="text-[#9E0B22] font-extrabold">
+                  Paper Code: {snapshot.activeExamDayItem.paperCode}
+                </span>
+                <span className="text-neutral-400" aria-hidden="true">
+                  ·
+                </span>
+                <span className="inline-flex items-center gap-1 text-[#9E0B22] tabular-nums whitespace-nowrap">
+                  <Clock className="w-3.5 h-3.5 text-[#9E0B22] shrink-0" aria-hidden="true" />
+                  <span>{snapshot.activeExamDayItem.timeDisplay} (IST)</span>
+                </span>
+              </div>
+            </div>
           ) : (
+            /* STATE 1 & STATE 3: LIVE COUNTDOWN (Initial or Auto-Switched to Next Exam) */
             <div className="flex flex-col items-center gap-2">
               {/* 4 Compact Side-by-Side Countdown Boxes */}
               <div
@@ -78,33 +119,28 @@ export const ExamCountdownSection: React.FC = () => {
                 ))}
               </div>
 
-              {/* Compact Single-Line Next Exam Highlight */}
-              {snapshot.highlightedCardExam && (
+              {/* Compact Next Exam Info Line (Date, Day, Paper Code, Subject, Time) */}
+              {snapshot.countdownTarget && (
                 <div className="w-full text-center px-2 py-1 rounded-md bg-red-50 border border-red-200/90 text-[11px] sm:text-xs font-bold text-black leading-snug">
-                  <span className="text-[#9E0B22] font-extrabold">
-                    {snapshot.isFinalExamInProgress
-                      ? "Today's Exam: "
-                      : snapshot.activeExamDayItem &&
-                        snapshot.activeExamDayItem.slNo === snapshot.highlightedCardExam.slNo
-                      ? "Today's Exam: "
-                      : 'Next Exam: '}
+                  <span className="text-[#9E0B22] font-extrabold">Next Exam: </span>
+                  <span className="tabular-nums">
+                    {snapshot.countdownTarget.fullDateDisplay}, {snapshot.countdownTarget.day}
                   </span>
-                  <span className="tabular-nums">{snapshot.highlightedCardExam.fullDateDisplay}</span>
                   <span className="mx-1 text-neutral-400" aria-hidden="true">
                     ·
                   </span>
                   <span className="text-[#9E0B22] font-extrabold">
-                    {snapshot.highlightedCardExam.paperCode}
+                    {snapshot.countdownTarget.paperCode}
                   </span>
                   <span className="mx-1 text-neutral-400" aria-hidden="true">
                     –
                   </span>
-                  <span>{snapshot.highlightedCardExam.subject}</span>
+                  <span>{snapshot.countdownTarget.subject}</span>
                   <span className="mx-1 text-neutral-400" aria-hidden="true">
                     ·
                   </span>
                   <span className="text-[#9E0B22] tabular-nums whitespace-nowrap">
-                    {snapshot.highlightedCardExam.timeDisplay}
+                    {snapshot.countdownTarget.timeDisplay}
                   </span>
                 </div>
               )}
@@ -154,97 +190,97 @@ export const ExamCountdownSection: React.FC = () => {
           >
             <div className="overflow-hidden md:overflow-visible">
               <div className="overflow-x-auto rounded-lg border border-neutral-200">
-            <table className="w-full min-w-[540px] border-collapse text-left bg-white">
-              <thead>
-                <tr className="bg-[#9E0B22] text-white text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide">
-                  <th scope="col" className="py-1.5 px-2 whitespace-nowrap w-10 text-center">
-                    Sl. No.
-                  </th>
-                  <th scope="col" className="py-1.5 px-2 whitespace-nowrap">
-                    Date
-                  </th>
-                  <th scope="col" className="py-1.5 px-2 whitespace-nowrap">
-                    Day
-                  </th>
-                  <th scope="col" className="py-1.5 px-2 whitespace-nowrap">
-                    Paper Code
-                  </th>
-                  <th scope="col" className="py-1.5 px-2">
-                    Subject
-                  </th>
-                  <th scope="col" className="py-1.5 px-2 whitespace-nowrap text-right">
-                    Marks (Total)
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-neutral-200 text-[11px] sm:text-xs">
-                {BCA_3RD_SEM_EXAM_SCHEDULE_2026.map((exam) => {
-                  const status = snapshot.statuses[exam.slNo];
-                  const isAnimated = snapshot.animatedRowSlNo === exam.slNo;
-                  const isExamDay = status === 'exam-day';
-                  const isNextExam = status === 'next-exam';
-                  const isCompleted = status === 'completed';
-
-                  const rowClass = isExamDay
-                    ? `bg-red-50 text-black font-bold ${isAnimated ? 'exam-row-live-blink' : ''}`
-                    : isNextExam
-                    ? `bg-red-50/75 text-black ${isAnimated ? 'exam-row-next-pulse' : ''}`
-                    : isCompleted
-                    ? 'bg-neutral-50 text-neutral-400'
-                    : 'bg-white text-black';
-
-                  return (
-                    <tr
-                      key={exam.slNo}
-                      className={`transition-colors ${rowClass}`}
-                      aria-current={isExamDay || isNextExam ? 'true' : undefined}
-                    >
-                      <td className="py-1.5 px-2 text-center font-bold tabular-nums align-top whitespace-nowrap">
-                        {exam.slNo}
-                      </td>
-                      <td className="py-1.5 px-2 font-bold tabular-nums align-top whitespace-nowrap">
-                        <div>{exam.dateDisplay}</div>
-                        {isExamDay && (
-                          <span className="inline-block mt-0.5 px-1.5 py-[1px] text-[9px] font-extrabold uppercase tracking-wider bg-[#9E0B22] text-white rounded">
-                            TODAY
-                          </span>
-                        )}
-                        {isNextExam && (
-                          <span className="inline-block mt-0.5 px-1.5 py-[1px] text-[9px] font-extrabold uppercase tracking-wider border border-[#9E0B22] text-[#9E0B22] bg-white rounded">
-                            NEXT
-                          </span>
-                        )}
-                        {isCompleted && (
-                          <span className="inline-block mt-0.5 text-[9px] font-bold text-neutral-500">
-                            Completed
-                          </span>
-                        )}
-                      </td>
-                      <td className="py-1.5 px-2 font-semibold align-top whitespace-nowrap">
-                        {exam.day}
-                      </td>
-                      <td
-                        className={`py-1.5 px-2 font-extrabold align-top whitespace-nowrap ${
-                          isCompleted ? 'text-neutral-400' : 'text-[#9E0B22]'
-                        }`}
-                      >
-                        {exam.paperCode}
-                      </td>
-                      <td className="py-1.5 px-2 font-bold leading-tight align-top min-w-[190px]">
-                        {exam.subject}
-                      </td>
-                      <td
-                        className={`py-1.5 px-2 text-right font-extrabold tabular-nums align-top whitespace-nowrap ${
-                          isCompleted ? 'text-neutral-400' : 'text-[#9E0B22]'
-                        }`}
-                      >
-                        {exam.totalMarks}
-                      </td>
+                <table className="w-full min-w-[540px] border-collapse text-left bg-white">
+                  <thead>
+                    <tr className="bg-[#9E0B22] text-white text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide">
+                      <th scope="col" className="py-1.5 px-2 whitespace-nowrap w-10 text-center">
+                        Sl. No.
+                      </th>
+                      <th scope="col" className="py-1.5 px-2 whitespace-nowrap">
+                        Date
+                      </th>
+                      <th scope="col" className="py-1.5 px-2 whitespace-nowrap">
+                        Day
+                      </th>
+                      <th scope="col" className="py-1.5 px-2 whitespace-nowrap">
+                        Paper Code
+                      </th>
+                      <th scope="col" className="py-1.5 px-2">
+                        Subject
+                      </th>
+                      <th scope="col" className="py-1.5 px-2 whitespace-nowrap text-right">
+                        Marks (Total)
+                      </th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                  </thead>
+                  <tbody className="divide-y divide-neutral-200 text-[11px] sm:text-xs">
+                    {BCA_3RD_SEM_EXAM_SCHEDULE_2026.map((exam) => {
+                      const status = snapshot.statuses[exam.slNo];
+                      const isAnimated = snapshot.animatedRowSlNo === exam.slNo;
+                      const isExamDay = status === 'exam-day';
+                      const isNextExam = status === 'next-exam';
+                      const isCompleted = status === 'completed';
+
+                      const rowClass = isExamDay
+                        ? `bg-red-50 text-black font-bold ${isAnimated ? 'exam-row-live-blink' : ''}`
+                        : isNextExam
+                        ? `bg-red-50/75 text-black ${isAnimated ? 'exam-row-next-pulse' : ''}`
+                        : isCompleted
+                        ? 'bg-neutral-50 text-neutral-400'
+                        : 'bg-white text-black';
+
+                      return (
+                        <tr
+                          key={exam.slNo}
+                          className={`transition-colors ${rowClass}`}
+                          aria-current={isExamDay || isNextExam ? 'true' : undefined}
+                        >
+                          <td className="py-1.5 px-2 text-center font-bold tabular-nums align-top whitespace-nowrap">
+                            {exam.slNo}
+                          </td>
+                          <td className="py-1.5 px-2 font-bold tabular-nums align-top whitespace-nowrap">
+                            <div>{exam.dateDisplay}</div>
+                            {isExamDay && (
+                              <span className="inline-block mt-0.5 px-1.5 py-[1px] text-[9px] font-extrabold uppercase tracking-wider bg-[#9E0B22] text-white rounded">
+                                EXAM STARTS TODAY
+                              </span>
+                            )}
+                            {isNextExam && (
+                              <span className="inline-block mt-0.5 px-1.5 py-[1px] text-[9px] font-extrabold uppercase tracking-wider border border-[#9E0B22] text-[#9E0B22] bg-white rounded">
+                                NEXT EXAM
+                              </span>
+                            )}
+                            {isCompleted && (
+                              <span className="inline-block mt-0.5 text-[9px] font-bold uppercase tracking-wide text-neutral-500">
+                                EXAM COMPLETED
+                              </span>
+                            )}
+                          </td>
+                          <td className="py-1.5 px-2 font-semibold align-top whitespace-nowrap">
+                            {exam.day}
+                          </td>
+                          <td
+                            className={`py-1.5 px-2 font-extrabold align-top whitespace-nowrap ${
+                              isCompleted ? 'text-neutral-400' : 'text-[#9E0B22]'
+                            }`}
+                          >
+                            {exam.paperCode}
+                          </td>
+                          <td className="py-1.5 px-2 font-bold leading-tight align-top min-w-[190px]">
+                            {exam.subject}
+                          </td>
+                          <td
+                            className={`py-1.5 px-2 text-right font-extrabold tabular-nums align-top whitespace-nowrap ${
+                              isCompleted ? 'text-neutral-400' : 'text-[#9E0B22]'
+                            }`}
+                          >
+                            {exam.totalMarks}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
               </div>
             </div>
           </div>

@@ -16,6 +16,8 @@ export interface ExamScheduleItem {
 
 export type ExamRowStatus = 'completed' | 'exam-day' | 'next-exam' | 'upcoming';
 
+export type ExamDisplayMode = 'countdown' | 'exam-starts-today' | 'all-completed';
+
 export interface CountdownParts {
   days: number;
   hours: number;
@@ -26,15 +28,17 @@ export interface CountdownParts {
 export interface ExamScheduleSnapshot {
   nowMs: number;
   todayIstDate: string;
+  /** Primary display state for the banner section. */
+  displayMode: ExamDisplayMode;
   /** The exam the countdown timer is actively counting down toward (always startMs > nowMs). */
   countdownTarget: ExamScheduleItem | null;
   /** Non-negative breakdown for countdownTarget. */
   countdown: CountdownParts;
-  /** Exam currently happening or scheduled for today (before exam end), if any. */
+  /** Exam currently scheduled for today (IST) before its scheduled completion time. */
   activeExamDayItem: ExamScheduleItem | null;
-  /** Primary exam highlighted in the Next Exam card (today's active exam before start, otherwise next upcoming). */
+  /** Primary exam highlighted in the status/next-exam area. */
   highlightedCardExam: ExamScheduleItem | null;
-  /** True only when the final exam has started/completed and no upcoming exams remain. */
+  /** True only when the final exam is underway today before completion. */
   isFinalExamInProgress: boolean;
   /** True when all 6 examinations are completely finished. */
   allCompleted: boolean;
@@ -92,8 +96,8 @@ export const BCA_3RD_SEM_EXAM_SCHEDULE_2026: readonly ExamScheduleItem[] = [
     paperCode: 'BCASEC-3',
     subject: 'Advance Database System',
     internalMarks: 15,
-    theoryMarks: 45,
-    totalMarks: 60,
+    theoryMarks: 30,
+    totalMarks: 45,
   },
   {
     slNo: 4,
@@ -211,12 +215,19 @@ export function computeExamScheduleSnapshot(
     }
   }
 
-  // Next Exam card shows the countdown target (auto-switches to next paper once an exam starts)
-  const highlightedCardExam = countdownTarget ?? activeExamDayItem;
+  const displayMode: ExamDisplayMode = allCompleted
+    ? 'all-completed'
+    : activeExamDayItem
+    ? 'exam-starts-today'
+    : 'countdown';
+
+  // Highlighted exam matches today's active exam on exam day, otherwise the upcoming countdown target
+  const highlightedCardExam = activeExamDayItem ?? countdownTarget;
 
   return {
     nowMs,
     todayIstDate,
+    displayMode,
     countdownTarget,
     countdown,
     activeExamDayItem,
