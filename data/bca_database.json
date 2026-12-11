@@ -1,0 +1,756 @@
+{
+  "semesters": [
+    {
+      "id": "sem-3",
+      "semesterNumber": 3,
+      "title": "BCA Semester 3",
+      "academicYear": "2nd Year (3rd Semester)",
+      "description": "BCA Semester 3 core question banks & specialization pack with verified solutions.",
+      "published": true,
+      "createdAt": "2026-11-10T11:09:45.297Z",
+      "updatedAt": "2026-11-10T11:09:45.297Z"
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-bca-maj3",
+      "semesterId": "sem-3",
+      "subjectCode": "MAJ-3",
+      "subjectName": "COMPUTER ARCHITECTURE MAJ-3",
+      "description": "Complete 3rd semester university question bank for Computer Architecture (MAJ-3). Processor organization, ALU design, memory hierarchy, pipelining, and instruction cycles.",
+      "syllabusHighlights": [
+        "CPU Organization & Instruction Set Architecture (ISA)",
+        "Memory Hierarchy: Cache Mapping & Virtual Memory",
+        "Pipelining Hazards: Structural, Data, & Control",
+        "I/O Organization & DMA Controller Architecture"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 3,
+      "privateStoragePath": "pdfs/bca_maj3_computer_architecture.pdf",
+      "fileSizeKb": 212,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "core",
+      "coverImageUrl": "/assets/aistudio/Computer_Architecture__BCA_Study_Point_18218658.png",
+      "imageUrl": "/assets/aistudio/Computer_Architecture__BCA_Study_Point_18218658.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-16T07:03:32.951Z"
+    },
+    {
+      "id": "prod-bca-min3",
+      "semesterId": "sem-3",
+      "subjectCode": "MIN-3",
+      "subjectName": "BUSINESS ENVIRONMENT MIN-3",
+      "description": "Comprehensive solved question bank for Business Environment (MIN-3). Macroeconomic factors, fiscal & monetary policies, corporate governance, and industrial policies.",
+      "syllabusHighlights": [
+        "Economic, Political & Technological Environment Analysis",
+        "Industrial Policies & Make in India Initiatives",
+        "Monetary and Fiscal Policies & RBI Framework",
+        "Globalization, EXIM Policies, and WTO Regulations"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 3,
+      "privateStoragePath": "pdfs/bca_min3_business_environment.pdf",
+      "fileSizeKb": 215,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "core",
+      "coverImageUrl": "/assets/aistudio/Business_Environment_Study_Guide___BCA_d342aa56.png",
+      "imageUrl": "/assets/aistudio/Business_Environment_Study_Guide___BCA_d342aa56.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "prod-bca-mdc3",
+      "semesterId": "sem-3",
+      "subjectCode": "MDC-3",
+      "subjectName": "BUSNIESS ETHICS & CSR MDC-3",
+      "description": "Solved question bank for Business Ethics & Corporate Social Responsibility (MDC-3). Moral standards in management, corporate governance scandals, CSR initiatives, and case studies.",
+      "syllabusHighlights": [
+        "Theories of Ethics: Utilitarianism, Deontology & Virtue Ethics",
+        "Corporate Governance Frameworks & Board Accountability",
+        "Companies Act 2013 Section 135 CSR Mandate",
+        "Environmental Sustainability & Green Business Models"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 2,
+      "privateStoragePath": "pdfs/bca_mdc3_business_ethics.pdf",
+      "fileSizeKb": 180,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "core",
+      "coverImageUrl": "/assets/aistudio/BCA_Business_Ethics___CSR_Study_Guide_61e7d68f.png",
+      "imageUrl": "/assets/aistudio/BCA_Business_Ethics___CSR_Study_Guide_61e7d68f.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "prod-bca-sec3",
+      "semesterId": "sem-3",
+      "subjectCode": "SEC-3",
+      "subjectName": "ADVANCED DATABASES SYSTEMS SEC-3",
+      "description": "Complete examination question bank with verified solutions for Advanced Database Systems (SEC-3). Query optimization, indexing, ACID transactions, NoSQL schemas, and concurrency control.",
+      "syllabusHighlights": [
+        "Advanced Relational Algebra & Cost-Based Query Optimization",
+        "Transaction Processing, Two-Phase Locking (2PL) & Serializability",
+        "B+ Trees, Bitmap Indexes & Hash Clustering",
+        "Distributed Databases, CAP Theorem, & MongoDB NoSQL Schemas"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 3,
+      "privateStoragePath": "pdfs/bca_sec3_advanced_databases.pdf",
+      "fileSizeKb": 224,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "core",
+      "coverImageUrl": "/assets/aistudio/Advanced_Database_Systems_Cover_f9561bdc.png",
+      "imageUrl": "/assets/aistudio/Advanced_Database_Systems_Cover_f9561bdc.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "prod-bca-aec3-bengali",
+      "semesterId": "sem-3",
+      "subjectCode": "AEC-3 (BEN)",
+      "subjectName": "BENGALI AEC-3",
+      "description": "University syllabus-aligned question bank for Bengali AEC-3. Selected essays, modern prose, grammar, composition, and previous year university paper solutions.",
+      "syllabusHighlights": [
+        "Selected Bengali Literary Works & Thematic Analysis",
+        "Grammar, Vocabulary Enrichment & Orthography",
+        "Comprehension, Report Writing & Official Correspondence",
+        "Past 5 Years Solved University Questions with Model Answers"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 1,
+      "privateStoragePath": "pdfs/bca_aec3_bengali.pdf",
+      "fileSizeKb": 172,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "core",
+      "coverImageUrl": "/assets/aistudio/Bengali_AEC-3_Study_Guide_Cover_be6e35e1.png",
+      "imageUrl": "/assets/aistudio/Bengali_AEC-3_Study_Guide_Cover_be6e35e1.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "prod-bca-aec3-sanskrit",
+      "semesterId": "sem-3",
+      "subjectCode": "AEC-3 (SAN)",
+      "subjectName": "SANSKRIT AEC-3",
+      "description": "Curated question bank for Sanskrit AEC-3. Shlokas, translations, classical grammar rules, sandhi, samasa, and probable semester questions.",
+      "syllabusHighlights": [
+        "Prescribed Sanskrit Subhashitani & Literary Passages",
+        "Paninian Grammar Fundamentals: Sandhi, Karaka & Samasa",
+        "Translation from Sanskrit to Bengali / English",
+        "University Examination Probable Questions & Answers"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 1,
+      "privateStoragePath": "pdfs/bca_aec3_sanskrit.pdf",
+      "fileSizeKb": 191,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "core",
+      "coverImageUrl": "/assets/aistudio/BCA_Sanskrit_Study_Guide_Cover_b154f707.png",
+      "imageUrl": "/assets/aistudio/BCA_Sanskrit_Study_Guide_Cover_b154f707.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "prod-spec-ai",
+      "semesterId": "sem-3",
+      "subjectCode": "SPEC-AI",
+      "subjectName": "ARTIFICIAL INTELLIGENCE (AI)",
+      "description": "Specialization pack question bank for Artificial Intelligence. Heuristic search algorithms (A*, AO*), knowledge representation, first-order logic, rule-based expert systems, and NLP basics.",
+      "syllabusHighlights": [
+        "State-Space Search, A* Heuristic & Minimax Game Trees",
+        "Propositional & First-Order Predicate Logic (FOPL)",
+        "Unification & Resolution Refutation Proofs",
+        "Expert Systems Architecture & Forward/Backward Chaining"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 3,
+      "privateStoragePath": "pdfs/bca_spec_ai.pdf",
+      "fileSizeKb": 257,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "specialization",
+      "coverImageUrl": "/assets/aistudio/BCA_Artificial_Intelligence_Question_Bank_afd929e2.png",
+      "imageUrl": "/assets/aistudio/BCA_Artificial_Intelligence_Question_Bank_afd929e2.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "prod-spec-ml",
+      "semesterId": "sem-3",
+      "subjectCode": "SPEC-ML",
+      "subjectName": "MACHINE LEARNING (ML)",
+      "description": "Specialization pack question bank for Machine Learning. Supervised & unsupervised algorithms, regression, classification, decision trees, neural network backpropagation, and model evaluation.",
+      "syllabusHighlights": [
+        "Linear & Logistic Regression, Cost Functions & Gradient Descent",
+        "Decision Trees, ID3/C4.5, Entropy & Information Gain",
+        "Support Vector Machines (SVM) & Kernel Functions",
+        "K-Means Clustering, PCA & Cross-Validation Metrics"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 4,
+      "privateStoragePath": "pdfs/bca_spec_ml.pdf",
+      "fileSizeKb": 224,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "specialization",
+      "coverImageUrl": "/assets/aistudio/Machine_Learning_BCA_Question_Bank_1e49d965.png",
+      "imageUrl": "/assets/aistudio/Machine_Learning_BCA_Question_Bank_1e49d965.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "prod-spec-ds",
+      "semesterId": "sem-3",
+      "subjectCode": "SPEC-DS",
+      "subjectName": "DATA SCIENCE (DS)",
+      "description": "Specialization pack question bank for Data Science. Statistical inference, data wrangling with Pandas/NumPy, exploratory data analysis (EDA), hypothesis testing, and predictive modeling.",
+      "syllabusHighlights": [
+        "Probability Distributions, Central Limit Theorem & p-Values",
+        "Data Cleaning, Imputation & Outlier Detection in Python",
+        "Exploratory Data Analysis (EDA) & Matplotlib/Seaborn Workflows",
+        "Dimensionality Reduction & Feature Selection Techniques"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 3,
+      "privateStoragePath": "pdfs/bca_spec_ds.pdf",
+      "fileSizeKb": 216,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "specialization",
+      "coverImageUrl": "/assets/aistudio/Data_Science_Question_Bank_Cover_f9489954.png",
+      "imageUrl": "/assets/aistudio/Data_Science_Question_Bank_Cover_f9489954.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "prod-spec-cs",
+      "semesterId": "sem-3",
+      "subjectCode": "SPEC-CS",
+      "subjectName": "CYBER SECURITY (CS)",
+      "description": "Specialization pack question bank for Cyber Security. Cryptography (RSA, AES), network security protocols (SSL/TLS, IPSec), firewall architectures, ethical hacking, and vulnerability assessments.",
+      "syllabusHighlights": [
+        "Symmetric & Asymmetric Ciphers: DES, AES & RSA Cryptosystems",
+        "Digital Signatures, Hash Functions (SHA-256) & PKI",
+        "Network Attack Vectors: MITM, DDoS, SQL Injection & XSS",
+        "Firewalls, IDS/IPS Configuration & Security Incident Audits"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 3,
+      "privateStoragePath": "pdfs/bca_spec_cs.pdf",
+      "fileSizeKb": 215,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "specialization",
+      "coverImageUrl": "/assets/aistudio/Cyber_Security_Question_Bank_Cover_b9a7e2d8.png",
+      "imageUrl": "/assets/aistudio/Cyber_Security_Question_Bank_Cover_b9a7e2d8.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "prod-spec-iot",
+      "semesterId": "sem-3",
+      "subjectCode": "SPEC-IOT",
+      "subjectName": "ITES & IOT (ITES)",
+      "description": "Specialization pack question bank for ITES & Internet of Things. Sensor interfacing, microcontroller architectures (Arduino/ESP32), IoT communication protocols (MQTT, CoAP), and cloud IoT platforms.",
+      "syllabusHighlights": [
+        "IoT Architecture: Perception, Network, & Application Layers",
+        "Sensor & Actuator Interfacing with Embedded Controllers",
+        "IoT Communication: MQTT, CoAP, ZigBee, and LoRaWAN",
+        "Cloud IoT Integration, Edge Computing & Smart City Case Studies"
+      ],
+      "price": 20,
+      "originalPrice": 49,
+      "pageCount": 3,
+      "privateStoragePath": "pdfs/bca_spec_iot.pdf",
+      "fileSizeKb": 217,
+      "published": true,
+      "examYear": "2024-2025 Edition",
+      "paperType": "specialization",
+      "coverImageUrl": "/assets/aistudio/ITES___IoT_BCA_Study_Guide_4a8dde20.png",
+      "imageUrl": "/assets/aistudio/ITES___IoT_BCA_Study_Guide_4a8dde20.png",
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    }
+  ],
+  "students": [],
+  "orders": [
+    {
+      "orderId": "BCA-076348",
+      "userId": "std_1794821119246",
+      "studentName": "Sayan Kumar Patra",
+      "studentEmail": "sayankumarpatra2006@gmail.com",
+      "studentMobile": "8145775413",
+      "collegeName": "",
+      "studentId": "",
+      "selectedProductIds": [
+        "prod-bca-aec3-bengali",
+        "prod-bca-maj3",
+        "prod-bca-mdc3",
+        "prod-bca-min3",
+        "prod-bca-sec3",
+        "prod-spec-ml"
+      ],
+      "items": [
+        {
+          "price": 20,
+          "productId": "prod-bca-aec3-bengali",
+          "subjectCode": "AEC-3 (BEN)",
+          "subjectName": "BENGALI AEC-3"
+        },
+        {
+          "price": 20,
+          "productId": "prod-bca-maj3",
+          "subjectCode": "MAJ-3",
+          "subjectName": "COMPUTER ARCHITECTURE MAJ-3"
+        },
+        {
+          "price": 20,
+          "productId": "prod-bca-mdc3",
+          "subjectCode": "MDC-3",
+          "subjectName": "BUSNIESS ETHICS & CSR MDC-3"
+        },
+        {
+          "price": 20,
+          "productId": "prod-bca-min3",
+          "subjectCode": "MIN-3",
+          "subjectName": "BUSINESS ENVIRONMENT MIN-3"
+        },
+        {
+          "price": 20,
+          "productId": "prod-bca-sec3",
+          "subjectCode": "SEC-3",
+          "subjectName": "ADVANCED DATABASES SYSTEMS SEC-3"
+        },
+        {
+          "price": 20,
+          "productId": "prod-spec-ml",
+          "subjectCode": "SPEC-ML",
+          "subjectName": "MACHINE LEARNING (ML)"
+        }
+      ],
+      "totalAmount": 99,
+      "paymentStatus": "verified",
+      "paymentReference": "WhatsApp Screenshot Verification",
+      "paymentGatewayOrderId": "",
+      "paymentGatewayPaymentId": "",
+      "paymentGatewaySignature": "",
+      "ipAddress": "127.0.0.1",
+      "userAgent": "",
+      "createdAt": "2026-11-16T09:25:19.364Z",
+      "verifiedAt": "2026-11-16T09:26:34.318Z"
+    }
+  ],
+  "purchases": [
+    {
+      "purchaseId": "pur-1794822000402-mzva",
+      "userId": "std_1794821119246",
+      "productId": "prod-bca-aec3-bengali",
+      "orderId": "BCA-076348",
+      "accessStatus": "active",
+      "createdAt": "2026-11-16T09:25:19.364Z"
+    },
+    {
+      "purchaseId": "pur-1794822000402-9wbc",
+      "userId": "std_1794821119246",
+      "productId": "prod-bca-maj3",
+      "orderId": "BCA-076348",
+      "accessStatus": "active",
+      "createdAt": "2026-11-16T09:25:19.364Z"
+    },
+    {
+      "purchaseId": "pur-1794822000402-2uj0",
+      "userId": "std_1794821119246",
+      "productId": "prod-bca-mdc3",
+      "orderId": "BCA-076348",
+      "accessStatus": "active",
+      "createdAt": "2026-11-16T09:25:19.364Z"
+    },
+    {
+      "purchaseId": "pur-1794822000402-18jp",
+      "userId": "std_1794821119246",
+      "productId": "prod-bca-min3",
+      "orderId": "BCA-076348",
+      "accessStatus": "active",
+      "createdAt": "2026-11-16T09:25:19.364Z"
+    },
+    {
+      "purchaseId": "pur-1794822000402-6q31",
+      "userId": "std_1794821119246",
+      "productId": "prod-bca-sec3",
+      "orderId": "BCA-076348",
+      "accessStatus": "active",
+      "createdAt": "2026-11-16T09:25:19.364Z"
+    },
+    {
+      "purchaseId": "pur-1794822000402-l0ha",
+      "userId": "std_1794821119246",
+      "productId": "prod-spec-ml",
+      "orderId": "BCA-076348",
+      "accessStatus": "active",
+      "createdAt": "2026-11-16T09:25:19.364Z"
+    }
+  ],
+  "devices": [],
+  "viewerSessions": [],
+  "adminAuditLogs": [
+    {
+      "adminId": "admin_session",
+      "action": "ADMIN_LOGIN",
+      "details": "Administrator logged into management console.",
+      "id": "log-1794822060915-ue77",
+      "timestamp": "2026-11-16T09:41:00.915Z"
+    },
+    {
+      "id": "log-clear-1794817121625",
+      "adminId": "admin",
+      "action": "CLEAR_ALL_CUSTOMERS",
+      "details": "Removed all previous customer profiles, orders, purchases, and device bindings from live server and Firebase RTDB.",
+      "timestamp": "2026-11-16T08:18:41.625Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "DELETE_CUSTOMER",
+      "targetId": "nonexistent_probe",
+      "targetType": "STUDENT",
+      "details": "Permanently deleted customer \"nonexistent_probe\" (0 order(s) removed, all PDF access & device bindings revoked).",
+      "id": "log-1794814970499-2epn",
+      "timestamp": "2026-11-16T07:42:50.499Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "DELETE_CUSTOMER",
+      "targetId": "std-1794814170772-nc576",
+      "targetType": "STUDENT",
+      "details": "Permanently deleted customer \"Temp Fake Customer\" (1 order(s) removed, all PDF access & device bindings revoked).",
+      "id": "log-1794814171192-edj8",
+      "timestamp": "2026-11-16T07:29:31.192Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "APPROVE_ORDER",
+      "targetId": "ORD-202611-34DA86",
+      "targetType": "ORDER",
+      "details": "Approved payment for order ORD-202611-34DA86 (Temp Fake Customer, ₹20). Full PDF access granted for 1 subjects.",
+      "id": "log-1794814170780-6jq3",
+      "timestamp": "2026-11-16T07:29:30.780Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "UPDATE_OFFER",
+      "targetId": "offer-launch-99",
+      "targetType": "OFFER",
+      "details": "Updated offer \"Special Launch Offer\" (₹99 / Regular ₹149, Active: true, Expiry: 2027-03-31T23:59:59.000Z)",
+      "id": "log-1794814065993-d8v8",
+      "timestamp": "2026-11-16T07:27:45.993Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "UPDATE_OFFER",
+      "targetId": "offer-launch-99",
+      "targetType": "OFFER",
+      "details": "Updated offer \"Special Launch Offer\" (₹99 / Regular ₹149, Active: false, Expiry: 2027-03-31T23:59:59.000Z)",
+      "id": "log-1794814042713-y3sq",
+      "timestamp": "2026-11-16T07:27:22.713Z"
+    },
+    {
+      "adminId": "admin_session",
+      "action": "ADMIN_LOGIN",
+      "details": "Administrator logged into management console.",
+      "id": "log-1794814036996-w75l",
+      "timestamp": "2026-11-16T07:27:16.996Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "UPDATE_PACKAGE",
+      "targetId": "pkg-bca-sem3-full",
+      "targetType": "PACKAGE",
+      "details": "Updated package \"BCA 3rd Semester Complete Study Package\" (Core ₹69/₹99, Full ₹99/₹149, Active: false)",
+      "id": "log-1794814023774-wt7b",
+      "timestamp": "2026-11-16T07:27:03.774Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "DELETE_ORDER",
+      "targetId": "ORD-202611-C57C5C",
+      "targetType": "ORDER",
+      "details": "Deleted order ORD-202611-C57C5C (Verify Flow Check, ₹20) and associated access records.",
+      "id": "log-1794813358818-akdw",
+      "timestamp": "2026-11-16T07:15:58.818Z"
+    },
+    {
+      "adminId": "payment-submission",
+      "action": "PAYMENT_SUBMITTED_FOR_VERIFICATION",
+      "targetId": "ORD-202611-C57C5C",
+      "targetType": "ORDER",
+      "details": "Payment submitted ₹20 by Verify Flow Check (verify_check@example.com). Method: WhatsApp Screenshot Verification. Awaiting Admin verification before unlocking access.",
+      "id": "log-1794813338729-09vw",
+      "timestamp": "2026-11-16T07:15:38.729Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "DELETE_ORDER",
+      "targetId": "BCA-199535",
+      "targetType": "ORDER",
+      "details": "Deleted order BCA-199535 (Jishu Bera, ₹99) and associated access records.",
+      "id": "log-1794812898444-68g2",
+      "timestamp": "2026-11-16T07:08:18.444Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "UPDATE_SUBJECT",
+      "targetId": "prod-bca-maj3",
+      "targetType": "PRODUCT",
+      "details": "Updated subject MAJ-3 (Price: ₹20, Regular: ₹49, Published: true)",
+      "id": "log-1794812612952-fkxo",
+      "timestamp": "2026-11-16T07:03:32.952Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "UPDATE_SUBJECT",
+      "targetId": "prod-bca-maj3",
+      "targetType": "PRODUCT",
+      "details": "Updated subject MAJ-3 (Price: ₹45, Regular: ₹49, Published: true)",
+      "id": "log-1794812612942-mldy",
+      "timestamp": "2026-11-16T07:03:32.942Z"
+    },
+    {
+      "adminId": "admin_session",
+      "action": "ADMIN_LOGIN",
+      "details": "Administrator logged into management console.",
+      "id": "log-1794812612921-muhe",
+      "timestamp": "2026-11-16T07:03:32.921Z"
+    },
+    {
+      "adminId": "admin_session",
+      "action": "ADMIN_LOGIN",
+      "details": "Administrator logged into management console.",
+      "id": "log-1794812599830-sie3",
+      "timestamp": "2026-11-16T07:03:19.830Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "APPROVE_ORDER",
+      "targetId": "ORD-202611-297909",
+      "targetType": "ORDER",
+      "details": "Approved payment for order ORD-202611-297909 (Ananya Mukherjee, ₹198). Full PDF access granted for 2 subjects.",
+      "id": "log-1794391129346-rdgq",
+      "timestamp": "2026-11-11T09:58:49.346Z"
+    },
+    {
+      "adminId": "payment-submission",
+      "action": "PAYMENT_SUBMITTED_FOR_VERIFICATION",
+      "targetId": "ORD-202611-297909",
+      "targetType": "ORDER",
+      "details": "Payment submitted ₹198 by Ananya Mukherjee (ananya@student.com). Reference: 998877665544. Awaiting Admin verification before unlocking access.",
+      "id": "log-1794391129329-25vv",
+      "timestamp": "2026-11-11T09:58:49.329Z"
+    },
+    {
+      "adminId": "payment-submission",
+      "action": "PAYMENT_SUBMITTED_FOR_VERIFICATION",
+      "targetId": "ORD-202611-5E67A5",
+      "targetType": "ORDER",
+      "details": "Payment submitted ₹99 by Rahul Sen (sourav@gmail.com). Reference: 123456789012. Awaiting Admin verification before unlocking access.",
+      "id": "log-1794390646961-xg56",
+      "timestamp": "2026-11-11T09:50:46.961Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "APPROVE_ORDER",
+      "targetId": "ORD-202611-A769BC",
+      "targetType": "ORDER",
+      "details": "Approved payment for order ORD-202611-A769BC (BCA Live Test Student, ₹178). Full PDF access granted for 2 subjects.",
+      "id": "log-1794384790278-iij5",
+      "timestamp": "2026-11-11T08:13:10.278Z"
+    },
+    {
+      "adminId": "admin_session",
+      "action": "ADMIN_LOGIN",
+      "details": "Administrator logged into management console.",
+      "id": "log-1794381228499-jx1b",
+      "timestamp": "2026-11-11T07:13:48.499Z"
+    },
+    {
+      "adminId": "admin_session",
+      "action": "ADMIN_LOGIN",
+      "details": "Administrator logged into management console.",
+      "id": "log-1794380954375-bgn7",
+      "timestamp": "2026-11-11T07:09:14.375Z"
+    },
+    {
+      "adminId": "admin",
+      "action": "APPROVE_ORDER",
+      "targetId": "ORD-202611-63B905",
+      "targetType": "ORDER",
+      "details": "Approved payment for order ORD-202611-63B905 (Sourav Das, ₹99). Full PDF access granted for 1 subjects.",
+      "id": "log-1794377268010-nmrv",
+      "timestamp": "2026-11-11T06:07:48.010Z"
+    },
+    {
+      "adminId": "payment-submission",
+      "action": "PAYMENT_SUBMITTED_FOR_VERIFICATION",
+      "targetId": "ORD-202611-63B905",
+      "targetType": "ORDER",
+      "details": "Payment submitted ₹99 by Sourav Das (sourav@gmail.com). Reference: upi_431209845612. Awaiting Admin verification before unlocking access.",
+      "id": "log-1794377242730-vvgj",
+      "timestamp": "2026-11-11T06:07:22.730Z"
+    },
+    {
+      "adminId": "admin_session",
+      "action": "ADMIN_LOGIN",
+      "details": "Administrator logged into management console.",
+      "id": "log-1794376429439-yjbl",
+      "timestamp": "2026-11-11T05:53:49.439Z"
+    },
+    {
+      "id": "log-seed-1",
+      "adminId": "system",
+      "action": "SYSTEM_CLEAN_BOOTSTRAP",
+      "details": "Database updated with 11 real official university Question Bank PDFs and verified page counts.",
+      "timestamp": "2026-11-10T21:45:00.000Z"
+    }
+  ],
+  "banners": [
+    {
+      "id": "banner-welcome",
+      "title": "Welcome to BCA STUDY POINT - Your Complete Exam Preparation Partner",
+      "heading": "",
+      "subtitle": "",
+      "description": "",
+      "buttonText": "",
+      "buttonLink": "#packages-pricing",
+      "imageUrl": "/assets/aistudio/Welcome_to_BCA_Study_Point_005ca426.png",
+      "alt": "Welcome to BCA STUDY POINT - Smart Study Materials for BCA Students: Notes, Question Bank, PYQ, Video Explanation, Practice Sets",
+      "order": 1,
+      "active": true,
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "banner-launch-offer",
+      "title": "Special Launch Offer - BCA 3rd Semester Complete Study Package at ₹99 Only",
+      "heading": "",
+      "subtitle": "",
+      "description": "",
+      "buttonText": "",
+      "buttonLink": "#packages-pricing",
+      "imageUrl": "/assets/aistudio/BCA_3rd_Semester_Launch_Offer_b41d8881.png",
+      "alt": "Special Launch Offer - BCA 3rd Semester Complete Study Package at ₹99 Only (Regular ₹199) - Limited Time Offer",
+      "order": 2,
+      "active": true,
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    },
+    {
+      "id": "banner-benefits-policies",
+      "title": "Our Benefits & Policies - What You Get & How We Work",
+      "heading": "",
+      "subtitle": "",
+      "description": "",
+      "buttonText": "",
+      "buttonLink": "#packages-pricing",
+      "imageUrl": "/assets/aistudio/BCA_Study_Point_Benefits___Policies_6c4db866.png",
+      "alt": "Our Benefits & Policies - Key Benefits and Policy Guidelines for BCA Students",
+      "order": 3,
+      "active": true,
+      "createdAt": "2026-11-10T00:00:00.000Z",
+      "updatedAt": "2026-11-10T00:00:00.000Z"
+    }
+  ],
+  "packages": [
+    {
+      "id": "pkg-bca-sem3-full",
+      "name": "BCA 3rd Semester Complete Study Package",
+      "description": "Includes 4 Compulsory Core Subjects + Optional Language Add-on + Optional Specialization Paper.",
+      "compulsoryProductIds": [
+        "prod-bca-maj3",
+        "prod-bca-min3",
+        "prod-bca-mdc3",
+        "prod-bca-sec3"
+      ],
+      "languageProductIds": [
+        "prod-bca-aec3-bengali",
+        "prod-bca-aec3-sanskrit"
+      ],
+      "specializationProductIds": [
+        "prod-spec-ds",
+        "prod-spec-ai",
+        "prod-spec-cs",
+        "prod-spec-ml",
+        "prod-spec-iot"
+      ],
+      "coreRegularPrice": 99,
+      "coreOfferPrice": 69,
+      "languageRegularPrice": 15,
+      "languageOfferPrice": 10,
+      "specializationRegularPrice": 35,
+      "specializationOfferPrice": 20,
+      "fullPackageRegularPrice": 149,
+      "fullPackageOfferPrice": 99,
+      "active": false,
+      "updatedAt": "2026-11-16T07:27:45.992Z"
+    }
+  ],
+  "offers": [
+    {
+      "id": "offer-launch-99",
+      "title": "Special Launch Offer",
+      "badgeText": "Up to 34% OFF",
+      "bannerText": "BCA 3rd Semester Complete Study Package at ₹99 Only",
+      "description": "4 Compulsory Core + 1 Language + 1 Specialization complete exam question bank bundle.",
+      "regularPrice": 149,
+      "offerPrice": 99,
+      "discountPercent": 34,
+      "startDate": "2026-11-01T00:00:00.000Z",
+      "expiryDate": "2027-03-31T23:59:59.000Z",
+      "active": true,
+      "isFullPackageOffer": true,
+      "updatedAt": "2026-11-16T07:27:45.992Z"
+    }
+  ],
+  "siteSettings": {
+    "tagline": "Your Exam Preparation Partner",
+    "announcement": {
+      "enabled": false,
+      "text": "🔥 BCA 3rd Semester Complete Study Package Launch Offer: Get all 6 Subjects at ₹99 Only!",
+      "link": "#packages-pricing"
+    },
+    "homepage": {
+      "sectionBadge": "BCA 3rd Semester · Solved Question Banks",
+      "sectionTitle": "Package Selection & Pricing",
+      "editionLabel": "2024-2025 Edition",
+      "compulsoryNotice": "Students must select all 4 compulsory subjects.",
+      "optionalNotice": "2 additional optional sections are available. Students can choose them according to their preference.",
+      "howItWorksTitle": "How It Works",
+      "featuredProductIds": [
+        "prod-bca-maj3",
+        "prod-bca-min3",
+        "prod-bca-mdc3",
+        "prod-bca-sec3"
+      ]
+    },
+    "payment": {
+      "upiId": "BHARATPE2D0I0H4R5P81095@unitype",
+      "qrCodeUrl": "/assets/aistudio/WhatsApp_Image_2026-11-10_at_7.58.34_PM_43197c9f.jpeg",
+      "primaryPhone": "8145775413",
+      "whatsappPhone": "8145775413"
+    },
+    "updatedAt": "2026-11-10T00:00:00.000Z"
+  }
+}
