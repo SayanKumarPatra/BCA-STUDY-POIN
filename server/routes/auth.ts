@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { db } from '../db';
 import { firebaseSync } from '../firebaseSync';
+import { hasValidAdminAuth, hashDeviceToken, type AuthenticatedRequest } from '../authMiddleware';
 
 export const authRouter = Router();
 
@@ -382,10 +383,22 @@ authRouter.post('/student-access', async (req, res) => {
  * POST /api/auth/student-logout
  * Releases the active device session so the student can log in from another device!
  */
-authRouter.post('/student-logout', (req, res) => {
+authRouter.post('/student-logout', (req: AuthenticatedRequest, res) => {
   try {
-    const { studentId } = req.body;
+    const { studentId, deviceToken } = req.body || {};
     if (studentId) {
+      const bound = db
+        .getDevices()
+        .find((d) => d.userId === studentId && d.registrationStatus === 'active');
+      if (bound && !hasValidAdminAuth(req)) {
+        if (!deviceToken || hashDeviceToken(String(deviceToken)) !== bound.deviceTokenHash) {
+          return res.status(403).json({
+            success: false,
+            error: 'DEVICE_TOKEN_MISMATCH',
+            message: 'Only the currently bound device can release this session.',
+          });
+        }
+      }
       db.releaseStudentDevice(studentId);
     }
     res.json({ success: true, message: 'Logged out successfully' });

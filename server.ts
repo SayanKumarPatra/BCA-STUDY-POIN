@@ -10,6 +10,12 @@ import { authRouter } from './server/routes/auth';
 import { pdfService } from './server/pdfService';
 import { firebaseSync } from './server/firebaseSync';
 import { db, PUBLIC_UPLOADS_DIR } from './server/db';
+import {
+  createRateLimiter,
+  csrfOriginGuard,
+  inputSanitizerMiddleware,
+  startAutomatedBackupScheduler,
+} from './server/security';
 
 dotenv.config();
 
@@ -21,13 +27,24 @@ async function startServer() {
   const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : 3000;
   const isProd = process.env.NODE_ENV === 'production';
 
-  app.use(express.json({ limit: '6mb' }));
-  app.use(express.urlencoded({ extended: true }));
+  app.disable('x-powered-by');
+  app.set('trust proxy', 1);
 
-  // Defensive security headers
-  app.use((_req, res, next) => {
+  app.use(express.json({ limit: '6mb' }));
+  app.use(express.urlencoded({ extended: true, limit: '2mb' }));
+
+  // Comprehensive defensive security headers
+  app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    if (isProd || req.secure || req.headers['x-forwarded-proto'] === 'https') {
+      res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+    if (req.path.startsWith('/api/admin') || req.path.startsWith('/api/auth')) {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+      res.setHeader('Pragma', 'no-cache');
+    }
     next();
   });
 
@@ -37,17 +54,47 @@ async function startServer() {
     express.static(PUBLIC_UPLOADS_DIR, {
       setHeaders: (res) => {
         res.setHeader('X-Content-Type-Options', 'nosniff');
+        res.setHeader('Content-Security-Policy', "default-src 'none'; img-src 'self' data:; style-src 'none'; script-src 'none'");
       },
     })
   );
 
+  // API Input Sanitization, CSRF Origin Verification & Rate Limiting
+  const generalApiLimiter = createRateLimiter({
+    name: 'general-api',
+    windowMs: 60 * 1000,
+    maxRequests: 240,
+  });
+  const authApiLimiter = createRateLimiter({
+    name: 'student-auth',
+    windowMs: 15 * 60 * 1000,
+    maxRequests: 35,
+  });
+  const checkoutApiLimiter = createRateLimiter({
+    name: 'checkout-orders',
+    windowMs: 15 * 60 * 1000,
+    maxRequests: 30,
+  });
+  const viewerApiLimiter = createRateLimiter({
+    name: 'pdf-viewer',
+    windowMs: 5 * 60 * 1000,
+    maxRequests: 80,
+  });
+
+  app.use('/api', inputSanitizerMiddleware);
+  app.use('/api', csrfOriginGuard);
+  app.use('/api', generalApiLimiter);
+
   // Basic request logger
-  app.use((req, res, next) => {
+  app.use((req, _res, next) => {
     if (req.path.startsWith('/api')) {
       console.log(`[API] ${req.method} ${req.path}`);
     }
     next();
   });
+
+  // Start automated read-only database backup snapshots (never modifies live DB)
+  startAutomatedBackupScheduler();
 
   // Initialize seed BCA Question Bank PDFs in private storage
   try {
@@ -68,16 +115,16 @@ async function startServer() {
     console.error('Error initializing seed question banks:', err);
   }
 
-  // Mount API Routers
+  // Mount API Routers with targeted rate limiters
   app.use('/api', productsRouter);
-  app.use('/api/auth', authRouter);
-  app.use('/api/checkout', ordersRouter);
+  app.use('/api/auth', authApiLimiter, authRouter);
+  app.use('/api/checkout', checkoutApiLimiter, ordersRouter);
   app.use('/api/orders', ordersRouter);
-  app.use('/api/viewer', viewerRouter);
+  app.use('/api/viewer', viewerApiLimiter, viewerRouter);
   app.use('/api/admin', adminRouter);
 
   // Health check endpoint
-  app.get('/api/health', (req, res) => {
+  app.get('/api/health', (_req, res) => {
     res.json({
       status: 'healthy',
       app: 'BCA STUDY POINT',
@@ -98,10 +145,11 @@ async function startServer() {
   app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
     if (req.path.startsWith('/api')) {
       console.error('[API Error]', err);
-      return res.status(err.status || 500).json({
+      const status = err.status || 500;
+      return res.status(status).json({
         success: false,
         error: err.code || 'SERVER_ERROR',
-        message: err.message || 'Internal server error occurred.',
+        message: status >= 500 && isProd ? 'Internal server error occurred.' : err.message || 'Internal server error occurred.',
       });
     }
     next(err);
@@ -123,7 +171,7 @@ async function startServer() {
     // Serve static files in production
     const distPath = path.resolve(__dirname, 'dist');
     app.use(express.static(distPath));
-    app.get('*', (req, res) => {
+    app.get('*', (_req, res) => {
       res.sendFile(path.resolve(distPath, 'index.html'));
     });
   }

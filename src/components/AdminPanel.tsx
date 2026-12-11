@@ -118,6 +118,8 @@ const toIstDateKeyClient = (isoOrDate: string | Date): string => {
 export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(Boolean(getStoredAdminKey()));
   const [loginInput, setLoginInput] = useState('');
+  const [mfaRequired, setMfaRequired] = useState(false);
+  const [totpInput, setTotpInput] = useState('');
   const [loginError, setLoginError] = useState('');
   const [isLoggingIn, setIsLoggingIn] = useState(false);
 
@@ -305,11 +307,26 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
     setLoginError('');
     setIsLoggingIn(true);
     try {
-      const res = await api.adminLogin(loginInput);
-      setStoredAdminKey(res.adminKey);
-      setIsAuthenticated(true);
-      setLoginInput('');
+      const res = await api.adminLogin(loginInput, mfaRequired ? totpInput : undefined);
+      if (res.mfaRequired && !res.success) {
+        setMfaRequired(true);
+        setLoginError('');
+        return;
+      }
+      const token = res.sessionToken || res.adminKey;
+      if (res.success && token) {
+        setStoredAdminKey(token);
+        setIsAuthenticated(true);
+        setLoginInput('');
+        setTotpInput('');
+        setMfaRequired(false);
+      } else {
+        setLoginError(res.message || 'Authentication failed.');
+      }
     } catch (err: any) {
+      if (err?.errorCode === 'INVALID_MFA_CODE') {
+        setMfaRequired(true);
+      }
       setLoginError(err.message || 'Invalid Administrator Password / Key.');
     } finally {
       setIsLoggingIn(false);
@@ -317,8 +334,11 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
   };
 
   const handleLogout = () => {
+    api.adminLogout().catch(() => {});
     setStoredAdminKey(null);
     setIsAuthenticated(false);
+    setMfaRequired(false);
+    setTotpInput('');
     setStats(null);
   };
 
@@ -710,7 +730,7 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
                 <input
                   type="password"
                   required
-                  autoFocus
+                  autoFocus={!mfaRequired}
                   value={loginInput}
                   onChange={(e) => setLoginInput(e.target.value)}
                   placeholder="Enter admin password"
@@ -718,6 +738,29 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
                 />
               </div>
             </div>
+
+            {mfaRequired && (
+              <div>
+                <label className="block text-xs font-bold text-[#FFE7A3] mb-1.5">
+                  6-Digit Authenticator Code (MFA)
+                </label>
+                <input
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  autoFocus
+                  value={totpInput}
+                  onChange={(e) => setTotpInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                  placeholder="000000"
+                  className="w-full px-4 py-2.5 text-center text-lg font-mono font-bold tracking-[0.4em] rounded-xl bg-black/50 border border-[#FFD34E]/60 text-[#FFD34E] placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#FFD34E]/40"
+                />
+                <p className="mt-1 text-[11px] text-white/65">
+                  Enter the current 6-digit code from Google Authenticator or Authy.
+                </p>
+              </div>
+            )}
 
             <button
               type="submit"

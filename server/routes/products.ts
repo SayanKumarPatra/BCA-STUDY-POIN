@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { db } from '../db';
+import { hasValidAdminAuth, type AuthenticatedRequest } from '../authMiddleware';
 
 export const productsRouter = Router();
 
@@ -7,9 +8,9 @@ export const productsRouter = Router();
  * GET /api/semesters
  * Fetch all published academic semesters (or all if query include_all=true with admin auth)
  */
-productsRouter.get('/semesters', (req, res) => {
+productsRouter.get('/semesters', (req: AuthenticatedRequest, res) => {
   try {
-    const includeAll = req.query.include_all === 'true';
+    const includeAll = req.query.include_all === 'true' && hasValidAdminAuth(req);
     const semesters = includeAll ? db.getSemesters() : db.getPublishedSemesters();
     res.json({
       success: true,
@@ -24,10 +25,10 @@ productsRouter.get('/semesters', (req, res) => {
  * GET /api/products
  * Fetch published BCA question bank subjects
  */
-productsRouter.get('/products', (req, res) => {
+productsRouter.get('/products', (req: AuthenticatedRequest, res) => {
   try {
     const semesterId = req.query.semesterId as string;
-    const includeAll = req.query.include_all === 'true';
+    const includeAll = req.query.include_all === 'true' && hasValidAdminAuth(req);
 
     let products = includeAll ? db.getProducts() : db.getPublishedProducts();
     if (semesterId) {

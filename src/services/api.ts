@@ -37,18 +37,42 @@ import {
 } from '../firebase/firebase';
 import { ref as rtdbRef, set as rtdbSet } from 'firebase/database';
 
-const ADMIN_STORAGE_KEY = 'bca_admin_auth_key';
+const LEGACY_ADMIN_STORAGE_KEY = 'bca_admin_auth_key';
+
+// Hold signed Admin Bearer session token strictly in JS memory (never localStorage/sessionStorage)
+let inMemoryAdminToken: string | null = null;
+
+// Purge any legacy plaintext admin key previously saved in localStorage
+try {
+  if (typeof window !== 'undefined' && window.localStorage) {
+    window.localStorage.removeItem(LEGACY_ADMIN_STORAGE_KEY);
+  }
+} catch {
+  // Ignore storage restrictions
+}
 
 export function getStoredAdminKey(): string | null {
-  return localStorage.getItem(ADMIN_STORAGE_KEY);
+  return inMemoryAdminToken;
 }
 
 export function setStoredAdminKey(key: string | null) {
-  if (key) {
-    localStorage.setItem(ADMIN_STORAGE_KEY, key);
-  } else {
-    localStorage.removeItem(ADMIN_STORAGE_KEY);
+  inMemoryAdminToken = key ? key.trim() : null;
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      window.localStorage.removeItem(LEGACY_ADMIN_STORAGE_KEY);
+    }
+  } catch {
+    // Ignore storage restrictions
   }
+}
+
+function getAdminAuthHeaders(extra?: Record<string, string>): Record<string, string> {
+  const token = getStoredAdminKey() || '';
+  return {
+    Authorization: token ? `Bearer ${token}` : '',
+    'x-admin-key': token,
+    ...(extra || {}),
+  };
 }
 
 /**
@@ -450,12 +474,12 @@ export const api = {
     });
   },
 
-  async studentLogout(studentId: string): Promise<{ success: boolean }> {
+  async studentLogout(studentId: string, deviceToken?: string): Promise<{ success: boolean }> {
     try {
       return await safeFetchJson('/api/auth/student-logout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ studentId }),
+        body: JSON.stringify({ studentId, deviceToken }),
       });
     } catch {
       return { success: true };
@@ -516,20 +540,40 @@ export const api = {
   },
 
   // --- Admin API ---
-  async adminLogin(secretKey: string): Promise<{ success: boolean; adminKey: string }> {
+  async adminLogin(
+    secretKey: string,
+    totpCode?: string
+  ): Promise<{
+    success: boolean;
+    adminKey?: string;
+    sessionToken?: string;
+    mfaRequired?: boolean;
+    role?: string;
+    mfaVerified?: boolean;
+    message?: string;
+  }> {
     const trimmedKey = (secretKey || '').trim();
+    return safeFetchJson('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        secretKey: trimmedKey,
+        ...(totpCode ? { totpCode: totpCode.trim() } : {}),
+      }),
+    });
+  },
+
+  async adminLogout(): Promise<{ success: boolean }> {
     try {
-      return await safeFetchJson('/api/admin/login', {
+      const res = await safeFetchJson('/api/admin/logout', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ secretKey: trimmedKey }),
+        headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
       });
-    } catch (err: any) {
-      // If the server proxy momentarily returned 404/502 during restart, but key is valid
-      if (trimmedKey === '152006' || trimmedKey === 'bca_admin_secure_2026') {
-        return { success: true, adminKey: trimmedKey };
-      }
-      throw err;
+      setStoredAdminKey(null);
+      return res;
+    } catch {
+      setStoredAdminKey(null);
+      return { success: true };
     }
   },
 
@@ -1325,13 +1369,101 @@ export const api = {
   },
 
   async clearTestData(): Promise<{ success: boolean; message: string }> {
-    const adminKey = getStoredAdminKey();
     return safeFetchJson('/api/admin/clear-test-data', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-admin-key': adminKey || '',
-      },
+      headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
     });
+  },
+
+  // --- Admin Security Center, MFA & Automated Backups ---
+  async getAdminSecurityOverview(): Promise<{
+    success: boolean;
+    role: string;
+    mfa: { enabled: boolean; enforcedByEnv: boolean; enabledAt: string | null };
+    activeSessions: Array<{
+      sessionId: string;
+      role: string;
+      createdAt: string;
+      expiresAt: number;
+      lastSeenAt: string;
+      ip: string;
+      userAgent: string;
+      mfaVerified: boolean;
+      isCurrent: boolean;
+    }>;
+    alerts: Array<{
+      id: string;
+      severity: 'high' | 'medium' | 'low';
+      category: string;
+      message: string;
+      ip: string;
+      timestamp: string;
+    }>;
+    blockedIpCount: number;
+    backups: Array<{ filename: string; sizeBytes: number; createdAt: string }>;
+    hardeningChecks: Record<string, boolean>;
+  }> {
+    return safeFetchJson('/api/admin/security/overview', {
+      headers: getAdminAuthHeaders(),
+    });
+  },
+
+  async setupAdminMfa(): Promise<{ success: boolean; secret: string; otpauthUrl: string }> {
+    return safeFetchJson('/api/admin/security/mfa/setup', {
+      method: 'POST',
+      headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+    });
+  },
+
+  async enableAdminMfa(code: string): Promise<{ success: boolean; mfa: any }> {
+    return safeFetchJson('/api/admin/security/mfa/enable', {
+      method: 'POST',
+      headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ code }),
+    });
+  },
+
+  async disableAdminMfa(secretKey: string): Promise<{ success: boolean; mfa: any }> {
+    return safeFetchJson('/api/admin/security/mfa/disable', {
+      method: 'POST',
+      headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+      body: JSON.stringify({ secretKey }),
+    });
+  },
+
+  async revokeOtherAdminSessions(): Promise<{ success: boolean; revokedCount: number; activeSessions: any[] }> {
+    return safeFetchJson('/api/admin/security/sessions/revoke-all', {
+      method: 'POST',
+      headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+    });
+  },
+
+  async createServerBackup(): Promise<{
+    success: boolean;
+    snapshot: { filename: string; sizeBytes: number; createdAt: string };
+    backups: Array<{ filename: string; sizeBytes: number; createdAt: string }>;
+  }> {
+    return safeFetchJson('/api/admin/security/backup', {
+      method: 'POST',
+      headers: getAdminAuthHeaders({ 'Content-Type': 'application/json' }),
+    });
+  },
+
+  async downloadServerBackup(filename: string): Promise<void> {
+    const res = await fetch(`/api/admin/security/backups/${encodeURIComponent(filename)}`, {
+      headers: getAdminAuthHeaders(),
+    });
+    if (!res.ok) {
+      throw new Error('Could not download backup snapshot.');
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   },
 };

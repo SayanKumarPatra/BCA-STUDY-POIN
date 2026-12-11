@@ -4,6 +4,7 @@ import multer from 'multer';
 import path from 'path';
 import fs from 'fs';
 import { db, PUBLIC_UPLOADS_DIR } from '../db';
+import { getClientIp, isValidRasterImageOnDisk, recordSecurityAlert } from '../security';
 import type { Order, OrderItem } from '../../src/types';
 
 export const ordersRouter = Router();
@@ -47,6 +48,23 @@ ordersRouter.post('/upload-screenshot', uploadScreenshot.single('screenshot'), (
   try {
     if (!req.file) {
       return res.status(400).json({ success: false, error: 'Please select a screenshot image.' });
+    }
+    if (!isValidRasterImageOnDisk(req.file.path)) {
+      try {
+        fs.unlinkSync(req.file.path);
+      } catch {
+        // Ignore cleanup error
+      }
+      recordSecurityAlert({
+        severity: 'high',
+        category: 'MALICIOUS_UPLOAD_BLOCKED',
+        message: `Blocked spoofed payment screenshot upload (${req.file.originalname}).`,
+        ip: getClientIp(req),
+      });
+      return res.status(400).json({
+        success: false,
+        error: 'Uploaded file is not a valid raster image (PNG, JPG, WEBP, or GIF).',
+      });
     }
     const imageUrl = `/uploads/${req.file.filename}`;
     res.json({ success: true, imageUrl });
@@ -298,9 +316,11 @@ ordersRouter.get('/user/:userId', async (req, res) => {
       };
     });
 
+    const sanitizedOrders = orders.map(({ ipAddress: _ip, ...safeOrder }) => safeOrder);
+
     res.json({
       success: true,
-      orders,
+      orders: sanitizedOrders,
       purchases: purchasedProducts,
     });
   } catch (error: any) {

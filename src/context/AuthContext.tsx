@@ -105,7 +105,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     if (studentToLogout?.id) {
       // Release server-side and realtime active device session so another device can log in!
-      api.studentLogout(studentToLogout.id).catch(() => {});
+      api.studentLogout(studentToLogout.id, deviceInfo.token).catch(() => {});
       releaseActiveDeviceRealtime(studentToLogout.id).catch(() => {});
     }
   };

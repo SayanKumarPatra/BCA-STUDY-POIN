@@ -4,7 +4,37 @@ import path from 'path';
 import fs from 'fs';
 import { db, PDF_STORAGE_DIR, PUBLIC_UPLOADS_DIR } from '../db';
 import { pdfService } from '../pdfService';
-import { ADMIN_SECRET_KEY, isValidAdminKey, requireAdmin } from '../authMiddleware';
+import {
+  isValidAdminKey,
+  requireAdmin,
+  requireAdminRole,
+  type AuthenticatedRequest,
+} from '../authMiddleware';
+import {
+  beginMfaSetup,
+  checkAdminLoginLockout,
+  clearAdminLoginFailures,
+  confirmEnableMfa,
+  createAdminSession,
+  createDatabaseBackupSnapshot,
+  disableMfa,
+  getActiveMfaSecret,
+  getBlockedIpCount,
+  getClientIp,
+  getMfaStatus,
+  getSecurityAlerts,
+  isAdminMfaEnabled,
+  isValidPdfFileOnDisk,
+  isValidRasterImageOnDisk,
+  listActiveAdminSessions,
+  listDatabaseBackups,
+  recordAdminLoginFailure,
+  recordSecurityAlert,
+  resolveSafeBackupPath,
+  revokeAdminSession,
+  revokeOtherAdminSessions,
+  verifyTotpCode,
+} from '../security';
 
 export const adminRouter = Router();
 
@@ -27,7 +57,7 @@ const upload = multer({
   storage,
   limits: { fileSize: 50 * 1024 * 1024 }, // 50 MB
   fileFilter: (req, file, cb) => {
-    if (file.mimetype === 'application/pdf' || file.originalname.toLowerCase().endsWith('.pdf')) {
+    if (file.mimetype === 'application/pdf' && file.originalname.toLowerCase().endsWith('.pdf')) {
       cb(null, true);
     } else {
       cb(new Error('Only valid PDF files are allowed.'));
@@ -120,28 +150,114 @@ function getDateRangeBounds(range: string, startDate?: string, endDate?: string)
 
 /**
  * POST /api/admin/login
- * Verify admin credentials (preserved untouched)
+ * Brute-force protected Admin login with optional TOTP Multi-Factor Authentication
+ * and signed HMAC-SHA256 Bearer session tokens (RBAC: super_admin).
  */
 adminRouter.post('/login', (req, res) => {
-  const { secretKey } = req.body;
-  if (isValidAdminKey(secretKey)) {
-    const activeKey = (typeof secretKey === 'string' && secretKey.trim()) || ADMIN_SECRET_KEY;
-    db.logAdminAction({
-      adminId: 'admin_session',
-      action: 'ADMIN_LOGIN',
-      details: 'Administrator logged into management console.',
-    });
-    return res.json({
-      success: true,
-      message: 'Admin authenticated successfully',
-      adminKey: activeKey,
+  const ip = getClientIp(req);
+  const lockout = checkAdminLoginLockout(ip);
+  if (lockout.locked) {
+    res.setHeader('Retry-After', String(lockout.retryAfterSec));
+    return res.status(429).json({
+      success: false,
+      error: 'LOGIN_LOCKED',
+      retryAfterSec: lockout.retryAfterSec,
+      message: `অতিরিক্ত ভুল চেষ্টার কারণে লগইন সাময়িকভাবে ব্লক করা হয়েছে। অনুগ্রহ করে ${Math.ceil(lockout.retryAfterSec / 60)} মিনিট পর আবার চেষ্টা করুন।`,
     });
   }
-  return res.status(401).json({
-    success: false,
-    error: 'INVALID_CREDENTIALS',
-    message: 'ভুল Admin Secret Key দেওয়া হয়েছে। অনুগ্রহ করে সঠিক পাসওয়ার্ড দিন।',
+
+  const { secretKey, totpCode } = req.body || {};
+  if (!isValidAdminKey(secretKey)) {
+    const failState = recordAdminLoginFailure(ip, 'Invalid Admin Secret Key');
+    if (failState.locked) {
+      res.setHeader('Retry-After', String(failState.retryAfterSec));
+      return res.status(429).json({
+        success: false,
+        error: 'LOGIN_LOCKED',
+        retryAfterSec: failState.retryAfterSec,
+        message: 'একাধিকবার ভুল পাসওয়ার্ড দেওয়ায় আপনার IP ১৫ মিনিটের জন্য ব্লক করা হয়েছে।',
+      });
+    }
+    return res.status(401).json({
+      success: false,
+      error: 'INVALID_CREDENTIALS',
+      attemptsRemaining: failState.attemptsRemaining,
+      message: `ভুল Admin Secret Key দেওয়া হয়েছে। বাকি চেষ্টা: ${failState.attemptsRemaining} বার।`,
+    });
+  }
+
+  // Step 2: Enforce TOTP MFA when enabled
+  let mfaVerified = false;
+  if (isAdminMfaEnabled()) {
+    const activeSecret = getActiveMfaSecret();
+    if (!totpCode || !String(totpCode).trim()) {
+      return res.status(200).json({
+        success: false,
+        mfaRequired: true,
+        message: 'Multi-Factor Authentication সক্রিয় আছে। আপনার Authenticator অ্যাপ থেকে ৬ সংখ্যার কোড দিন।',
+      });
+    }
+    if (!activeSecret || !verifyTotpCode(activeSecret, String(totpCode))) {
+      const failState = recordAdminLoginFailure(ip, 'Invalid MFA TOTP Code');
+      if (failState.locked) {
+        res.setHeader('Retry-After', String(failState.retryAfterSec));
+        return res.status(429).json({
+          success: false,
+          error: 'LOGIN_LOCKED',
+          retryAfterSec: failState.retryAfterSec,
+          message: 'একাধিকবার ভুল MFA কোড দেওয়ায় লগইন ১৫ মিনিটের জন্য ব্লক করা হয়েছে।',
+        });
+      }
+      return res.status(401).json({
+        success: false,
+        mfaRequired: true,
+        error: 'INVALID_MFA_CODE',
+        attemptsRemaining: failState.attemptsRemaining,
+        message: `ভুল ৬ সংখ্যার MFA কোড। বাকি চেষ্টা: ${failState.attemptsRemaining} বার।`,
+      });
+    }
+    mfaVerified = true;
+  }
+
+  clearAdminLoginFailures(ip);
+  const { token, session } = createAdminSession({
+    role: 'super_admin',
+    ip,
+    userAgent: String(req.headers['user-agent'] || 'Web Browser'),
+    mfaVerified,
   });
+
+  db.logAdminAction({
+    adminId: session.sessionId,
+    action: 'ADMIN_LOGIN',
+    details: `Administrator logged in (Role: ${session.role}, MFA: ${mfaVerified ? 'Verified' : 'Standard'}, IP: ${ip}).`,
+  });
+
+  return res.json({
+    success: true,
+    message: 'Admin authenticated successfully',
+    sessionToken: token,
+    adminKey: token,
+    role: session.role,
+    expiresAt: session.expiresAt,
+    mfaVerified,
+  });
+});
+
+/**
+ * POST /api/admin/logout
+ * Immediately revokes the active Admin Bearer Session on the server.
+ */
+adminRouter.post('/logout', requireAdmin, (req: AuthenticatedRequest, res) => {
+  if (req.adminSessionId) {
+    revokeAdminSession(req.adminSessionId);
+    db.logAdminAction({
+      adminId: req.adminSessionId,
+      action: 'ADMIN_LOGOUT',
+      details: `Administrator signed out and revoked session (IP: ${getClientIp(req)}).`,
+    });
+  }
+  return res.json({ success: true, message: 'Admin session revoked.' });
 });
 
 /**
@@ -152,6 +268,23 @@ adminRouter.post('/upload-image', requireAdmin, imageUpload.single('image'), (re
   try {
     if (!req.file) {
       return res.status(400).json({ success: false, error: 'No image file uploaded.' });
+    }
+    if (!isValidRasterImageOnDisk(req.file.path)) {
+      try {
+        fs.unlinkSync(req.file.path);
+      } catch {
+        // Ignore cleanup failure
+      }
+      recordSecurityAlert({
+        severity: 'high',
+        category: 'MALICIOUS_UPLOAD_BLOCKED',
+        message: `Blocked spoofed image upload in Admin panel (${req.file.originalname}).`,
+        ip: getClientIp(req),
+      });
+      return res.status(400).json({
+        success: false,
+        error: 'Uploaded file failed image signature verification (PNG, JPG, WEBP, GIF only).',
+      });
     }
     const imageUrl = `/uploads/${path.basename(req.file.path)}`;
     db.logAdminAction({
@@ -467,6 +600,17 @@ adminRouter.post('/products', requireAdmin, upload.single('pdfFile'), async (req
     if (req.file) {
       storagePath = `pdfs/${path.basename(req.file.path)}`;
       fileSizeKb = Math.round(req.file.size / 1024);
+      if (!isValidPdfFileOnDisk(req.file.path)) {
+        try {
+          fs.unlinkSync(req.file.path);
+        } catch {
+          // Ignore
+        }
+        return res.status(400).json({
+          success: false,
+          error: 'Uploaded file is not a valid PDF document (invalid %PDF header).',
+        });
+      }
       pageCount = await pdfService.inspectPdfPageCount(req.file.path);
     }
 
@@ -537,6 +681,17 @@ adminRouter.put('/products/:id', requireAdmin, upload.single('pdfFile'), async (
     }
 
     if (req.file) {
+      if (!isValidPdfFileOnDisk(req.file.path)) {
+        try {
+          fs.unlinkSync(req.file.path);
+        } catch {
+          // Ignore
+        }
+        return res.status(400).json({
+          success: false,
+          error: 'Uploaded file is not a valid PDF document (invalid %PDF header).',
+        });
+      }
       updates.privateStoragePath = `pdfs/${path.basename(req.file.path)}`;
       updates.fileSizeKb = Math.round(req.file.size / 1024);
       updates.pageCount = await pdfService.inspectPdfPageCount(req.file.path);
@@ -964,7 +1119,7 @@ adminRouter.get('/audit-logs', requireAdmin, (req, res) => {
   }
 });
 
-adminRouter.post('/clear-test-data', requireAdmin, (req, res) => {
+adminRouter.post('/clear-test-data', requireAdmin, requireAdminRole('super_admin'), (req, res) => {
   try {
     db.clearOrdersAndStudentData('admin');
     res.json({
@@ -975,3 +1130,137 @@ adminRouter.post('/clear-test-data', requireAdmin, (req, res) => {
     res.status(500).json({ success: false, error: error.message });
   }
 });
+
+// =========================================================================
+// SECURITY CENTER, MFA (TOTP), SESSION MANAGEMENT & AUTOMATED BACKUPS
+// =========================================================================
+
+adminRouter.get('/security/overview', requireAdmin, requireAdminRole('super_admin'), (req: AuthenticatedRequest, res) => {
+  try {
+    res.json({
+      success: true,
+      role: req.adminRole || 'super_admin',
+      mfa: getMfaStatus(),
+      activeSessions: listActiveAdminSessions(req.adminSessionId),
+      alerts: getSecurityAlerts().slice(0, 30),
+      blockedIpCount: getBlockedIpCount(),
+      backups: listDatabaseBackups(),
+      hardeningChecks: {
+        bruteForceProtection: true,
+        apiRateLimiting: true,
+        csrfOriginCheck: true,
+        magicByteUploadCheck: true,
+        signedBearerSessions: true,
+        automatedBackups: true,
+        envAdminSecretConfigured: Boolean((process.env.ADMIN_SECRET_KEY || '').trim()),
+      },
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+adminRouter.post('/security/mfa/setup', requireAdmin, requireAdminRole('super_admin'), (_req, res) => {
+  try {
+    const setup = beginMfaSetup();
+    res.json({ success: true, ...setup });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+adminRouter.post('/security/mfa/enable', requireAdmin, requireAdminRole('super_admin'), (req: AuthenticatedRequest, res) => {
+  try {
+    const { code } = req.body || {};
+    const result = confirmEnableMfa(String(code || ''));
+    if (!result.success) {
+      return res.status(400).json({ success: false, error: result.error });
+    }
+    db.logAdminAction({
+      adminId: req.adminSessionId || 'admin',
+      action: 'SECURITY_MFA_ENABLED',
+      details: `Administrator enabled TOTP Multi-Factor Authentication (IP: ${getClientIp(req)}).`,
+    });
+    res.json({ success: true, mfa: getMfaStatus() });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+adminRouter.post('/security/mfa/disable', requireAdmin, requireAdminRole('super_admin'), (req: AuthenticatedRequest, res) => {
+  try {
+    const { secretKey } = req.body || {};
+    if (!isValidAdminKey(secretKey)) {
+      return res.status(401).json({
+        success: false,
+        error: 'Valid Admin Secret Key is required to disable MFA.',
+      });
+    }
+    const result = disableMfa();
+    if (!result.success) {
+      return res.status(400).json({ success: false, error: result.error });
+    }
+    db.logAdminAction({
+      adminId: req.adminSessionId || 'admin',
+      action: 'SECURITY_MFA_DISABLED',
+      details: `Administrator disabled TOTP Multi-Factor Authentication (IP: ${getClientIp(req)}).`,
+    });
+    res.json({ success: true, mfa: getMfaStatus() });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+adminRouter.post('/security/sessions/revoke-all', requireAdmin, requireAdminRole('super_admin'), (req: AuthenticatedRequest, res) => {
+  try {
+    const revokedCount = revokeOtherAdminSessions(req.adminSessionId);
+    db.logAdminAction({
+      adminId: req.adminSessionId || 'admin',
+      action: 'SECURITY_SESSIONS_REVOKED',
+      details: `Revoked ${revokedCount} other active admin session(s) (IP: ${getClientIp(req)}).`,
+    });
+    res.json({
+      success: true,
+      revokedCount,
+      activeSessions: listActiveAdminSessions(req.adminSessionId),
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+adminRouter.post('/security/backup', requireAdmin, requireAdminRole('super_admin'), (req: AuthenticatedRequest, res) => {
+  try {
+    const snapshot = createDatabaseBackupSnapshot('manual');
+    if (!snapshot) {
+      return res.status(500).json({ success: false, error: 'Could not create backup snapshot.' });
+    }
+    db.logAdminAction({
+      adminId: req.adminSessionId || 'admin',
+      action: 'SECURITY_BACKUP_CREATED',
+      details: `Created manual read-only database backup snapshot: ${snapshot.filename} (${snapshot.sizeBytes} bytes).`,
+    });
+    res.json({
+      success: true,
+      snapshot,
+      backups: listDatabaseBackups(),
+    });
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+
+adminRouter.get('/security/backups/:filename', requireAdmin, requireAdminRole('super_admin'), (req, res) => {
+  try {
+    const safePath = resolveSafeBackupPath(req.params.filename);
+    if (!safePath || !fs.existsSync(safePath)) {
+      return res.status(404).json({ success: false, error: 'Backup snapshot not found.' });
+    }
+    res.setHeader('Content-Type', 'application/json');
+    res.setHeader('Content-Disposition', `attachment; filename="${path.basename(safePath)}"`);
+    res.sendFile(safePath);
+  } catch (error: any) {
+    res.status(500).json({ success: false, error: error.message });
+  }
+});
+

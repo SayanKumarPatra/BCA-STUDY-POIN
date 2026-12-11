@@ -16,6 +16,9 @@ import {
   Smartphone,
   Monitor,
   ShieldCheck,
+  KeyRound,
+  Database,
+  LogOut,
   X,
 } from 'lucide-react';
 import type { Semester, DeviceBinding, AdminAuditLog } from '../../types';
@@ -286,7 +289,33 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
   onSyncAllToFirebase,
   onNotify,
 }) => {
-  const [subTab, setSubTab] = useState<'semesters' | 'devices' | 'audit' | 'system'>('semesters');
+  const [subTab, setSubTab] = useState<'security' | 'semesters' | 'devices' | 'audit' | 'system'>('security');
+
+  // Security Center, MFA & Automated Backups State
+  const [secOverview, setSecOverview] = useState<Awaited<ReturnType<typeof api.getAdminSecurityOverview>> | null>(null);
+  const [secLoading, setSecLoading] = useState(false);
+  const [mfaSetupData, setMfaSetupData] = useState<{ secret: string; otpauthUrl: string } | null>(null);
+  const [mfaVerifyCode, setMfaVerifyCode] = useState('');
+  const [mfaDisableKey, setMfaDisableKey] = useState('');
+  const [showDisableMfaForm, setShowDisableMfaForm] = useState(false);
+
+  const loadSecurityOverview = async () => {
+    setSecLoading(true);
+    try {
+      const data = await api.getAdminSecurityOverview();
+      setSecOverview(data);
+    } catch {
+      // Non-fatal if backend unavailable on static preview
+    } finally {
+      setSecLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (subTab === 'security') {
+      loadSecurityOverview();
+    }
+  }, [subTab]);
 
   // Add Semester State
   const [addingSem, setAddingSem] = useState(false);
@@ -433,10 +462,11 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
         <div className="flex flex-wrap gap-1.5">
           {(
             [
+              { id: 'security', label: 'Security, MFA & Backups', icon: ShieldCheck },
               { id: 'semesters', label: `Semesters (${semesters.length})`, icon: Layers },
               { id: 'devices', label: `Device Bindings (${devices.length})`, icon: Laptop },
               { id: 'audit', label: `Audit Logs (${auditLogs.length})`, icon: History },
-              { id: 'system', label: 'Firebase & Maintenance', icon: ShieldCheck },
+              { id: 'system', label: 'Firebase & Maintenance', icon: Database },
             ] as const
           ).map((t) => {
             const Icon = t.icon;
@@ -458,6 +488,318 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
           })}
         </div>
       </div>
+
+      {/* 0. Security Center, MFA (TOTP), Active Sessions & Automated Server Backups */}
+      {subTab === 'security' && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* MFA (TOTP Authenticator) Card */}
+            <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <KeyRound className="w-5 h-5 text-[#FFD34E]" />
+                  <h3 className="text-sm font-bold text-white">
+                    Multi-Factor Authentication (TOTP 2FA)
+                  </h3>
+                </div>
+                <span
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
+                    secOverview?.mfa.enabled
+                      ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
+                      : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
+                  }`}
+                >
+                  {secOverview?.mfa.enabled ? 'MFA Active' : 'Not Enabled'}
+                </span>
+              </div>
+
+              <p className="text-xs text-white/75 leading-relaxed">
+                Protect Admin Panel access with a 6-digit Google Authenticator or Authy code in addition to your Admin Password.
+              </p>
+
+              {!secOverview?.mfa.enabled ? (
+                <div className="space-y-3">
+                  {!mfaSetupData ? (
+                    <button
+                      type="button"
+                      disabled={isProcessing}
+                      onClick={async () => {
+                        setIsProcessing(true);
+                        try {
+                          const setup = await api.setupAdminMfa();
+                          setMfaSetupData({ secret: setup.secret, otpauthUrl: setup.otpauthUrl });
+                        } catch (e: any) {
+                          onNotify(e.message || 'Could not initialize MFA setup', true);
+                        } finally {
+                          setIsProcessing(false);
+                        }
+                      }}
+                      className="btn-gold-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"
+                    >
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      <span>Generate Authenticator Key</span>
+                    </button>
+                  ) : (
+                    <div className="space-y-2.5 p-3 rounded-xl bg-black/40 border border-[#FFE7A3]/25">
+                      <div className="text-[11px] text-[#FFE7A3] font-semibold">
+                        1. Add this Setup Key in Google Authenticator / Authy (Time-based):
+                      </div>
+                      <code className="block px-3 py-2 rounded-lg bg-black/60 font-mono text-xs text-[#FFD34E] break-all select-all">
+                        {mfaSetupData.secret}
+                      </code>
+                      <div className="text-[11px] text-[#FFE7A3] font-semibold pt-1">
+                        2. Enter the 6-digit code shown in your app to verify &amp; activate:
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          maxLength={6}
+                          value={mfaVerifyCode}
+                          onChange={(e) => setMfaVerifyCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                          placeholder="123456"
+                          className="w-32 px-3 py-1.5 rounded-lg bg-black/50 border border-white/20 text-white font-mono text-sm tracking-widest text-center focus:outline-none focus:border-[#FFD34E]"
+                        />
+                        <button
+                          type="button"
+                          disabled={isProcessing || mfaVerifyCode.length !== 6}
+                          onClick={async () => {
+                            setIsProcessing(true);
+                            try {
+                              await api.enableAdminMfa(mfaVerifyCode);
+                              setMfaSetupData(null);
+                              setMfaVerifyCode('');
+                              onNotify('Admin Multi-Factor Authentication (MFA) enabled successfully.');
+                              loadSecurityOverview();
+                            } catch (e: any) {
+                              onNotify(e.message || 'Invalid verification code', true);
+                            } finally {
+                              setIsProcessing(false);
+                            }
+                          }}
+                          className="btn-gold-primary px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer disabled:opacity-50"
+                        >
+                          Verify &amp; Enable
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                <div className="space-y-2.5">
+                  <p className="text-[11px] text-emerald-200/90">
+                    Active since: {secOverview.mfa.enabledAt ? formatDateTimeIST(secOverview.mfa.enabledAt) : 'Enabled'}
+                  </p>
+                  {!secOverview.mfa.enforcedByEnv && (
+                    !showDisableMfaForm ? (
+                      <button
+                        type="button"
+                        onClick={() => setShowDisableMfaForm(true)}
+                        className="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-200 bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 cursor-pointer"
+                      >
+                        Disable MFA
+                      </button>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-2 pt-1">
+                        <input
+                          type="password"
+                          value={mfaDisableKey}
+                          onChange={(e) => setMfaDisableKey(e.target.value)}
+                          placeholder="Confirm Admin Password"
+                          className="px-3 py-1.5 rounded-lg bg-black/45 border border-white/20 text-white text-xs"
+                        />
+                        <button
+                          type="button"
+                          disabled={isProcessing || !mfaDisableKey}
+                          onClick={async () => {
+                            setIsProcessing(true);
+                            try {
+                              await api.disableAdminMfa(mfaDisableKey);
+                              setMfaDisableKey('');
+                              setShowDisableMfaForm(false);
+                              onNotify('MFA disabled.');
+                              loadSecurityOverview();
+                            } catch (e: any) {
+                              onNotify(e.message || 'Could not disable MFA', true);
+                            } finally {
+                              setIsProcessing(false);
+                            }
+                          }}
+                          className="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-100 bg-rose-600/70 hover:bg-rose-600 cursor-pointer"
+                        >
+                          Confirm Disable
+                        </button>
+                      </div>
+                    )
+                  )}
+                </div>
+              )}
+            </div>
+
+            {/* Active Admin Sessions & RBAC Card */}
+            <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-bold text-white">
+                    Active Admin Sessions (RBAC: {secOverview?.role || 'super_admin'})
+                  </h3>
+                  <p className="text-[11px] text-white/60">
+                    Signed in-memory Bearer tokens · Blocked IPs: {secOverview?.blockedIpCount || 0}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={isProcessing}
+                  onClick={async () => {
+                    setIsProcessing(true);
+                    try {
+                      const res = await api.revokeOtherAdminSessions();
+                      onNotify(`Revoked ${res.revokedCount} other active session(s).`);
+                      loadSecurityOverview();
+                    } catch (e: any) {
+                      onNotify(e.message || 'Failed revoking sessions', true);
+                    } finally {
+                      setIsProcessing(false);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold text-[#FFE7A3] bg-white/10 hover:bg-white/20 border border-[#FFE7A3]/30 cursor-pointer"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Revoke Others</span>
+                </button>
+              </div>
+
+              <div className="divide-y divide-white/10 max-h-44 overflow-y-auto text-xs">
+                {(secOverview?.activeSessions || []).map((s) => (
+                  <div key={s.sessionId} className="py-2 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="font-semibold text-white truncate">
+                        {s.isCurrent ? 'Current Session' : s.sessionId.slice(0, 14)} · IP: {s.ip}
+                      </div>
+                      <div className="text-[10px] text-white/55 truncate">
+                        {s.mfaVerified ? 'MFA Verified' : 'Password Verified'} · Last seen {formatDateTimeIST(s.lastSeenAt)}
+                      </div>
+                    </div>
+                    {s.isCurrent && (
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 shrink-0">
+                        Active
+                      </span>
+                    )}
+                  </div>
+                ))}
+                {!secLoading && (secOverview?.activeSessions || []).length === 0 && (
+                  <p className="py-4 text-center text-white/50">Active admin session verified.</p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            {/* Automated Server Database Backups */}
+            <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Database className="w-5 h-5 text-[#FFD34E]" />
+                  <div>
+                    <h3 className="text-sm font-bold text-white">Automated Server Backups</h3>
+                    <p className="text-[11px] text-white/60">Auto-snapshot every 6h (retains latest 14 copies)</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  disabled={isProcessing}
+                  onClick={async () => {
+                    setIsProcessing(true);
+                    try {
+                      const res = await api.createServerBackup();
+                      onNotify(`Backup snapshot created: ${res.snapshot.filename}`);
+                      loadSecurityOverview();
+                    } catch (e: any) {
+                      onNotify(e.message || 'Backup failed', true);
+                    } finally {
+                      setIsProcessing(false);
+                    }
+                  }}
+                  className="btn-gold-primary px-3 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer"
+                >
+                  Create Snapshot Now
+                </button>
+              </div>
+
+              <div className="divide-y divide-white/10 max-h-52 overflow-y-auto text-xs">
+                {(secOverview?.backups || []).map((b) => (
+                  <div key={b.filename} className="py-2 flex items-center justify-between gap-2">
+                    <div className="min-w-0">
+                      <div className="font-mono text-[11px] text-white/90 truncate">{b.filename}</div>
+                      <div className="text-[10px] text-white/55">
+                        {Math.max(1, Math.round(b.sizeBytes / 1024))} KB · {formatDateTimeIST(b.createdAt)}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => api.downloadServerBackup(b.filename).catch((e) => onNotify(e.message, true))}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#FFE7A3] bg-white/10 hover:bg-white/20 border border-[#FFE7A3]/25 cursor-pointer shrink-0"
+                    >
+                      <Download className="w-3 h-3" />
+                      <span>Download</span>
+                    </button>
+                  </div>
+                ))}
+                {!secLoading && (secOverview?.backups || []).length === 0 && (
+                  <p className="py-4 text-center text-white/50">No backup snapshots yet.</p>
+                )}
+              </div>
+            </div>
+
+            {/* Security Incident Alerts & Suspicious Activity Feed */}
+            <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <AlertTriangle className="w-5 h-5 text-amber-300" />
+                  <div>
+                    <h3 className="text-sm font-bold text-white">Security Incident &amp; Threat Monitor</h3>
+                    <p className="text-[11px] text-white/60">Failed logins, brute-force blocks, rate limits &amp; blocked uploads</p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={loadSecurityOverview}
+                  className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 cursor-pointer"
+                  title="Refresh Security Feed"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${secLoading ? 'animate-spin' : ''}`} />
+                </button>
+              </div>
+
+              <div className="divide-y divide-white/10 max-h-52 overflow-y-auto text-xs">
+                {(secOverview?.alerts || []).map((a) => (
+                  <div key={a.id} className="py-2 space-y-0.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase ${
+                          a.severity === 'high'
+                            ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40'
+                            : 'bg-amber-500/20 text-amber-200 border border-amber-400/35'
+                        }`}
+                      >
+                        {a.category}
+                      </span>
+                      <span className="text-[10px] text-white/50">{formatDateTimeIST(a.timestamp)}</span>
+                    </div>
+                    <p className="text-white/85 leading-snug">{a.message}</p>
+                    <p className="text-[10px] font-mono text-white/45">Source IP: {a.ip}</p>
+                  </div>
+                ))}
+                {!secLoading && (secOverview?.alerts || []).length === 0 && (
+                  <p className="py-6 text-center text-emerald-200/80 text-xs">
+                    No suspicious activity or security incidents detected.
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* 1. Semesters Sub-tab */}
       {subTab === 'semesters' && (
