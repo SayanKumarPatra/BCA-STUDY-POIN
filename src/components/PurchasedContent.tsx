@@ -333,7 +333,7 @@ export const PurchasedContent: React.FC<PurchasedContentProps> = ({
   };
 
   return (
-    <div className="max-w-5xl mx-auto py-2.5 sm:py-4 px-3 sm:px-5 space-y-2.5 sm:space-y-3.5 bg-white text-[#111111]">
+    <div className="max-w-5xl mx-auto py-2.5 sm:py-4 px-3 sm:px-5 space-y-2.5 sm:space-y-3.5 bg-transparent text-[#111111]">
       {/* 1. Compact Top Header */}
       <div className="flex items-center justify-between gap-2 pb-2 border-b border-red-100">
         <div className="min-w-0">

@@ -694,7 +694,7 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
   // =========================================================================
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-gradient-to-b from-[#FFF5F6] via-white to-[#FFF5F6] text-[#111111] flex flex-col justify-center items-center p-4 selection:bg-[#FFE4E6] selection:text-[#9E0B22]">
+      <div className="min-h-screen bg-[#FFF5F6]/35 text-[#111111] flex flex-col justify-center items-center p-4 selection:bg-[#FFE4E6] selection:text-[#9E0B22]">
         <div className="w-full max-w-md bg-white rounded-2xl border border-red-100 shadow-[0_18px_50px_rgba(184,13,39,0.12)] overflow-hidden">
           <div className="px-6 py-6 bg-gradient-to-b from-[#FFF1F2] to-white border-b border-red-100 text-center relative">
             <img
@@ -790,7 +790,7 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
   // AUTHENTICATED DASHBOARD SHELL (Pure White + Soft Pink + Deep Red Theme)
   // =========================================================================
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#FAFAFA] text-[#111111] flex selection:bg-[#FFE4E6] selection:text-[#9E0B22]">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-transparent text-[#111111] flex selection:bg-[#FFE4E6] selection:text-[#9E0B22]">
       {/* Sidebar (Sticky Desktop + Mobile Drawer) */}
       <AdminSidebar
         activeTab={activeTab}

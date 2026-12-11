@@ -325,7 +325,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     <div
       className={
         isPage
-          ? 'min-h-[82vh] flex flex-col items-center justify-center p-2.5 sm:p-4 py-4 bg-white text-[#111111]'
+          ? 'min-h-[82vh] flex flex-col items-center justify-center p-2.5 sm:p-4 py-4 bg-transparent text-[#111111]'
           : 'fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/50 backdrop-blur-xs overflow-y-auto'
       }
     >

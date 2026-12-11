@@ -29,7 +29,7 @@ export const ContactModal: React.FC<ContactModalProps> = ({
     <div
       className={
         isPage
-          ? 'min-h-[78vh] flex flex-col items-center justify-center p-3 sm:p-4 py-5 bg-white text-[#111111]'
+          ? 'min-h-[78vh] flex flex-col items-center justify-center p-3 sm:p-4 py-5 bg-transparent text-[#111111]'
           : 'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs'
       }
     >

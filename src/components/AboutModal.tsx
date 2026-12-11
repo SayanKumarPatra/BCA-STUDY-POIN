@@ -34,7 +34,7 @@ export const AboutModal: React.FC<AboutModalProps> = ({ isOpen, onClose, isPage 
     <div
       className={
         isPage
-          ? 'min-h-[80vh] flex flex-col items-center px-3 sm:px-6 py-4 sm:py-6 bg-white text-[#111111]'
+          ? 'min-h-[80vh] flex flex-col items-center px-3 sm:px-6 py-4 sm:py-6 bg-transparent text-[#111111]'
           : 'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs'
       }
     >

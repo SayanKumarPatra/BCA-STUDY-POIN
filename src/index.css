@@ -1,17 +1,75 @@
 @import "tailwindcss";
 
+:root {
+  --study-pattern-image: url('/assets/aistudio/image_52a74187.png');
+  --study-pattern-opacity: 0.065;
+  --study-pattern-size: 380px auto;
+  --study-pattern-base-bg: #FFFFFF;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --study-pattern-size: 520px auto;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     overflow-x: hidden;
+    background-color: var(--study-pattern-base-bg);
   }
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background: #FFFFFF;
+    background-color: var(--study-pattern-base-bg);
     color: #111111;
     min-height: 100vh;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--study-pattern-image);
+    background-repeat: repeat;
+    background-position: top center;
+    background-size: var(--study-pattern-size);
+    opacity: var(--study-pattern-opacity);
+    transform: translateZ(0);
+    will-change: transform;
+  }
+  #root {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  /* Reusable subtle study pattern layer for full-viewport overlays (e.g., PDF viewer) */
+  .study-pattern-surface {
+    position: relative;
+    background-color: #FDFBFC;
+  }
+  .study-pattern-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: var(--study-pattern-image);
+    background-repeat: repeat;
+    background-position: top center;
+    background-size: var(--study-pattern-size);
+    opacity: var(--study-pattern-opacity);
+  }
+  :where(.study-pattern-surface > *) {
+    position: relative;
+    z-index: 1;
   }
 }
 
@@ -111,6 +169,10 @@
 
 /* Secure PDF Viewer Content Protection & Printable Receipts */
 @media print {
+  body::before,
+  .study-pattern-surface::before {
+    display: none !important;
+  }
   /* When printing the official payment receipt */
   body:has(#printable-receipt) {
     background: #ffffff !important;

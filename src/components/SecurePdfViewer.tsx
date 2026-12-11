@@ -461,7 +461,7 @@ export const SecurePdfViewer: React.FC<SecurePdfViewerProps> = ({
   return (
     <div
       ref={containerRef}
-      className="fixed inset-0 z-50 bg-neutral-100 flex flex-col select-none overflow-hidden"
+      className="fixed inset-0 z-50 study-pattern-surface flex flex-col select-none overflow-hidden"
     >
       {/* 1. MANDATORY DRM CONSENT & ANTI-SCREENSHOT AGREEMENT MODAL */}
       {!hasAcceptedDrmConsent && (
