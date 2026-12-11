@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, BookOpenCheck, MessageCircle, ShoppingBag, GraduationCap } from 'lucide-react';
+import { Home, BookOpen, MessageCircle, ShoppingCart, GraduationCap } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import type { AppView } from '../types';
 
@@ -41,28 +41,35 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   };
 
   return (
-    <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#1a0003]/95 backdrop-blur-2xl border-t border-[#FFE7A3]/30 px-2 py-1.5 shadow-[0_-10px_30px_rgba(0,0,0,0.8)] flex items-center justify-around select-none">
+    <nav
+      aria-label="Mobile navigation"
+      className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-neutral-200/90 px-2 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.06)] grid grid-cols-5 gap-1 items-center select-none"
+    >
       {/* 1. Home Tab */}
       <button
+        type="button"
         onClick={handleHomeClick}
-        className={`flex flex-col items-center py-1 px-2.5 rounded-xl transition-all cursor-pointer relative ${
-          currentView === 'catalog' ? 'text-[#FFD34E]' : 'text-white/60 hover:text-white'
+        className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors cursor-pointer ${
+          currentView === 'catalog'
+            ? 'bg-[#FFF1F2] text-[#C8102E]'
+            : 'text-[#1F2937] hover:text-[#C8102E]'
         }`}
       >
-        <Home className="w-5 h-5 mb-0.5" />
-        <span className="text-[9px] font-bold tracking-tight">Home</span>
-        {currentView === 'catalog' && (
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FFD34E] shadow-[0_0_6px_rgba(255,211,78,0.8)] mt-0.5" />
-        )}
+        <Home
+          className="w-5 h-5 mb-0.5"
+          strokeWidth={currentView === 'catalog' ? 2.4 : 2}
+        />
+        <span className="text-[10px] font-bold tracking-tight leading-none">Home</span>
       </button>
 
-      {/* 2. Subjects Tab (3rd Sem) */}
+      {/* 2. Subjects Tab */}
       <button
+        type="button"
         onClick={handleSubjectsClick}
-        className="flex flex-col items-center py-1 px-2.5 rounded-xl text-white/60 hover:text-[#FFD34E] transition-all cursor-pointer"
+        className="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[#1F2937] hover:text-[#C8102E] transition-colors cursor-pointer"
       >
-        <BookOpenCheck className="w-5 h-5 mb-0.5" />
-        <span className="text-[9px] font-bold tracking-tight">Subjects</span>
+        <BookOpen className="w-5 h-5 mb-0.5" strokeWidth={2} />
+        <span className="text-[10px] font-bold tracking-tight leading-none">Subjects</span>
       </button>
 
       {/* 3. Direct WhatsApp Support Tab */}
@@ -70,34 +77,36 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
         href={`https://wa.me/91${whatsappPhone}?text=Hello%20BCA%20Study%20Point%20Support`}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex flex-col items-center py-1 px-2.5 rounded-xl text-emerald-400 hover:text-emerald-300 transition-all cursor-pointer relative"
+        className="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-[#1F2937] hover:text-[#16A34A] transition-colors cursor-pointer"
       >
-        <div className="relative">
-          <MessageCircle className="w-5 h-5 mb-0.5 text-emerald-400" />
-          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-500" />
-        </div>
-        <span className="text-[9px] font-bold tracking-tight text-emerald-300">WhatsApp</span>
+        <MessageCircle className="w-5 h-5 mb-0.5 text-[#16A34A]" strokeWidth={2.2} />
+        <span className="text-[10px] font-bold tracking-tight leading-none">WhatsApp</span>
       </a>
 
-      {/* 4. Cart Tab (With Dynamic Badge) */}
+      {/* 4. Cart Tab (Solid Deep Red Count Badge) */}
       <button
+        type="button"
         onClick={onOpenCart}
-        className="flex flex-col items-center py-1 px-2.5 rounded-xl relative text-white/70 hover:text-[#FFD34E] transition-all cursor-pointer"
+        className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl relative transition-colors cursor-pointer ${
+          currentView === 'checkout'
+            ? 'bg-[#FFF1F2] text-[#C8102E]'
+            : 'text-[#1F2937] hover:text-[#C8102E]'
+        }`}
       >
         <div className="relative">
-          <ShoppingBag className="w-5 h-5 mb-0.5" />
+          <ShoppingCart className="w-5 h-5 mb-0.5" strokeWidth={2} />
           {selectedCount > 0 && (
-            <span className="absolute -top-1.5 -right-2 bg-[#FFD34E] text-[#3D0009] text-[9px] font-black rounded-full w-4 h-4 flex items-center justify-center shadow-md animate-bounce">
+            <span className="absolute -top-1.5 -right-2.5 bg-[#DC2626] text-white text-[9.5px] font-extrabold rounded-full min-w-[17px] h-[17px] px-1 flex items-center justify-center shadow-xs leading-none tabular-nums">
               {selectedCount}
             </span>
           )}
         </div>
-        <span className="text-[9px] font-bold tracking-tight">Cart</span>
+        <span className="text-[10px] font-bold tracking-tight leading-none">Cart</span>
       </button>
 
       {/* 5. My Notes / Purchased Tab */}
       <button
+        type="button"
         data-tour="my-notes-mobile"
         onClick={() => {
           if (isLoggedIn) {
@@ -106,15 +115,17 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
             onOpenAuth();
           }
         }}
-        className={`flex flex-col items-center py-1 px-2.5 rounded-xl transition-all cursor-pointer relative ${
-          currentView === 'purchased' ? 'text-[#FFD34E]' : 'text-white/60 hover:text-white'
+        className={`flex flex-col items-center justify-center py-1.5 px-1 rounded-xl transition-colors cursor-pointer ${
+          currentView === 'purchased'
+            ? 'bg-[#FFF1F2] text-[#C8102E]'
+            : 'text-[#1F2937] hover:text-[#C8102E]'
         }`}
       >
-        <GraduationCap className="w-5 h-5 mb-0.5" />
-        <span className="text-[9px] font-bold tracking-tight">My Notes</span>
-        {currentView === 'purchased' && (
-          <span className="w-1.5 h-1.5 rounded-full bg-[#FFD34E] shadow-[0_0_6px_rgba(255,211,78,0.8)] mt-0.5" />
-        )}
+        <GraduationCap
+          className="w-5 h-5 mb-0.5"
+          strokeWidth={currentView === 'purchased' ? 2.4 : 2}
+        />
+        <span className="text-[10px] font-bold tracking-tight leading-none">My Notes</span>
       </button>
     </nav>
   );

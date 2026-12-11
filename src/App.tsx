@@ -222,8 +222,16 @@ function AppContent() {
 
   const announcement = siteSettings?.announcement;
 
+  const isCatalogView = currentView === 'catalog';
+
   return (
-    <div className="min-h-screen flex flex-col bg-radial-[at_50%_0%] from-[#970014] via-[#65000D] to-[#240005] text-white selection:bg-[#FFD34E] selection:text-[#3D0009] pb-14 md:pb-0">
+    <div
+      className={`min-h-screen flex flex-col pb-20 md:pb-2 ${
+        isCatalogView
+          ? 'bg-white text-[#111111] selection:bg-red-100 selection:text-[#9E0B22]'
+          : 'bg-radial-[at_50%_0%] from-[#970014] via-[#65000D] to-[#240005] text-white selection:bg-[#FFD34E] selection:text-[#3D0009]'
+      }`}
+    >
       {/* Optional Live Announcement Bar from Admin Website Management */}
       {announcement?.enabled && announcement.text && (
         <div className="bg-[#FFD34E] text-[#3D0009] text-[11px] sm:text-xs font-bold px-3 py-1.5 text-center border-b border-[#3D0009]/15">
@@ -343,7 +351,7 @@ function AppContent() {
           /* Public Storefront Layout Clean & Streamlined */
           <>
             {/* 2. BCA 3rd Semester External Examination – 2026 Countdown & Schedule Section */}
-            <div className="pt-1 px-2 sm:px-4">
+            <div className="px-2.5 sm:px-4">
               <ExamCountdownSection />
             </div>
 
@@ -363,30 +371,30 @@ function AppContent() {
               onOpenViewer={(prodId) => setActiveViewerProductId(prodId)}
             />
 
-            {/* 4. Compact Bottom Quick Links (No Extra Scroll Bloat) */}
-            <footer className="max-w-5xl mx-auto px-3 pt-2 pb-4 text-center">
-              <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-white/65">
+            {/* 4. Compact Bottom Quick Links (Light White + Red Theme) */}
+            <footer className="max-w-5xl mx-auto px-3 pt-2.5 pb-4 mt-1 border-t border-neutral-100 text-center">
+              <div className="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px] text-neutral-600">
                 <button
                   onClick={() => {
                     setCurrentView('about');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="text-[#FFE7A3] hover:text-white font-semibold underline-offset-2 hover:underline cursor-pointer"
+                  className="text-[#B80D27] hover:text-[#9E0B22] font-bold underline-offset-2 hover:underline cursor-pointer"
                 >
                   About &amp; Disclaimer
                 </button>
-                <span aria-hidden="true" className="text-white/30">·</span>
+                <span aria-hidden="true" className="text-neutral-300">·</span>
                 <button
                   onClick={() => {
                     setCurrentView('contact');
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }}
-                  className="text-white/75 hover:text-white font-medium underline-offset-2 hover:underline cursor-pointer"
+                  className="text-neutral-700 hover:text-[#B80D27] font-semibold underline-offset-2 hover:underline cursor-pointer"
                 >
                   Contact Support
                 </button>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="text-white/50">BCA Study Point – Your Study Partner.</span>
+                <span aria-hidden="true" className="text-neutral-300">·</span>
+                <span className="text-neutral-500">BCA Study Point – Your Study Partner.</span>
               </div>
             </footer>
           </>
