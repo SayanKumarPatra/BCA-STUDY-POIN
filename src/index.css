@@ -15,145 +15,88 @@
   }
 }
 
-/* --- Burgundy Liquid Glass Design System --- */
+/* --- Unified BCA Study Point White + Soft Red + Deep Red Design System --- */
 
 .bg-burgundy-deep {
-  background-color: #65000D;
+  background-color: #B80D27;
 }
 
 .bg-wine-dark {
-  background-color: #3D0009;
+  background-color: #9E0B22;
 }
 
 .bg-crimson-rich {
-  background-color: #970014;
+  background-color: #C8102E;
 }
 
-/* Master Liquid Glass Container */
+/* Clean White Elevated Surface */
 .liquid-glass-master {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.14) 0%,
-    rgba(151, 0, 20, 0.35) 25%,
-    rgba(101, 0, 13, 0.55) 60%,
-    rgba(61, 0, 9, 0.75) 100%
-  );
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 231, 163, 0.25);
-  box-shadow: 
-    0 20px 50px rgba(0, 0, 0, 0.55),
-    inset 0 1px 2px rgba(255, 255, 255, 0.35),
-    inset 0 -1px 2px rgba(255, 211, 78, 0.15);
+  background: #FFFFFF;
+  border: 1px solid #FECDD3;
+  box-shadow: 0 4px 18px rgba(185, 28, 28, 0.06);
+  color: #111111;
 }
 
-/* Translucent Glass Card */
+/* Clean White Card */
 .liquid-glass-card {
-  background: linear-gradient(
-    140deg,
-    rgba(255, 255, 255, 0.12) 0%,
-    rgba(151, 0, 20, 0.28) 35%,
-    rgba(61, 0, 9, 0.6) 100%
-  );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 
-    0 10px 25px rgba(0, 0, 0, 0.4),
-    inset 0 1px 1px rgba(255, 255, 255, 0.25);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  color: #111111;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .liquid-glass-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(255, 211, 78, 0.45);
-  box-shadow: 
-    0 15px 35px rgba(0, 0, 0, 0.5),
-    0 0 20px rgba(255, 211, 78, 0.2),
-    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  border-color: #FDA4AF;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.07);
 }
 
-/* Active Selected Glass Card */
+/* Active Selected Card */
 .liquid-glass-card-selected {
-  background: linear-gradient(
-    140deg,
-    rgba(255, 231, 163, 0.2) 0%,
-    rgba(151, 0, 20, 0.5) 40%,
-    rgba(61, 0, 9, 0.8) 100%
-  );
-  border-color: #FFD34E;
-  box-shadow: 
-    0 12px 30px rgba(0, 0, 0, 0.55),
-    0 0 25px rgba(255, 211, 78, 0.28),
-    inset 0 1px 2px rgba(255, 231, 163, 0.5);
+  background: #FFF1F2;
+  border-color: #C8102E;
+  box-shadow: 0 2px 10px rgba(200, 16, 46, 0.12);
 }
 
-/* Golden Primary Button */
+/* Primary Deep Red Action Button */
 .btn-gold-primary {
-  background: linear-gradient(180deg, #FFE7A3 0%, #FFD34E 40%, #E6B528 100%);
-  color: #3D0009;
-  font-weight: 700;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow: 
-    0 6px 20px rgba(255, 211, 78, 0.35),
-    inset 0 1px 1px rgba(255, 255, 255, 0.8);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  background: linear-gradient(180deg, #DC143C 0%, #B80D27 55%, #9E0B22 100%);
+  color: #FFFFFF;
+  font-weight: 800;
+  border: 1px solid #9E0B22;
+  box-shadow: 0 2px 8px rgba(184, 13, 39, 0.22);
+  transition: all 0.18s ease;
 }
 
 .btn-gold-primary:hover {
-  background: linear-gradient(180deg, #FFFFFF 0%, #FFDC69 35%, #F0BE2E 100%);
-  box-shadow: 
-    0 8px 25px rgba(255, 211, 78, 0.55),
-    inset 0 1px 2px rgba(255, 255, 255, 1);
-  transform: translateY(-1px);
+  background: linear-gradient(180deg, #C8102E 0%, #A30B22 55%, #8A091D 100%);
+  box-shadow: 0 4px 12px rgba(184, 13, 39, 0.3);
 }
 
 .btn-gold-primary:active {
   transform: translateY(1px);
-  box-shadow: 0 3px 12px rgba(255, 211, 78, 0.3);
+  box-shadow: 0 1px 4px rgba(184, 13, 39, 0.2);
 }
 
-/* Translucent Glass Button */
+/* Secondary White + Deep Red Button */
 .btn-glass {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(101, 0, 13, 0.4) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #FFFFFF;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
-  transition: all 0.2s ease;
+  background: #FFFFFF;
+  border: 1px solid #FECDD3;
+  color: #B80D27;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: all 0.18s ease;
 }
 
 .btn-glass:hover {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(151, 0, 20, 0.55) 100%);
-  border-color: rgba(255, 231, 163, 0.4);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35), 0 0 12px rgba(255, 211, 78, 0.15);
+  background: #FFF1F2;
+  border-color: #C8102E;
 }
 
-/* Glass Pill Badge */
+/* Subtle Soft Pink Badge */
 .glass-badge {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(101, 0, 13, 0.35) 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 231, 163, 0.25);
-  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25);
-}
-
-/* Background Ambient Glows & Ribbons */
-.ambient-glow-crimson {
-  position: absolute;
-  filter: blur(100px);
-  pointer-events: none;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(151, 0, 20, 0.7) 0%, rgba(101, 0, 13, 0) 70%);
-}
-
-.ambient-glow-gold {
-  position: absolute;
-  filter: blur(80px);
-  pointer-events: none;
-  border-radius: 9999px;
-  background: radial-gradient(circle, rgba(255, 211, 78, 0.22) 0%, rgba(255, 211, 78, 0) 70%);
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  color: #9E0B22;
 }
 
 /* Secure PDF Viewer Content Protection */

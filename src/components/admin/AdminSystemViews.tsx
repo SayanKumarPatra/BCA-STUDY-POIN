@@ -89,14 +89,14 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
       <div className="liquid-glass-card rounded-2xl p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#FFD34E]/15 border border-[#FFE7A3]/30 text-[#FFD34E] flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] text-[#B80D27] flex items-center justify-center">
               <BarChart3 className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-base sm:text-lg font-extrabold text-white">
+              <h2 className="text-base sm:text-lg font-extrabold text-[#111111]">
                 Sales & Product Analytics Report
               </h2>
-              <p className="text-xs text-white/65">
+              <p className="text-xs text-neutral-600">
                 Computed strictly from actual verified & pending orders in the database.
               </p>
             </div>
@@ -106,7 +106,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
             type="button"
             onClick={handleExportReport}
             disabled={!report}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#FFE7A3] bg-white/10 hover:bg-white/20 border border-[#FFE7A3]/30 cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#B80D27] bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FECDD3] cursor-pointer disabled:opacity-50"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Subject CSV</span>
@@ -131,7 +131,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
               className={`px-3 py-1.5 rounded-xl text-xs font-semibold cursor-pointer transition-all ${
                 dateRange === opt.id
                   ? 'btn-gold-primary shadow-sm'
-                  : 'bg-black/35 text-white/75 hover:text-[#FFE7A3] border border-white/10'
+                  : 'bg-neutral-50 text-neutral-700 hover:bg-[#FFF5F6] hover:text-[#B80D27] border border-neutral-200'
               }`}
             >
               {opt.label}
@@ -140,20 +140,20 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
         </div>
 
         {dateRange === 'custom' && (
-          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10 text-xs text-white/75">
-            <Calendar className="w-3.5 h-3.5 text-[#FFD34E]" />
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-neutral-200 text-xs text-neutral-700">
+            <Calendar className="w-3.5 h-3.5 text-[#B80D27]" />
             <input
               type="date"
               value={customStartDate}
               onChange={(e) => onChangeCustomDates(e.target.value, customEndDate)}
-              className="px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/20 text-white text-xs [color-scheme:dark]"
+              className="px-2.5 py-1.5 rounded-lg bg-white border border-neutral-300 text-[#111111] text-xs [color-scheme:light] focus:outline-none focus:border-[#B80D27]"
             />
             <span>to</span>
             <input
               type="date"
               value={customEndDate}
               onChange={(e) => onChangeCustomDates(customStartDate, e.target.value)}
-              className="px-2.5 py-1.5 rounded-lg bg-black/45 border border-white/20 text-white text-xs [color-scheme:dark]"
+              className="px-2.5 py-1.5 rounded-lg bg-white border border-neutral-300 text-[#111111] text-xs [color-scheme:light] focus:outline-none focus:border-[#B80D27]"
             />
           </div>
         )}
@@ -161,36 +161,36 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
 
       {/* Report KPIs */}
       {loading && !report ? (
-        <div className="liquid-glass-card rounded-2xl p-10 text-center text-xs text-white/60">
+        <div className="liquid-glass-card rounded-2xl p-10 text-center text-xs text-neutral-500">
           Loading real report metrics...
         </div>
       ) : (
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div className="liquid-glass-card rounded-2xl p-4">
-              <span className="text-[11px] font-bold uppercase text-[#FFE7A3]/70 block">Verified Revenue</span>
-              <span className="text-2xl font-black text-[#FFD34E] tabular-nums mt-1 block">
+              <span className="text-[11px] font-bold uppercase text-neutral-500 block">Verified Revenue</span>
+              <span className="text-2xl font-black text-[#B80D27] tabular-nums mt-1 block">
                 {formatInr(report?.summary.totalRevenue)}
               </span>
             </div>
             <div className="liquid-glass-card rounded-2xl p-4">
-              <span className="text-[11px] font-bold uppercase text-[#FFE7A3]/70 block">Total Orders</span>
-              <span className="text-2xl font-black text-white tabular-nums mt-1 block">
+              <span className="text-[11px] font-bold uppercase text-neutral-500 block">Total Orders</span>
+              <span className="text-2xl font-black text-[#111111] tabular-nums mt-1 block">
                 {report?.summary.totalOrders || 0}
               </span>
-              <span className="text-[11px] text-white/60">
+              <span className="text-[11px] text-neutral-600">
                 {report?.summary.verifiedOrders || 0} verified · {report?.summary.pendingOrders || 0} pending
               </span>
             </div>
             <div className="liquid-glass-card rounded-2xl p-4">
-              <span className="text-[11px] font-bold uppercase text-[#FFE7A3]/70 block">Avg Order Value</span>
-              <span className="text-2xl font-black text-[#FFE7A3] tabular-nums mt-1 block">
+              <span className="text-[11px] font-bold uppercase text-neutral-500 block">Avg Order Value</span>
+              <span className="text-2xl font-black text-[#111111] tabular-nums mt-1 block">
                 {formatInr(report?.summary.averageOrderValue)}
               </span>
             </div>
             <div className="liquid-glass-card rounded-2xl p-4">
-              <span className="text-[11px] font-bold uppercase text-[#FFE7A3]/70 block">Rejected / Failed</span>
-              <span className="text-2xl font-black text-rose-300 tabular-nums mt-1 block">
+              <span className="text-[11px] font-bold uppercase text-neutral-500 block">Rejected / Failed</span>
+              <span className="text-2xl font-black text-red-700 tabular-nums mt-1 block">
                 {report?.summary.rejectedOrders || 0}
               </span>
             </div>
@@ -199,57 +199,57 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Top Purchased Subjects */}
             <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
-              <h3 className="text-sm font-bold text-white">Top Purchased Subjects</h3>
+              <h3 className="text-sm font-bold text-[#111111]">Top Purchased Subjects</h3>
               {(report?.topSubjects || []).length > 0 ? (
                 <div className="space-y-3">
                   {report!.topSubjects.map((s) => (
                     <div key={s.productId} className="space-y-1 text-xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-semibold text-white/90 truncate">
-                          <span className="font-mono font-bold text-[#FFD34E] mr-1.5">
+                        <span className="font-semibold text-[#111111] truncate">
+                          <span className="font-mono font-bold text-[#B80D27] mr-1.5">
                             {s.subjectCode}
                           </span>
                           {s.subjectName}
                         </span>
-                        <span className="font-bold text-[#FFE7A3] tabular-nums shrink-0">
+                        <span className="font-bold text-neutral-700 tabular-nums shrink-0">
                           {s.count} sold
                         </span>
                       </div>
-                      <div className="h-2 rounded-full bg-black/40 border border-white/10 overflow-hidden">
+                      <div className="h-2 rounded-full bg-[#FFF1F2] border border-[#FECDD3] overflow-hidden">
                         <div
                           style={{ width: `${Math.round((s.count / maxSubj) * 100)}%` }}
-                          className="h-full rounded-full bg-gradient-to-r from-[#FFCE47] to-[#D99B00]"
+                          className="h-full rounded-full bg-gradient-to-r from-[#C8102E] to-[#E11D48]"
                         />
                       </div>
                     </div>
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-white/50 py-8 text-center">No subject sales recorded yet.</p>
+                <p className="text-xs text-neutral-500 py-8 text-center">No subject sales recorded yet.</p>
               )}
             </div>
 
             {/* Package Combination Breakdown */}
             <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
-              <h3 className="text-sm font-bold text-white">Package & Bundle Breakdown</h3>
+              <h3 className="text-sm font-bold text-[#111111]">Package & Bundle Breakdown</h3>
               {(report?.packageBreakdown || []).length > 0 ? (
                 <div className="overflow-x-auto">
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
-                      <tr className="border-b border-white/15 text-[11px] text-[#FFE7A3]/80 uppercase">
+                      <tr className="border-b border-neutral-200 text-[11px] text-neutral-500 uppercase">
                         <th className="py-2 pr-3">Package Tier</th>
                         <th className="py-2 px-3 text-right">Orders</th>
                         <th className="py-2 pl-3 text-right">Revenue</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-white/10">
+                    <tbody className="divide-y divide-neutral-200">
                       {report!.packageBreakdown.map((pkg) => (
-                        <tr key={pkg.packageName} className="hover:bg-white/5">
-                          <td className="py-2.5 pr-3 font-semibold text-white">{pkg.packageName}</td>
-                          <td className="py-2.5 px-3 text-right tabular-nums text-white/75">
+                        <tr key={pkg.packageName} className="hover:bg-[#FFF5F6]/70">
+                          <td className="py-2.5 pr-3 font-semibold text-[#111111]">{pkg.packageName}</td>
+                          <td className="py-2.5 px-3 text-right tabular-nums text-neutral-700">
                             {pkg.count}
                           </td>
-                          <td className="py-2.5 pl-3 text-right font-black text-[#FFD34E] tabular-nums">
+                          <td className="py-2.5 pl-3 text-right font-black text-[#B80D27] tabular-nums">
                             {formatInr(pkg.revenue)}
                           </td>
                         </tr>
@@ -258,7 +258,7 @@ export const AdminReportsView: React.FC<AdminReportsViewProps> = ({
                   </table>
                 </div>
               ) : (
-                <p className="text-xs text-white/50 py-8 text-center">No package orders recorded yet.</p>
+                <p className="text-xs text-neutral-500 py-8 text-center">No package orders recorded yet.</p>
               )}
             </div>
           </div>
@@ -446,14 +446,14 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
       {/* Header & Subtabs */}
       <div className="liquid-glass-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#FFD34E]/15 border border-[#FFE7A3]/30 text-[#FFD34E] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] text-[#B80D27] flex items-center justify-center">
             <Settings className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-white">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#111111]">
               System Settings, Security & Semesters
             </h2>
-            <p className="text-xs text-white/65">
+            <p className="text-xs text-neutral-600">
               Manage academic semesters, 1:1 device security locks, admin audit logs, and Firebase synchronization.
             </p>
           </div>
@@ -478,7 +478,7 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer transition-all ${
                   subTab === t.id
                     ? 'btn-gold-primary shadow-sm'
-                    : 'bg-black/35 text-white/75 hover:text-[#FFE7A3] border border-white/10'
+                    : 'bg-neutral-50 text-neutral-700 hover:bg-[#FFF5F6] hover:text-[#B80D27] border border-neutral-200'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -497,23 +497,23 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
             <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <KeyRound className="w-5 h-5 text-[#FFD34E]" />
-                  <h3 className="text-sm font-bold text-white">
+                  <KeyRound className="w-5 h-5 text-[#B80D27]" />
+                  <h3 className="text-sm font-bold text-[#111111]">
                     Multi-Factor Authentication (TOTP 2FA)
                   </h3>
                 </div>
                 <span
-                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
+                  className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase border ${
                     secOverview?.mfa.enabled
-                      ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
-                      : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-amber-50 text-amber-800 border-amber-200'
                   }`}
                 >
                   {secOverview?.mfa.enabled ? 'MFA Active' : 'Not Enabled'}
                 </span>
               </div>
 
-              <p className="text-xs text-white/75 leading-relaxed">
+              <p className="text-xs text-neutral-600 leading-relaxed">
                 Protect Admin Panel access with a 6-digit Google Authenticator or Authy code in addition to your Admin Password.
               </p>
 
@@ -540,14 +540,14 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                       <span>Generate Authenticator Key</span>
                     </button>
                   ) : (
-                    <div className="space-y-2.5 p-3 rounded-xl bg-black/40 border border-[#FFE7A3]/25">
-                      <div className="text-[11px] text-[#FFE7A3] font-semibold">
+                    <div className="space-y-2.5 p-3 rounded-xl bg-[#FFF5F6] border border-[#FECDD3]">
+                      <div className="text-[11px] text-[#111111] font-semibold">
                         1. Add this Setup Key in Google Authenticator / Authy (Time-based):
                       </div>
-                      <code className="block px-3 py-2 rounded-lg bg-black/60 font-mono text-xs text-[#FFD34E] break-all select-all">
+                      <code className="block px-3 py-2 rounded-lg bg-white border border-neutral-200 font-mono text-xs text-[#B80D27] font-bold break-all select-all">
                         {mfaSetupData.secret}
                       </code>
-                      <div className="text-[11px] text-[#FFE7A3] font-semibold pt-1">
+                      <div className="text-[11px] text-[#111111] font-semibold pt-1">
                         2. Enter the 6-digit code shown in your app to verify &amp; activate:
                       </div>
                       <div className="flex items-center gap-2">
@@ -558,7 +558,7 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                           value={mfaVerifyCode}
                           onChange={(e) => setMfaVerifyCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                           placeholder="123456"
-                          className="w-32 px-3 py-1.5 rounded-lg bg-black/50 border border-white/20 text-white font-mono text-sm tracking-widest text-center focus:outline-none focus:border-[#FFD34E]"
+                          className="w-32 px-3 py-1.5 rounded-lg bg-white border border-neutral-300 text-[#111111] font-mono text-sm tracking-widest text-center focus:outline-none focus:border-[#B80D27]"
                         />
                         <button
                           type="button"
@@ -587,7 +587,7 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                 </div>
               ) : (
                 <div className="space-y-2.5">
-                  <p className="text-[11px] text-emerald-200/90">
+                  <p className="text-[11px] text-emerald-700 font-medium">
                     Active since: {secOverview.mfa.enabledAt ? formatDateTimeIST(secOverview.mfa.enabledAt) : 'Enabled'}
                   </p>
                   {!secOverview.mfa.enforcedByEnv && (
@@ -595,7 +595,7 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                       <button
                         type="button"
                         onClick={() => setShowDisableMfaForm(true)}
-                        className="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-200 bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 cursor-pointer"
+                        className="px-3 py-1.5 rounded-lg text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer"
                       >
                         Disable MFA
                       </button>
@@ -606,7 +606,7 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                           value={mfaDisableKey}
                           onChange={(e) => setMfaDisableKey(e.target.value)}
                           placeholder="Confirm Admin Password"
-                          className="px-3 py-1.5 rounded-lg bg-black/45 border border-white/20 text-white text-xs"
+                          className="px-3 py-1.5 rounded-lg bg-white border border-neutral-300 text-[#111111] text-xs focus:outline-none focus:border-[#B80D27]"
                         />
                         <button
                           type="button"
@@ -625,7 +625,7 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                               setIsProcessing(false);
                             }
                           }}
-                          className="px-3 py-1.5 rounded-lg text-xs font-bold text-rose-100 bg-rose-600/70 hover:bg-rose-600 cursor-pointer"
+                          className="px-3 py-1.5 rounded-lg text-xs font-bold text-white bg-[#C8102E] hover:bg-[#9E0B22] cursor-pointer"
                         >
                           Confirm Disable
                         </button>
@@ -640,10 +640,10 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
             <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-sm font-bold text-white">
+                  <h3 className="text-sm font-bold text-[#111111]">
                     Active Admin Sessions (RBAC: {secOverview?.role || 'super_admin'})
                   </h3>
-                  <p className="text-[11px] text-white/60">
+                  <p className="text-[11px] text-neutral-600">
                     Signed in-memory Bearer tokens · Blocked IPs: {secOverview?.blockedIpCount || 0}
                   </p>
                 </div>
@@ -662,33 +662,33 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                       setIsProcessing(false);
                     }
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold text-[#FFE7A3] bg-white/10 hover:bg-white/20 border border-[#FFE7A3]/30 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold text-[#B80D27] bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FECDD3] cursor-pointer"
                 >
                   <LogOut className="w-3.5 h-3.5" />
                   <span>Revoke Others</span>
                 </button>
               </div>
 
-              <div className="divide-y divide-white/10 max-h-44 overflow-y-auto text-xs">
+              <div className="divide-y divide-neutral-200 max-h-44 overflow-y-auto text-xs">
                 {(secOverview?.activeSessions || []).map((s) => (
                   <div key={s.sessionId} className="py-2 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="font-semibold text-white truncate">
+                      <div className="font-semibold text-[#111111] truncate">
                         {s.isCurrent ? 'Current Session' : s.sessionId.slice(0, 14)} · IP: {s.ip}
                       </div>
-                      <div className="text-[10px] text-white/55 truncate">
+                      <div className="text-[10px] text-neutral-500 truncate">
                         {s.mfaVerified ? 'MFA Verified' : 'Password Verified'} · Last seen {formatDateTimeIST(s.lastSeenAt)}
                       </div>
                     </div>
                     {s.isCurrent && (
-                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/35 shrink-0">
+                      <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                         Active
                       </span>
                     )}
                   </div>
                 ))}
                 {!secLoading && (secOverview?.activeSessions || []).length === 0 && (
-                  <p className="py-4 text-center text-white/50">Active admin session verified.</p>
+                  <p className="py-4 text-center text-neutral-500">Active admin session verified.</p>
                 )}
               </div>
             </div>
@@ -699,10 +699,10 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
             <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Database className="w-5 h-5 text-[#FFD34E]" />
+                  <Database className="w-5 h-5 text-[#B80D27]" />
                   <div>
-                    <h3 className="text-sm font-bold text-white">Automated Server Backups</h3>
-                    <p className="text-[11px] text-white/60">Auto-snapshot every 6h (retains latest 14 copies)</p>
+                    <h3 className="text-sm font-bold text-[#111111]">Automated Server Backups</h3>
+                    <p className="text-[11px] text-neutral-600">Auto-snapshot every 6h (retains latest 14 copies)</p>
                   </div>
                 </div>
                 <button
@@ -726,19 +726,19 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                 </button>
               </div>
 
-              <div className="divide-y divide-white/10 max-h-52 overflow-y-auto text-xs">
+              <div className="divide-y divide-neutral-200 max-h-52 overflow-y-auto text-xs">
                 {(secOverview?.backups || []).map((b) => (
                   <div key={b.filename} className="py-2 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="font-mono text-[11px] text-white/90 truncate">{b.filename}</div>
-                      <div className="text-[10px] text-white/55">
+                      <div className="font-mono text-[11px] text-[#111111] truncate">{b.filename}</div>
+                      <div className="text-[10px] text-neutral-500">
                         {Math.max(1, Math.round(b.sizeBytes / 1024))} KB · {formatDateTimeIST(b.createdAt)}
                       </div>
                     </div>
                     <button
                       type="button"
                       onClick={() => api.downloadServerBackup(b.filename).catch((e) => onNotify(e.message, true))}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#FFE7A3] bg-white/10 hover:bg-white/20 border border-[#FFE7A3]/25 cursor-pointer shrink-0"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#B80D27] bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FECDD3] cursor-pointer shrink-0"
                     >
                       <Download className="w-3 h-3" />
                       <span>Download</span>
@@ -746,7 +746,7 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                   </div>
                 ))}
                 {!secLoading && (secOverview?.backups || []).length === 0 && (
-                  <p className="py-4 text-center text-white/50">No backup snapshots yet.</p>
+                  <p className="py-4 text-center text-neutral-500">No backup snapshots yet.</p>
                 )}
               </div>
             </div>
@@ -755,43 +755,43 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
             <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5 text-amber-300" />
+                  <AlertTriangle className="w-5 h-5 text-amber-600" />
                   <div>
-                    <h3 className="text-sm font-bold text-white">Security Incident &amp; Threat Monitor</h3>
-                    <p className="text-[11px] text-white/60">Failed logins, brute-force blocks, rate limits &amp; blocked uploads</p>
+                    <h3 className="text-sm font-bold text-[#111111]">Security Incident &amp; Threat Monitor</h3>
+                    <p className="text-[11px] text-neutral-600">Failed logins, brute-force blocks, rate limits &amp; blocked uploads</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={loadSecurityOverview}
-                  className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white/80 cursor-pointer"
+                  className="p-1.5 rounded-lg bg-neutral-100 hover:bg-neutral-200 text-neutral-700 cursor-pointer"
                   title="Refresh Security Feed"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${secLoading ? 'animate-spin' : ''}`} />
                 </button>
               </div>
 
-              <div className="divide-y divide-white/10 max-h-52 overflow-y-auto text-xs">
+              <div className="divide-y divide-neutral-200 max-h-52 overflow-y-auto text-xs">
                 {(secOverview?.alerts || []).map((a) => (
                   <div key={a.id} className="py-2 space-y-0.5">
                     <div className="flex items-center justify-between gap-2">
                       <span
-                        className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase ${
+                        className={`px-1.5 py-0.5 rounded text-[9px] font-mono font-bold uppercase border ${
                           a.severity === 'high'
-                            ? 'bg-rose-500/25 text-rose-200 border border-rose-400/40'
-                            : 'bg-amber-500/20 text-amber-200 border border-amber-400/35'
+                            ? 'bg-red-50 text-red-700 border-red-200'
+                            : 'bg-amber-50 text-amber-800 border-amber-200'
                         }`}
                       >
                         {a.category}
                       </span>
-                      <span className="text-[10px] text-white/50">{formatDateTimeIST(a.timestamp)}</span>
+                      <span className="text-[10px] text-neutral-500">{formatDateTimeIST(a.timestamp)}</span>
                     </div>
-                    <p className="text-white/85 leading-snug">{a.message}</p>
-                    <p className="text-[10px] font-mono text-white/45">Source IP: {a.ip}</p>
+                    <p className="text-[#111111] leading-snug">{a.message}</p>
+                    <p className="text-[10px] font-mono text-neutral-500">Source IP: {a.ip}</p>
                   </div>
                 ))}
                 {!secLoading && (secOverview?.alerts || []).length === 0 && (
-                  <p className="py-6 text-center text-emerald-200/80 text-xs">
+                  <p className="py-6 text-center text-emerald-700 font-medium text-xs">
                     No suspicious activity or security incidents detected.
                   </p>
                 )}
@@ -818,10 +818,10 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
           {addingSem && (
             <form
               onSubmit={handleAddSemester}
-              className="liquid-glass-card rounded-2xl border border-[#FFE7A3]/35 p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
+              className="liquid-glass-card rounded-2xl border border-[#FECDD3] p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
             >
               <div>
-                <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Sem Number</label>
+                <label className="block text-[11px] font-bold text-neutral-700 mb-1">Sem Number</label>
                 <input
                   type="number"
                   min={1}
@@ -829,28 +829,28 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                   required
                   value={semNumber}
                   onChange={(e) => setSemNumber(Number(e.target.value))}
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-black/45 border border-white/15 text-white focus:outline-none focus:border-[#FFD34E]"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Title *</label>
+                <label className="block text-[11px] font-bold text-neutral-700 mb-1">Title *</label>
                 <input
                   type="text"
                   required
                   value={semTitle}
                   onChange={(e) => setSemTitle(e.target.value)}
                   placeholder="BCA Semester 4"
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-black/45 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-[#FFD34E]"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#B80D27]"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Description</label>
+                <label className="block text-[11px] font-bold text-neutral-700 mb-1">Description</label>
                 <input
                   type="text"
                   value={semDesc}
                   onChange={(e) => setSemDesc(e.target.value)}
                   placeholder="Solved Question Banks"
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-black/45 border border-white/15 text-white placeholder-white/40 focus:outline-none focus:border-[#FFD34E]"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#B80D27]"
                 />
               </div>
               <button
@@ -869,19 +869,19 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                 className="liquid-glass-card rounded-2xl p-4 flex items-center justify-between gap-3"
               >
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-[#FFD34E]">
+                  <span className="text-[10px] font-bold uppercase text-[#B80D27]">
                     {s.academicYear} · Sem {s.semesterNumber}
                   </span>
-                  <h4 className="text-sm font-bold text-white">{s.title}</h4>
-                  <p className="text-xs text-white/65">{s.description}</p>
+                  <h4 className="text-sm font-bold text-[#111111]">{s.title}</h4>
+                  <p className="text-xs text-neutral-600">{s.description}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => handleToggleSemester(s)}
                   className={`px-3 py-1.5 rounded-xl text-[11px] font-bold cursor-pointer border shrink-0 ${
                     s.published
-                      ? 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40'
-                      : 'bg-white/10 text-white/65 border-white/15'
+                      ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                      : 'bg-neutral-100 text-neutral-600 border-neutral-200'
                   }`}
                 >
                   {s.published ? 'Published' : 'Hidden'}
@@ -897,82 +897,82 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
         <div className="space-y-4 w-full min-w-0">
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="liquid-glass-card rounded-2xl p-4">
-              <span className="text-[11px] font-bold text-[#FFE7A3]/70 uppercase block">Total Devices</span>
-              <span className="text-xl font-black text-white tabular-nums">{deviceBreakdown.total}</span>
+              <span className="text-[11px] font-bold text-neutral-500 uppercase block">Total Devices</span>
+              <span className="text-xl font-black text-[#111111] tabular-nums">{deviceBreakdown.total}</span>
             </div>
             <div className="liquid-glass-card rounded-2xl p-4 flex items-center justify-between">
               <div>
-                <span className="text-[11px] font-bold text-[#FFE7A3]/70 uppercase block">Mobile</span>
-                <span className="text-xl font-black text-[#FFD34E] tabular-nums">{deviceBreakdown.mobile}</span>
+                <span className="text-[11px] font-bold text-neutral-500 uppercase block">Mobile</span>
+                <span className="text-xl font-black text-[#B80D27] tabular-nums">{deviceBreakdown.mobile}</span>
               </div>
-              <Smartphone className="w-5 h-5 text-[#FFD34E]" />
+              <Smartphone className="w-5 h-5 text-[#B80D27]" />
             </div>
             <div className="liquid-glass-card rounded-2xl p-4 flex items-center justify-between">
               <div>
-                <span className="text-[11px] font-bold text-[#FFE7A3]/70 uppercase block">Desktop</span>
-                <span className="text-xl font-black text-[#FFE7A3] tabular-nums">{deviceBreakdown.desktop}</span>
+                <span className="text-[11px] font-bold text-neutral-500 uppercase block">Desktop</span>
+                <span className="text-xl font-black text-[#111111] tabular-nums">{deviceBreakdown.desktop}</span>
               </div>
-              <Monitor className="w-5 h-5 text-[#FFE7A3]" />
+              <Monitor className="w-5 h-5 text-neutral-600" />
             </div>
           </div>
 
           <div className="liquid-glass-card rounded-2xl p-4 space-y-3">
             <div className="relative max-w-sm">
-              <Search className="w-3.5 h-3.5 text-[#FFD34E]/80 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={deviceSearch}
                 onChange={(e) => setDeviceSearch(e.target.value)}
                 placeholder="Filter by student name, email, OS..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-black/45 border border-white/15 text-white placeholder-white/45 focus:outline-none focus:border-[#FFD34E]"
+                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#B80D27]"
               />
             </div>
 
-            <div className="divide-y divide-white/10 rounded-xl border border-white/10 overflow-hidden bg-black/25">
+            <div className="divide-y divide-neutral-200 rounded-xl border border-neutral-200 overflow-hidden bg-white">
               {filteredDevices.map((d) => (
                 <div
                   key={d.id}
-                  className="p-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-white/5 text-xs"
+                  className="p-3 sm:px-4 flex flex-col md:flex-row md:items-center justify-between gap-3 hover:bg-[#FFF5F6]/70 text-xs"
                 >
                   <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-3 gap-2 items-center">
                     <div className="min-w-0">
-                      <div className="font-bold text-white truncate">{d.studentName}</div>
-                      <div className="text-[11px] text-white/60 truncate">{d.userEmail}</div>
+                      <div className="font-bold text-[#111111] truncate">{d.studentName}</div>
+                      <div className="text-[11px] text-neutral-600 truncate">{d.userEmail}</div>
                     </div>
                     <div className="min-w-0">
-                      <div className="font-semibold text-white/90 truncate">
+                      <div className="font-semibold text-neutral-800 truncate">
                         {d.os} · {d.browser}
                       </div>
-                      <div className="text-[10px] font-mono text-white/45 truncate">IP: {d.lastIp}</div>
+                      <div className="text-[10px] font-mono text-neutral-500 truncate">IP: {d.lastIp}</div>
                     </div>
                     <div className="flex sm:flex-col items-center sm:items-start justify-between gap-1 min-w-0">
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
                           d.registrationStatus === 'active'
-                            ? 'bg-emerald-500/20 text-emerald-200 border border-emerald-400/40'
-                            : 'bg-white/10 text-white/65'
+                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                            : 'bg-neutral-100 text-neutral-600 border-neutral-200'
                         }`}
                       >
                         {d.registrationStatus}
                       </span>
-                      <span className="text-[11px] text-white/65 truncate max-w-full">
+                      <span className="text-[11px] text-neutral-500 truncate max-w-full">
                         {formatDateTimeIST(d.lastSeenAt)}
                       </span>
                     </div>
                   </div>
 
-                  <div className="shrink-0 flex items-center justify-end gap-1.5 pt-2 md:pt-0 border-t md:border-t-0 border-white/10">
+                  <div className="shrink-0 flex items-center justify-end gap-1.5 pt-2 md:pt-0 border-t md:border-t-0 border-neutral-200">
                     <button
                       type="button"
                       onClick={() => setResetTarget(d)}
-                      className="px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#FFE7A3] bg-white/10 hover:bg-white/20 border border-[#FFE7A3]/30 cursor-pointer shrink-0"
+                      className="px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#B80D27] bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FECDD3] cursor-pointer shrink-0"
                     >
                       Reset Lock
                     </button>
                     <button
                       type="button"
                       onClick={() => setDeleteDeviceTarget(d)}
-                      className="p-1.5 rounded-lg text-rose-200 bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/35 cursor-pointer shrink-0"
+                      className="p-1.5 rounded-lg text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer shrink-0"
                       title="Delete Device Record"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -981,7 +981,7 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
                 </div>
               ))}
               {filteredDevices.length === 0 && (
-                <div className="py-8 text-center text-xs text-white/50">
+                <div className="py-8 text-center text-xs text-neutral-500">
                   No bound devices found.
                 </div>
               )}
@@ -994,32 +994,32 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
       {subTab === 'audit' && (
         <div className="liquid-glass-card rounded-2xl p-4 sm:p-5 space-y-3">
           <div className="relative max-w-sm">
-            <Search className="w-3.5 h-3.5 text-[#FFD34E]/80 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={auditSearch}
               onChange={(e) => setAuditSearch(e.target.value)}
               placeholder="Search action or details..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-black/45 border border-white/15 text-white placeholder-white/45 focus:outline-none focus:border-[#FFD34E]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#B80D27]"
             />
           </div>
 
-          <div className="divide-y divide-white/10 max-h-[520px] overflow-y-auto">
+          <div className="divide-y divide-neutral-200 max-h-[520px] overflow-y-auto">
             {filteredLogs.map((log) => (
               <div key={log.id} className="py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div>
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#FFD34E]/15 text-[#FFD34E] border border-[#FFE7A3]/30 mr-2">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#FFF1F2] text-[#B80D27] border border-[#FECDD3] mr-2">
                     {log.action}
                   </span>
-                  <span className="text-white/85 font-medium">{log.details}</span>
+                  <span className="text-[#111111] font-medium">{log.details}</span>
                 </div>
-                <span className="text-[11px] text-white/50 whitespace-nowrap">
+                <span className="text-[11px] text-neutral-500 whitespace-nowrap">
                   {formatDateTimeIST(log.timestamp)}
                 </span>
               </div>
             ))}
             {filteredLogs.length === 0 && (
-              <p className="py-8 text-center text-xs text-white/50">No audit logs found.</p>
+              <p className="py-8 text-center text-xs text-neutral-500">No audit logs found.</p>
             )}
           </div>
         </div>
@@ -1030,11 +1030,11 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="liquid-glass-card rounded-2xl p-5 space-y-3">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-emerald-300" />
-              <h3 className="text-sm font-bold text-white">Firebase RTDB Synchronization</h3>
+              <CheckCircle2 className="w-5 h-5 text-emerald-600" />
+              <h3 className="text-sm font-bold text-[#111111]">Firebase RTDB Synchronization</h3>
             </div>
-            <p className="text-xs text-white/75 leading-relaxed">
-              Connected to existing project <code className="font-mono font-bold text-[#FFD34E]">bcastudypoint-cdfdf</code>. Every Admin Panel save updates the server database and syncs immediately to Firebase RTDB for all live visitors.
+            <p className="text-xs text-neutral-600 leading-relaxed">
+              Connected to existing project <code className="font-mono font-bold text-[#B80D27]">bcastudypoint-cdfdf</code>. Every Admin Panel save updates the server database and syncs immediately to Firebase RTDB for all live visitors.
             </p>
             <button
               type="button"
@@ -1046,18 +1046,18 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
             </button>
           </div>
 
-          <div className="liquid-glass-card rounded-2xl border border-rose-400/35 p-5 space-y-3">
+          <div className="liquid-glass-card rounded-2xl border border-red-200 p-5 space-y-3">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-rose-300" />
-              <h3 className="text-sm font-bold text-white">Clean Test Orders & Sessions</h3>
+              <AlertTriangle className="w-5 h-5 text-[#B80D27]" />
+              <h3 className="text-sm font-bold text-[#111111]">Clean Test Orders & Sessions</h3>
             </div>
-            <p className="text-xs text-white/75 leading-relaxed">
-              Clears only explicit dummy/test orders (<code className="font-mono text-rose-200">dummy</code>, <code className="font-mono text-rose-200">test_</code>, etc.) without deleting real students, products, banners, packages, or verified orders.
+            <p className="text-xs text-neutral-600 leading-relaxed">
+              Clears only explicit dummy/test orders (<code className="font-mono text-[#B80D27]">dummy</code>, <code className="font-mono text-[#B80D27]">test_</code>, etc.) without deleting real students, products, banners, packages, or verified orders.
             </p>
             <button
               type="button"
               onClick={() => setConfirmClearData(true)}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-rose-200 bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" />
               <span>Clear Test Data Safely</span>
@@ -1068,36 +1068,36 @@ export const AdminSettingsView: React.FC<AdminSettingsViewProps> = ({
 
       {/* Reset Device Reason Modal */}
       {resetTarget && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="liquid-glass-master rounded-3xl max-w-md w-full p-5 border border-[#FFE7A3]/35 shadow-2xl text-left text-white">
-            <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/15">
-              <h3 className="text-sm font-bold text-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+          <div className="bg-white rounded-3xl max-w-md w-full p-5 border border-neutral-200 shadow-2xl text-left text-[#111111]">
+            <div className="flex items-center justify-between pb-3 mb-3 border-b border-neutral-200">
+              <h3 className="text-sm font-bold text-[#111111]">
                 Reset Device Lock — {resetTarget.studentName}
               </h3>
               <button
                 type="button"
                 onClick={() => setResetTarget(null)}
-                className="p-1 text-white/60 hover:text-white cursor-pointer"
+                className="p-1 text-neutral-400 hover:text-[#111111] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleResetDevice} className="space-y-3">
               <div>
-                <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Reset Reason</label>
+                <label className="block text-[11px] font-bold text-neutral-700 mb-1">Reset Reason</label>
                 <input
                   type="text"
                   required
                   value={resetReason}
                   onChange={(e) => setResetReason(e.target.value)}
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-black/45 border border-white/15 text-white focus:outline-none focus:border-[#FFD34E]"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
                 />
               </div>
               <div className="flex justify-end gap-2">
                 <button
                   type="button"
                   onClick={() => setResetTarget(null)}
-                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-white/80 bg-white/10 hover:bg-white/20 cursor-pointer"
+                  className="px-3.5 py-2 rounded-xl text-xs font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 cursor-pointer"
                 >
                   Cancel
                 </button>

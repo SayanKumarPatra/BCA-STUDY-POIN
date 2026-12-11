@@ -85,25 +85,25 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
-      <div className="w-full max-w-2xl my-auto bg-[#1e0206] text-white rounded-3xl border border-[#FFE7A3]/30 shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/55 backdrop-blur-sm overflow-y-auto">
+      <div className="w-full max-w-2xl my-auto bg-white text-[#111111] rounded-2xl border border-red-100 shadow-2xl overflow-hidden flex flex-col max-h-[95vh]">
         {/* Modal Top Control Bar */}
-        <div className="p-3 sm:px-6 sm:py-3.5 bg-[#3D0009] border-b border-white/10 flex items-center justify-between gap-2 shrink-0 print:hidden">
-          <div className="flex items-center gap-2">
-            <FileText className="w-4 h-4 text-[#FFD34E]" />
-            <span className="text-xs sm:text-sm font-black text-white">
+        <div className="p-3 sm:px-6 sm:py-3.5 bg-[#FFF5F6] border-b border-red-100 flex items-center justify-between gap-2 shrink-0 print:hidden">
+          <div className="flex items-center gap-2 min-w-0">
+            <FileText className="w-4 h-4 text-[#B80D27] shrink-0" />
+            <span className="text-xs sm:text-sm font-black text-[#111111] truncate">
               Official Payment Receipt (মানি রসিদ)
             </span>
-            <span className="font-mono text-[11px] text-[#FFE7A3] bg-black/40 px-2 py-0.5 rounded border border-white/10">
+            <span className="font-mono text-[11px] font-bold text-[#9E0B22] bg-white px-2 py-0.5 rounded border border-red-200 hidden sm:inline">
               {receiptNumber}
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={handlePrint}
-              className="btn-gold-primary px-3 py-1.5 rounded-full text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm"
+              className="btn-gold-primary px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-sm"
               title="Print Receipt / Save as PDF"
             >
               <Printer className="w-3.5 h-3.5" />
@@ -115,7 +115,7 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
               href={whatsappShareUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3 py-1.5 rounded-full text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
+              className="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 cursor-pointer transition-colors shadow-sm"
               title="Share on WhatsApp"
             >
               <Share2 className="w-3.5 h-3.5" />
@@ -125,7 +125,7 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 text-white/70 hover:text-white rounded-lg hover:bg-white/10 cursor-pointer"
+              className="p-1.5 text-neutral-500 hover:text-[#111111] rounded-lg hover:bg-red-100/70 cursor-pointer"
               title="Close"
             >
               <X className="w-5 h-5" />
@@ -245,7 +245,7 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
           {/* Itemized Table */}
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs border border-slate-200 rounded-xl overflow-hidden">
-              <thead className="bg-[#65000D] text-white">
+              <thead className="bg-[#9E0B22] text-white">
                 <tr>
                   <th className="py-2.5 px-3 font-bold w-10 text-center">#</th>
                   <th className="py-2.5 px-3 font-bold w-24">Subject Code</th>
@@ -352,9 +352,9 @@ export const PaymentReceiptModal: React.FC<PaymentReceiptModalProps> = ({
         </div>
 
         {/* Footer info in Modal */}
-        <div className="p-3 bg-[#240005] border-t border-white/10 text-center text-[11px] text-[#FFE7A3]/70 print:hidden">
+        <div className="p-3 bg-[#FFF5F6] border-t border-red-100 text-center text-[11px] text-neutral-700 print:hidden">
           <span>
-            রসিদটি সেভ করতে ওপরের <strong>'Print / Save PDF'</strong> বাটনে ক্লিক করে <strong>'Save as PDF'</strong> সিলেক্ট করুন।
+            রসিদটি সেভ করতে ওপরের <strong className="text-[#9E0B22]">'Print / Save PDF'</strong> বাটনে ক্লিক করে <strong className="text-[#9E0B22]">'Save as PDF'</strong> সিলেক্ট করুন।
           </span>
         </div>
       </div>

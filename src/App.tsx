@@ -222,19 +222,11 @@ function AppContent() {
 
   const announcement = siteSettings?.announcement;
 
-  const isCatalogView = currentView === 'catalog';
-
   return (
-    <div
-      className={`min-h-screen flex flex-col pb-20 md:pb-2 ${
-        isCatalogView
-          ? 'bg-white text-[#111111] selection:bg-red-100 selection:text-[#9E0B22]'
-          : 'bg-radial-[at_50%_0%] from-[#970014] via-[#65000D] to-[#240005] text-white selection:bg-[#FFD34E] selection:text-[#3D0009]'
-      }`}
-    >
+    <div className="min-h-screen flex flex-col pb-20 md:pb-2 bg-white text-[#111111] selection:bg-red-100 selection:text-[#9E0B22]">
       {/* Optional Live Announcement Bar from Admin Website Management */}
       {announcement?.enabled && announcement.text && (
-        <div className="bg-[#FFD34E] text-[#3D0009] text-[11px] sm:text-xs font-bold px-3 py-1.5 text-center border-b border-[#3D0009]/15">
+        <div className="bg-[#FFF1F2] text-[#9E0B22] text-[11px] sm:text-xs font-bold px-3 py-1.5 text-center border-b border-red-200">
           {announcement.link ? (
             <a
               href={announcement.link}

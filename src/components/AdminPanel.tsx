@@ -690,43 +690,43 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
   }, [quickJump, customers, orders]);
 
   // =========================================================================
-  // ADMIN LOGIN SCREEN (Website Crimson/Burgundy & Gold Liquid Glass Theme)
+  // ADMIN LOGIN SCREEN (Pure White + Soft Pink + Deep Red Theme)
   // =========================================================================
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-radial-[at_50%_0%] from-[#970014] via-[#65000D] to-[#240005] text-white flex flex-col justify-center items-center p-4 selection:bg-[#FFD34E] selection:text-[#3D0009]">
-        <div className="w-full max-w-md liquid-glass-master rounded-3xl border border-[#FFE7A3]/30 shadow-2xl overflow-hidden">
-          <div className="px-6 py-6 bg-gradient-to-b from-[#65000D]/90 to-[#3D0009]/95 border-b border-[#FFE7A3]/25 text-white text-center relative">
+      <div className="min-h-screen bg-gradient-to-b from-[#FFF5F6] via-white to-[#FFF5F6] text-[#111111] flex flex-col justify-center items-center p-4 selection:bg-[#FFE4E6] selection:text-[#9E0B22]">
+        <div className="w-full max-w-md bg-white rounded-2xl border border-red-100 shadow-[0_18px_50px_rgba(184,13,39,0.12)] overflow-hidden">
+          <div className="px-6 py-6 bg-gradient-to-b from-[#FFF1F2] to-white border-b border-red-100 text-center relative">
             <img
               src={BRAND.logoUrl}
               alt="BCA STUDY POINT"
-              className="w-14 h-14 rounded-full object-cover mx-auto mb-3 ring-2 ring-[#FFD34E] shadow-lg"
+              className="w-14 h-14 rounded-full object-cover mx-auto mb-3 ring-2 ring-[#B80D27]/25 shadow-sm"
             />
-            <h1 className="text-xl font-extrabold tracking-tight text-white">BCA STUDY POINT</h1>
-            <p className="text-xs text-[#FFE7A3]/85 mt-0.5 font-medium">
-              Admin Management & Business Dashboard
+            <h1 className="text-xl font-extrabold tracking-tight text-[#111111]">BCA STUDY POINT</h1>
+            <p className="text-xs text-[#9E0B22] mt-0.5 font-semibold">
+              Admin Management &amp; Business Dashboard
             </p>
           </div>
 
           <form onSubmit={handleLogin} className="p-6 sm:p-7 space-y-4">
-            <div className="flex items-center gap-2 text-xs text-[#FFE7A3]/90 bg-black/35 border border-[#FFE7A3]/20 rounded-xl px-3 py-2">
-              <ShieldCheck className="w-4 h-4 text-[#FFD34E] shrink-0" />
+            <div className="flex items-center gap-2 text-xs text-neutral-700 bg-[#FFF5F6] border border-red-100 rounded-xl px-3 py-2.5">
+              <ShieldCheck className="w-4 h-4 text-[#B80D27] shrink-0" />
               <span>Enter your existing Administrator Password / Secret Key to sign in.</span>
             </div>
 
             {loginError && (
-              <div className="p-3 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-semibold flex items-center gap-2">
+              <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{loginError}</span>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-bold text-[#FFE7A3] mb-1.5">
+              <label className="block text-xs font-bold text-[#111111] mb-1.5">
                 Admin Password / Secret Key
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#FFD34E]/80 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[#B80D27] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="password"
                   required
@@ -734,14 +734,14 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
                   value={loginInput}
                   onChange={(e) => setLoginInput(e.target.value)}
                   placeholder="Enter admin password"
-                  className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-black/45 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-[#FFD34E]/30 focus:border-[#FFD34E]"
+                  className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl bg-white border border-neutral-300 text-[#111111] placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#B80D27]/20 focus:border-[#B80D27]"
                 />
               </div>
             </div>
 
             {mfaRequired && (
               <div>
-                <label className="block text-xs font-bold text-[#FFE7A3] mb-1.5">
+                <label className="block text-xs font-bold text-[#111111] mb-1.5">
                   6-Digit Authenticator Code (MFA)
                 </label>
                 <input
@@ -754,9 +754,9 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
                   value={totpInput}
                   onChange={(e) => setTotpInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
                   placeholder="000000"
-                  className="w-full px-4 py-2.5 text-center text-lg font-mono font-bold tracking-[0.4em] rounded-xl bg-black/50 border border-[#FFD34E]/60 text-[#FFD34E] placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-[#FFD34E]/40"
+                  className="w-full px-4 py-2.5 text-center text-lg font-mono font-bold tracking-[0.4em] rounded-xl bg-[#FFF5F6] border border-[#B80D27]/50 text-[#9E0B22] placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#B80D27]/25"
                 />
-                <p className="mt-1 text-[11px] text-white/65">
+                <p className="mt-1 text-[11px] text-neutral-500">
                   Enter the current 6-digit code from Google Authenticator or Authy.
                 </p>
               </div>
@@ -765,7 +765,7 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
             <button
               type="submit"
               disabled={isLoggingIn}
-              className="btn-gold-primary w-full py-2.5 rounded-xl text-sm font-bold shadow-lg cursor-pointer disabled:opacity-60 transition-all"
+              className="btn-gold-primary w-full py-2.5 rounded-xl text-sm font-bold shadow-sm cursor-pointer disabled:opacity-60 transition-all"
             >
               {isLoggingIn ? 'Signing in...' : 'Sign In to Admin Panel'}
             </button>
@@ -773,7 +773,7 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
             <button
               type="button"
               onClick={onExit}
-              className="w-full py-2 rounded-xl text-xs font-semibold text-[#FFE7A3]/85 hover:text-white hover:bg-white/10 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              className="w-full py-2 rounded-xl text-xs font-semibold text-neutral-600 hover:text-[#B80D27] hover:bg-[#FFF5F6] inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Public Storefront</span>
@@ -787,10 +787,10 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
   const currentMeta = TAB_TITLES[activeTab];
 
   // =========================================================================
-  // AUTHENTICATED WEBSITE-THEMED DASHBOARD SHELL (Crimson/Burgundy & Gold)
+  // AUTHENTICATED DASHBOARD SHELL (Pure White + Soft Pink + Deep Red Theme)
   // =========================================================================
   return (
-    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-radial-[at_50%_0%] from-[#970014] via-[#65000D] to-[#240005] text-white flex selection:bg-[#FFD34E] selection:text-[#3D0009]">
+    <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#FAFAFA] text-[#111111] flex selection:bg-[#FFE4E6] selection:text-[#9E0B22]">
       {/* Sidebar (Sticky Desktop + Mobile Drawer) */}
       <AdminSidebar
         activeTab={activeTab}
@@ -804,45 +804,45 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
 
       {/* Right Main Column */}
       <div className="flex-1 min-w-0 flex flex-col">
-        {/* Sticky Brand-Themed Top Bar */}
-        <header className="sticky top-0 z-30 bg-[#3D0009]/90 backdrop-blur-xl border-b border-[#FFE7A3]/25 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        {/* Sticky Clean White Top Bar */}
+        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-neutral-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="lg:hidden p-2 rounded-xl text-[#FFE7A3] hover:text-white hover:bg-white/10 cursor-pointer shrink-0"
+              className="lg:hidden p-2 rounded-xl text-neutral-700 hover:text-[#B80D27] hover:bg-[#FFF1F2] cursor-pointer shrink-0"
               aria-label="Open Navigation"
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="min-w-0">
-              <h1 className="text-sm sm:text-base font-extrabold text-white truncate">
+              <h1 className="text-sm sm:text-base font-extrabold text-[#111111] truncate">
                 {currentMeta.title}
               </h1>
-              <p className="hidden sm:block text-[11px] text-[#FFE7A3]/70 truncate">
+              <p className="hidden sm:block text-[11px] text-neutral-500 truncate">
                 {currentMeta.subtitle}
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
             {/* Global Quick Customer / Order Search */}
             <div className="relative hidden md:block w-64">
-              <Search className="w-3.5 h-3.5 text-[#FFD34E]/80 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={quickJump}
                 onChange={(e) => setQuickJump(e.target.value)}
                 placeholder="Quick find customer or order..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-white/15 bg-black/45 text-white placeholder-white/45 focus:outline-none focus:ring-2 focus:ring-[#FFD34E]/25 focus:border-[#FFD34E]"
+                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl border border-neutral-200 bg-neutral-50 text-[#111111] placeholder-neutral-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#B80D27]/15 focus:border-[#B80D27]"
               />
               {quickMatchResults &&
                 (quickMatchResults.matchedCustomers.length > 0 ||
                   quickMatchResults.matchedOrders.length > 0) && (
-                  <div className="absolute right-0 mt-1.5 w-80 liquid-glass-master rounded-2xl border border-[#FFE7A3]/30 shadow-2xl p-2 z-50 space-y-2 text-left text-white">
+                  <div className="absolute right-0 mt-1.5 w-80 bg-white rounded-2xl border border-neutral-200 shadow-xl p-2 z-50 space-y-2 text-left text-[#111111]">
                     {quickMatchResults.matchedCustomers.length > 0 && (
                       <div>
-                        <div className="px-2 py-1 text-[10px] font-bold uppercase text-[#FFE7A3]/70">
+                        <div className="px-2 py-1 text-[10px] font-bold uppercase text-neutral-500">
                           Customers
                         </div>
                         {quickMatchResults.matchedCustomers.map((c) => (
@@ -853,17 +853,17 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
                               setSelectedCustomer(c);
                               setQuickJump('');
                             }}
-                            className="w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-white/10 text-xs flex items-center justify-between cursor-pointer"
+                            className="w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-[#FFF5F6] text-xs flex items-center justify-between cursor-pointer"
                           >
-                            <span className="font-bold text-white truncate">{c.fullName}</span>
-                            <span className="text-[11px] text-[#FFE7A3]/80">{c.mobile}</span>
+                            <span className="font-bold text-[#111111] truncate">{c.fullName}</span>
+                            <span className="text-[11px] text-neutral-500">{c.mobile}</span>
                           </button>
                         ))}
                       </div>
                     )}
                     {quickMatchResults.matchedOrders.length > 0 && (
                       <div>
-                        <div className="px-2 py-1 text-[10px] font-bold uppercase text-[#FFE7A3]/70">
+                        <div className="px-2 py-1 text-[10px] font-bold uppercase text-neutral-500">
                           Orders
                         </div>
                         {quickMatchResults.matchedOrders.map((o) => (
@@ -874,10 +874,10 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
                               setSelectedOrder(o);
                               setQuickJump('');
                             }}
-                            className="w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-white/10 text-xs flex items-center justify-between cursor-pointer"
+                            className="w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-[#FFF5F6] text-xs flex items-center justify-between cursor-pointer"
                           >
-                            <span className="font-mono font-bold text-[#FFD34E]">{o.orderId}</span>
-                            <span className="text-[11px] text-white/75 truncate max-w-[140px]">
+                            <span className="font-mono font-bold text-[#B80D27]">{o.orderId}</span>
+                            <span className="text-[11px] text-neutral-600 truncate max-w-[140px]">
                               {o.studentName}
                             </span>
                           </button>
@@ -892,9 +892,9 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
               <button
                 type="button"
                 onClick={() => setActiveTab('orders')}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-200 border border-amber-400/40 hover:bg-amber-500/30 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 cursor-pointer"
               >
-                <Bell className="w-3.5 h-3.5 text-[#FFD34E]" />
+                <Bell className="w-3.5 h-3.5 text-amber-600" />
                 <span className="tabular-nums">{pendingOrders.length}</span>
                 <span className="hidden sm:inline">Pending</span>
               </button>
@@ -903,10 +903,10 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
             <button
               type="button"
               onClick={handleExportBackup}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-200 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 cursor-pointer"
               title="Download full JSON backup of buyers, orders & settings"
             >
-              <Download className="w-3.5 h-3.5 text-emerald-300" />
+              <Download className="w-3.5 h-3.5 text-emerald-600" />
               <span className="hidden sm:inline">Backup JSON</span>
             </button>
 
@@ -914,10 +914,10 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
               type="button"
               onClick={loadAllData}
               disabled={isLoading}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#FFE7A3] bg-white/10 hover:bg-white/20 border border-[#FFE7A3]/25 cursor-pointer disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#9E0B22] bg-[#FFF1F2] hover:bg-red-100 border border-red-200 cursor-pointer disabled:opacity-60"
               title="Refresh live data"
             >
-              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-[#FFD34E]' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin text-[#B80D27]' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
             </button>
           </div>
@@ -926,17 +926,17 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
         {/* Firebase RTDB Permission Denied Recovery Banner */}
         {rtdbHealth.checked && rtdbHealth.permissionDenied && (
           <div className="px-4 sm:px-6 pt-4">
-            <div className="rounded-2xl p-4 sm:p-5 bg-gradient-to-br from-rose-950/95 via-[#4A0610]/95 to-amber-950/90 border border-amber-400/60 shadow-xl space-y-3">
+            <div className="rounded-2xl p-4 sm:p-5 bg-[#FFF5F6] border border-red-200 shadow-sm space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                 <div className="flex items-start gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/50 flex items-center justify-center shrink-0 mt-0.5">
-                    <AlertTriangle className="w-5 h-5 text-[#FFD34E]" />
+                  <div className="w-9 h-9 rounded-xl bg-red-100 border border-red-200 flex items-center justify-center shrink-0 mt-0.5">
+                    <AlertTriangle className="w-5 h-5 text-[#B80D27]" />
                   </div>
                   <div className="space-y-1">
-                    <h2 className="text-sm sm:text-base font-extrabold text-[#FFD34E]">
+                    <h2 className="text-sm sm:text-base font-extrabold text-[#9E0B22]">
                       Firebase Realtime Database Permission Denied (401) — পুরোনো ডেটা সম্পূর্ণ সুরক্ষিত আছে!
                     </h2>
-                    <p className="text-xs text-white/90 leading-relaxed">
+                    <p className="text-xs text-neutral-700 leading-relaxed">
                       আপনার <strong>bcastudypoint-cdfdf</strong> Firebase Realtime Database-এর ৩০ দিনের Test Mode Rule মেয়াদ শেষ হয়ে গেছে। আপনার ১৭–১৮+ জন পুরোনো ক্রেতা ও সমস্ত পেমেন্ট রেকর্ড Firebase-এর ভেতরে <strong>১০০% অক্ষত</strong> আছে—শুধু Rule আপডেট করে <strong>Publish</strong> করলেই সাথে সাথে সব কাস্টমার ও PDF অ্যাক্সেস ফিরে আসবে।
                     </p>
                   </div>
@@ -954,7 +954,7 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
                     href="https://console.firebase.google.com/project/bcastudypoint-cdfdf/database/bcastudypoint-cdfdf-default-rtdb/rules"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white/15 hover:bg-white/25 text-white border border-white/25 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-neutral-50 text-[#111111] border border-neutral-300 transition-colors"
                   >
                     <span>Open Firebase Rules</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -962,14 +962,14 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
                   <button
                     type="button"
                     onClick={loadAllData}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? 'animate-spin' : ''}`} />
                     <span>Re-Check</span>
                   </button>
                 </div>
               </div>
-              <pre className="p-3 rounded-xl bg-black/60 border border-white/15 text-[11px] font-mono text-emerald-200 overflow-x-auto leading-relaxed">
+              <pre className="p-3 rounded-xl bg-white border border-red-200 text-[11px] font-mono text-neutral-800 overflow-x-auto leading-relaxed">
                 {RECOMMENDED_RTDB_RULES}
               </pre>
             </div>
@@ -980,17 +980,17 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
         {toast && (
           <div className="px-4 sm:px-6 pt-4">
             <div
-              className={`rounded-2xl px-4 py-3 text-xs font-semibold flex items-center justify-between gap-3 border shadow-md backdrop-blur-md ${
+              className={`rounded-xl px-4 py-3 text-xs font-semibold flex items-center justify-between gap-3 border shadow-xs ${
                 toast.isError
-                  ? 'bg-rose-950/85 text-rose-200 border-rose-400/40'
-                  : 'bg-emerald-950/85 text-emerald-200 border-emerald-400/40'
+                  ? 'bg-red-50 text-red-800 border-red-200'
+                  : 'bg-emerald-50 text-emerald-800 border-emerald-200'
               }`}
             >
               <div className="flex items-center gap-2">
                 {toast.isError ? (
-                  <AlertCircle className="w-4 h-4 text-rose-300 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-red-600 shrink-0" />
                 ) : (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
                 )}
                 <span>{toast.message}</span>
               </div>

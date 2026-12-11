@@ -82,20 +82,20 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
   ];
 
   const renderContent = (isMobileDrawer = false) => (
-    <div className="flex flex-col h-full bg-[#3D0009]/95 backdrop-blur-xl border-r border-[#FFE7A3]/20 select-none text-white">
+    <div className="flex flex-col h-full bg-white border-r border-neutral-200 select-none text-[#111111]">
       {/* Brand Header */}
-      <div className="h-16 px-4 flex items-center justify-between border-b border-[#FFE7A3]/20 shrink-0">
+      <div className="h-16 px-4 flex items-center justify-between border-b border-neutral-200 shrink-0 bg-[#FFF5F6]/60">
         <div className="flex items-center gap-2.5 min-w-0">
           <img
             src={BRAND.logoUrl}
             alt="BCA Study Point"
-            className="w-9 h-9 rounded-full object-cover ring-2 ring-[#FFD34E]/70 shadow-xs shrink-0"
+            className="w-9 h-9 rounded-full object-cover ring-2 ring-[#B80D27]/25 shadow-xs shrink-0"
           />
           <div className="min-w-0">
-            <span className="block font-black text-sm text-white tracking-tight truncate">
+            <span className="block font-black text-sm text-[#111111] tracking-tight truncate">
               BCA STUDY POINT
             </span>
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#FFD34E] bg-black/40 px-1.5 py-0.2 rounded-md border border-[#FFE7A3]/25">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#B80D27] bg-[#FFF1F2] px-1.5 py-0.2 rounded-md border border-red-200">
               Admin Workspace
             </span>
           </div>
@@ -104,7 +104,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           <button
             type="button"
             onClick={onCloseMobile}
-            className="p-1.5 rounded-lg text-white/70 hover:text-white hover:bg-white/10 cursor-pointer"
+            className="p-1.5 rounded-lg text-neutral-500 hover:text-[#111111] hover:bg-neutral-100 cursor-pointer"
             aria-label="Close Navigation"
           >
             <X className="w-5 h-5" />
@@ -117,7 +117,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
         {navGroups.map((group, gIdx) => (
           <div key={gIdx} className="space-y-1">
             {group.label && (
-              <div className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#FFE7A3]/55">
+              <div className="px-3 pb-1 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
                 {group.label}
               </div>
             )}
@@ -134,14 +134,14 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                   }}
                   className={`w-full flex items-center justify-between gap-2.5 px-3 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer text-left ${
                     isActive
-                      ? 'btn-gold-primary shadow-md'
-                      : 'text-white/80 hover:text-[#FFE7A3] hover:bg-white/10 border border-transparent hover:border-[#FFE7A3]/20'
+                      ? 'btn-gold-primary shadow-sm'
+                      : 'text-neutral-700 hover:text-[#B80D27] hover:bg-[#FFF5F6] border border-transparent hover:border-red-100'
                   }`}
                 >
                   <span className="flex items-center gap-2.5 min-w-0">
                     <Icon
                       className={`w-4 h-4 shrink-0 ${
-                        isActive ? 'text-[#3D0009]' : 'text-[#FFD34E]/80'
+                        isActive ? 'text-white' : 'text-[#B80D27]/80'
                       }`}
                     />
                     <span className="truncate">{item.label}</span>
@@ -151,8 +151,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                     <span
                       className={`px-2 py-0.5 rounded-full text-[10px] font-black tabular-nums shrink-0 ${
                         isActive
-                          ? 'bg-[#3D0009] text-[#FFD34E]'
-                          : 'bg-amber-500/20 text-amber-200 border border-amber-400/40'
+                          ? 'bg-white text-[#9E0B22]'
+                          : 'bg-amber-50 text-amber-800 border border-amber-200'
                       }`}
                     >
                       {item.badge}
@@ -166,20 +166,20 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       </nav>
 
       {/* Footer Quick Actions */}
-      <div className="p-3 border-t border-[#FFE7A3]/20 space-y-1.5 shrink-0 bg-black/30">
+      <div className="p-3 border-t border-neutral-200 space-y-1.5 shrink-0 bg-neutral-50/70">
         <button
           type="button"
           onClick={onExitToStorefront}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-[#FFE7A3] hover:bg-white/10 border border-transparent hover:border-[#FFE7A3]/25 transition-all cursor-pointer"
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-neutral-700 hover:text-[#B80D27] hover:bg-[#FFF5F6] border border-transparent hover:border-red-100 transition-all cursor-pointer"
         >
-          <ArrowLeft className="w-4 h-4 text-[#FFD34E]" />
+          <ArrowLeft className="w-4 h-4 text-[#B80D27]" />
           <span>Public Website</span>
         </button>
 
         <button
           type="button"
           onClick={onLogout}
-          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-rose-300 hover:bg-rose-950/60 border border-transparent hover:border-rose-500/40 transition-all cursor-pointer"
+          className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold text-red-700 hover:bg-red-50 border border-transparent hover:border-red-200 transition-all cursor-pointer"
         >
           <LogOut className="w-4 h-4" />
           <span>Admin Logout</span>
@@ -199,7 +199,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div
-            className="fixed inset-0 bg-black/75 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
             onClick={onCloseMobile}
           />
           <div className="relative w-72 max-w-[85vw] h-full shadow-2xl z-10">

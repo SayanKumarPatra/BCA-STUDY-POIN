@@ -201,7 +201,7 @@ export const PostPurchaseGuideTour: React.FC<PostPurchaseGuideTourProps> = ({
       {/* Click-blocker dark overlay when target isn't measured yet */}
       {!targetRect && <div className="fixed inset-0 bg-black/80 backdrop-blur-[2px]" onClick={onClose} />}
 
-      {/* Spotlight Cutout + Glowing Gold Ring */}
+      {/* Spotlight Cutout + Glowing Deep Red Ring */}
       {targetRect && (
         <>
           <div
@@ -213,8 +213,8 @@ export const PostPurchaseGuideTour: React.FC<PostPurchaseGuideTourProps> = ({
               width: `${spotWidth}px`,
               height: `${spotHeight}px`,
               borderRadius: '14px',
-              boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.78), 0 0 24px rgba(255, 211, 78, 0.85)',
-              border: '2.5px solid #FFD34E',
+              boxShadow: '0 0 0 9999px rgba(17, 17, 17, 0.65), 0 0 22px rgba(200, 16, 46, 0.75)',
+              border: '2.5px solid #C8102E',
               zIndex: 10001,
               cursor: 'pointer',
             }}
@@ -232,7 +232,7 @@ export const PostPurchaseGuideTour: React.FC<PostPurchaseGuideTourProps> = ({
               zIndex: 10003,
               pointerEvents: 'none',
             }}
-            className="flex items-center justify-center w-9 h-9 rounded-full bg-[#FFD34E] text-[#3D0009] shadow-[0_0_20px_rgba(255,211,78,0.9)] animate-bounce"
+            className="flex items-center justify-center w-9 h-9 rounded-full bg-[#C8102E] text-white shadow-[0_6px_18px_rgba(200,16,46,0.55)] animate-bounce"
           >
             {isTargetInBottomHalf ? (
               <ArrowDown className="w-5 h-5 stroke-[3]" />
@@ -246,10 +246,10 @@ export const PostPurchaseGuideTour: React.FC<PostPurchaseGuideTourProps> = ({
       {/* Floating Guide Card (Got it / Skip) */}
       <div
         style={tooltipStyle}
-        className="rounded-2xl bg-gradient-to-b from-[#4B000B] via-[#2D0007] to-[#170003] border-2 border-[#FFD34E]/80 shadow-[0_20px_60px_rgba(0,0,0,0.95)] p-3.5 text-white space-y-2.5 transition-all duration-300"
+        className="rounded-2xl bg-white border-2 border-[#C8102E] shadow-[0_20px_50px_rgba(17,17,17,0.3)] p-4 text-[#111111] space-y-2.5 transition-all duration-300"
       >
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFD34E]/20 border border-[#FFD34E]/45 text-[10px] font-black text-[#FFD34E]">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#FFF1F2] border border-[#FECDD3] text-[10px] font-black text-[#B80D27]">
             <Sparkles className="w-3 h-3" />
             <span>
               Guide {stepIndex + 1} / {GUIDE_STEPS.length}
@@ -258,7 +258,7 @@ export const PostPurchaseGuideTour: React.FC<PostPurchaseGuideTourProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-1 text-white/60 hover:text-white rounded-lg hover:bg-white/10 cursor-pointer"
+            className="p-1 text-neutral-500 hover:text-[#111111] rounded-lg hover:bg-neutral-100 cursor-pointer"
             aria-label="Close guide"
           >
             <X className="w-3.5 h-3.5" />
@@ -266,22 +266,22 @@ export const PostPurchaseGuideTour: React.FC<PostPurchaseGuideTourProps> = ({
         </div>
 
         <div className="space-y-1">
-          <h4 className="text-sm font-black text-white leading-snug">{currentStep.title}</h4>
-          <p className="text-xs text-[#FFE7A3]/90 leading-relaxed">{currentStep.description}</p>
+          <h4 className="text-sm font-black text-[#111111] leading-snug">{currentStep.title}</h4>
+          <p className="text-xs text-neutral-600 leading-relaxed">{currentStep.description}</p>
         </div>
 
-        <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+        <div className="flex items-center justify-between gap-2 pt-2 border-t border-neutral-100">
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-1.5 rounded-full text-xs font-bold text-white/75 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-xl text-xs font-bold text-neutral-600 hover:text-[#111111] hover:bg-neutral-100 transition-colors cursor-pointer"
           >
             Skip
           </button>
           <button
             type="button"
             onClick={handleNext}
-            className="btn-gold-primary px-4 py-1.5 rounded-full text-xs font-black inline-flex items-center gap-1 shadow-md cursor-pointer"
+            className="btn-gold-primary px-4 py-1.5 rounded-xl text-xs font-black inline-flex items-center gap-1 shadow-sm cursor-pointer"
           >
             {isLastStep ? <Check className="w-3.5 h-3.5 stroke-[3]" /> : null}
             <span>{currentStep.ctaLabel}</span>

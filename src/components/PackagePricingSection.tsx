@@ -2,7 +2,6 @@ import React, { useMemo } from 'react';
 import {
   Check,
   CheckCircle2,
-  Flame,
   Layers,
   BookOpen,
   ArrowRight,
@@ -104,53 +103,44 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
   return (
     <section
       id="packages-pricing"
-      className="max-w-5xl mx-auto px-2.5 sm:px-4 pt-1 pb-3 sm:py-3 relative select-none text-[#111111]"
+      className="max-w-5xl mx-auto px-2.5 sm:px-4 pt-1 pb-2.5 sm:py-2 relative select-none text-[#111111]"
       aria-label="Package Selection & Pricing Section"
     >
       <div id="subjects" className="absolute -top-16 left-0 pointer-events-none" />
 
-      <div className="space-y-2.5 sm:space-y-3">
-        {/* Clean Top Section Header Row */}
-        <div className="rounded-xl border border-red-100 bg-gradient-to-r from-[#FFF7F8] to-white px-3 py-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2 shadow-[0_1px_4px_rgba(0,0,0,0.03)]">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Layers className="w-5 h-5 sm:w-6 sm:h-6 text-[#C8102E] shrink-0" aria-hidden="true" />
-            <div className="min-w-0">
-              <h2 className="text-[13.5px] sm:text-lg font-extrabold text-[#111111] tracking-tight leading-tight truncate">
-                {siteSettings?.homepage?.sectionTitle || 'Package Selection & Pricing'}
-              </h2>
-              <p className="text-[10px] sm:text-xs font-semibold text-[#1E3A8A]/85 leading-tight mt-0.5 truncate">
-                {siteSettings?.homepage?.sectionBadge || 'BCA 3rd Semester · Solved Question Banks'}
-              </p>
-            </div>
-          </div>
-
-          <div className="shrink-0 inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-lg bg-[#FFF7ED] border border-amber-400/90 shadow-xs">
-            <Flame className="w-3.5 h-3.5 text-[#EA580C] fill-[#FB923C]/40 shrink-0" aria-hidden="true" />
-            <span className="text-[10px] sm:text-xs font-extrabold text-[#C2410C] whitespace-nowrap">
-              {livePricing?.offerBadgeText || 'Up to 34% OFF'}
-            </span>
+      <div className="space-y-2">
+        {/* Clean Borderless Section Heading (No Outer Box, No "Up to 34% OFF" Badge) */}
+        <div className="flex items-center gap-2 px-0.5 pt-0.5">
+          <Layers className="w-4.5 h-4.5 sm:w-5 sm:h-5 text-[#C8102E] shrink-0" aria-hidden="true" />
+          <div className="min-w-0">
+            <h2 className="text-[13.5px] sm:text-base font-extrabold text-[#111111] tracking-tight leading-tight truncate">
+              {siteSettings?.homepage?.sectionTitle || 'Package Selection & Pricing'}
+            </h2>
+            <p className="text-[10px] sm:text-[11px] font-semibold text-neutral-600 leading-tight truncate">
+              {siteSettings?.homepage?.sectionBadge || 'BCA 3rd Semester · Solved Question Banks'}
+            </p>
           </div>
         </div>
 
-        {/* Responsive Grid: Color-Coded Packages + Clean White/Red Order Summary */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3.5 items-start">
+        {/* Compact Responsive Grid: Color-Coded Packages + Clean White/Red Order Summary */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-3 items-start">
           {/* Left Column: Core (Green) + Language (Blue) + Specialization (Purple) */}
-          <div className="lg:col-span-7 xl:col-span-8 space-y-2.5 sm:space-y-3">
+          <div className="lg:col-span-7 xl:col-span-8 space-y-2">
 
             {/* 1. MAIN CORE (4 PAPERS) — Light Green Fixed Theme */}
-            <div className="rounded-xl p-2.5 sm:p-3 bg-[#F0FDF4] border border-emerald-300/90 shadow-[0_1px_4px_rgba(22,163,74,0.06)]">
-              <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-emerald-200/80">
+            <div className="rounded-xl p-2 sm:p-2.5 bg-[#F0FDF4] border border-emerald-300/90">
+              <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-emerald-200/80">
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9.5px] font-extrabold bg-[#16A34A] text-white shrink-0">
+                    <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-[#16A34A] text-white shrink-0">
                       <Check className="w-2.5 h-2.5 stroke-[3]" aria-hidden="true" />
                       FIXED
                     </span>
-                    <h3 className="text-[13px] sm:text-[15px] font-extrabold text-[#111111] tracking-tight">
+                    <h3 className="text-[12.5px] sm:text-sm font-extrabold text-[#111111] tracking-tight">
                       Main Core ({coreProducts.length} Papers)
                     </h3>
                   </div>
-                  <span className="block text-[10px] sm:text-[11px] font-bold text-[#15803D] mt-0.5 leading-snug">
+                  <span className="block text-[9.5px] sm:text-[10.5px] font-bold text-[#15803D] leading-snug">
                     ✓ অটো-সিলেক্টেড · এগুলো বাদ দেওয়া যাবে না
                   </span>
                 </div>
@@ -161,22 +151,22 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                       ₹{coreTier.regularPrice}
                     </span>
                   )}
-                  <span className="px-2.5 py-1 rounded-lg bg-[#16A34A] text-white text-sm sm:text-base font-black tabular-nums leading-none shadow-xs">
+                  <span className="px-2 py-0.5 rounded-md bg-[#16A34A] text-white text-sm sm:text-base font-black tabular-nums leading-tight">
                     ₹{activeCorePrice}
                   </span>
                 </div>
               </div>
 
               {/* Compact 2x2 Mobile / 4-Col Desktop White Subject Cards */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                 {coreProducts.map((prod) => {
                   const isPurchased = purchasedProductIds.includes(prod.id);
                   return (
                     <div
                       key={prod.id}
-                      className="bg-white rounded-lg p-1.5 sm:p-2 border border-emerald-200/90 flex items-center gap-1.5 sm:gap-2 text-left shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                      className="bg-white rounded-lg p-1.5 border border-emerald-200/90 flex items-center gap-1.5 text-left"
                     >
-                      <div className="w-8 h-10 sm:w-9 sm:h-11 rounded overflow-hidden bg-white shrink-0 border border-neutral-200/80">
+                      <div className="w-7 h-9 sm:w-8 sm:h-10 rounded overflow-hidden bg-white shrink-0 border border-neutral-200/80">
                         {prod.coverImageUrl || prod.imageUrl ? (
                           <img
                             src={prod.coverImageUrl || prod.imageUrl}
@@ -193,10 +183,10 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                       </div>
 
                       <div className="min-w-0 flex-1">
-                        <span className="block text-[9px] sm:text-[10px] font-extrabold text-[#B80D27] leading-tight truncate">
+                        <span className="block text-[9px] font-extrabold text-[#B80D27] leading-tight truncate">
                           {prod.subjectCode}
                         </span>
-                        <h4 className="font-extrabold text-[10.5px] sm:text-[11.5px] text-[#111111] leading-[1.2] line-clamp-2 mt-0.5">
+                        <h4 className="font-extrabold text-[10.5px] sm:text-[11px] text-[#111111] leading-[1.2] line-clamp-2 mt-0.5">
                           {prod.subjectName}
                         </h4>
                       </div>
@@ -212,9 +202,9 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                       ) : (
                         <span
                           aria-label="Included"
-                          className="w-4.5 h-4.5 sm:w-5 sm:h-5 rounded bg-[#16A34A] text-white flex items-center justify-center shrink-0"
+                          className="w-4 h-4 sm:w-4.5 sm:h-4.5 rounded bg-[#16A34A] text-white flex items-center justify-center shrink-0"
                         >
-                          <Check className="w-3 h-3 stroke-[3]" aria-hidden="true" />
+                          <Check className="w-2.5 h-2.5 stroke-[3]" aria-hidden="true" />
                         </span>
                       )}
                     </div>
@@ -224,22 +214,22 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
             </div>
 
             {/* 2. LANGUAGE ADD-ON — Light Blue Theme */}
-            <div className="rounded-xl p-2.5 sm:p-3 bg-[#EFF6FF] border border-blue-300/90 shadow-[0_1px_4px_rgba(37,99,235,0.06)]">
-              <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-blue-200/80">
-                <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-8 h-7 rounded-md bg-[#2563EB] text-white flex items-center justify-center shrink-0 shadow-xs">
-                    <Languages className="w-4 h-4" aria-hidden="true" />
+            <div className="rounded-xl p-2 sm:p-2.5 bg-[#EFF6FF] border border-blue-300/90">
+              <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-blue-200/80">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <div className="w-7 h-6 rounded-md bg-[#2563EB] text-white flex items-center justify-center shrink-0">
+                    <Languages className="w-3.5 h-3.5" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <h3 className="text-[13px] sm:text-[15px] font-extrabold text-[#111111] tracking-tight">
+                      <h3 className="text-[12.5px] sm:text-sm font-extrabold text-[#111111] tracking-tight">
                         Language Add-on
                       </h3>
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-blue-100 text-[#1D4ED8] border border-blue-200 shrink-0">
+                      <span className="px-1.5 py-0.5 rounded text-[8.5px] font-extrabold bg-blue-100 text-[#1D4ED8] border border-blue-200 shrink-0">
                         CHOOSE 1
                       </span>
                     </div>
-                    <span className="block text-[10px] sm:text-[11px] font-bold text-[#1E40AF] leading-snug">
+                    <span className="block text-[9.5px] sm:text-[10.5px] font-bold text-[#1E40AF] leading-snug">
                       নিজে বেছে নিন (যেকোনো ১টি বা Skip)
                     </span>
                   </div>
@@ -250,7 +240,7 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectLanguage(null)}
-                      className="text-[10px] font-bold text-[#B80D27] hover:bg-red-50 flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-white border border-red-200 cursor-pointer transition-colors"
+                      className="text-[10px] font-bold text-[#B80D27] hover:bg-red-50 flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white border border-red-200 cursor-pointer transition-colors"
                     >
                       <X className="w-2.5 h-2.5" />
                       <span>Skip</span>
@@ -262,7 +252,7 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-2 gap-1.5">
                 {languageProducts.map((prod) => {
                   const isSelected = pricing.selectedLanguageId === prod.id;
                   return (
@@ -271,13 +261,13 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                       type="button"
                       onClick={() => onSelectLanguage(isSelected ? null : prod.id)}
                       aria-pressed={isSelected}
-                      className={`rounded-lg p-1.5 sm:p-2 border transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2 text-left select-none ${
+                      className={`rounded-lg p-1.5 border transition-all cursor-pointer flex items-center gap-1.5 text-left select-none ${
                         isSelected
-                          ? 'bg-blue-50/70 border-[#2563EB] ring-1 ring-[#2563EB]/30 shadow-xs'
+                          ? 'bg-blue-50/70 border-[#2563EB] ring-1 ring-[#2563EB]/30'
                           : 'bg-white border-blue-200/90 hover:border-blue-400'
                       }`}
                     >
-                      <div className="w-8 h-10 sm:w-9 sm:h-11 rounded overflow-hidden shrink-0 bg-white border border-neutral-200/80">
+                      <div className="w-7 h-9 sm:w-8 sm:h-10 rounded overflow-hidden shrink-0 bg-white border border-neutral-200/80">
                         {prod.coverImageUrl || prod.imageUrl ? (
                           <img
                             src={prod.coverImageUrl || prod.imageUrl}
@@ -294,7 +284,7 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <span className="block text-[9px] sm:text-[10px] font-extrabold text-[#1E3A8A] leading-tight truncate">
+                        <span className="block text-[9px] font-extrabold text-[#1E3A8A] leading-tight truncate">
                           {prod.subjectCode}
                         </span>
                         <h4 className="font-extrabold text-[10.5px] sm:text-xs text-[#111111] leading-[1.2] line-clamp-2 mt-0.5">
@@ -304,13 +294,13 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
 
                       <span
                         aria-hidden="true"
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
+                        className={`w-4.5 h-4.5 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors ${
                           isSelected
                             ? 'bg-[#2563EB] border-[#2563EB] text-white'
                             : 'border-neutral-400 bg-white'
                         }`}
                       >
-                        {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
+                        {isSelected && <Check className="w-2.5 h-2.5 stroke-[3]" />}
                       </span>
                     </button>
                   );
@@ -319,22 +309,22 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
             </div>
 
             {/* 3. SPECIALIZATION ADD-ON — Light Purple Theme */}
-            <div className="rounded-xl p-2.5 sm:p-3 bg-[#FAF5FF] border border-purple-300/90 shadow-[0_1px_4px_rgba(124,58,237,0.06)]">
-              <div className="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-purple-200/80">
-                <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-8 h-7 rounded-md bg-purple-100 text-[#6D28D9] flex items-center justify-center shrink-0 border border-purple-200/80">
-                    <GraduationCap className="w-4.5 h-4.5" aria-hidden="true" />
+            <div className="rounded-xl p-2 sm:p-2.5 bg-[#FAF5FF] border border-purple-300/90">
+              <div className="flex items-center justify-between gap-2 pb-1.5 mb-1.5 border-b border-purple-200/80">
+                <div className="flex items-center gap-1.5 min-w-0">
+                  <div className="w-7 h-6 rounded-md bg-purple-100 text-[#6D28D9] flex items-center justify-center shrink-0 border border-purple-200/80">
+                    <GraduationCap className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <h3 className="text-[13px] sm:text-[15px] font-extrabold text-[#111111] tracking-tight">
+                      <h3 className="text-[12.5px] sm:text-sm font-extrabold text-[#111111] tracking-tight">
                         Specialization Add-on
                       </h3>
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-purple-100 text-[#6D28D9] border border-purple-200 shrink-0">
+                      <span className="px-1.5 py-0.5 rounded text-[8.5px] font-extrabold bg-purple-100 text-[#6D28D9] border border-purple-200 shrink-0">
                         CHOOSE 1
                       </span>
                     </div>
-                    <span className="block text-[10px] sm:text-[11px] font-bold text-[#5B21B6] leading-snug">
+                    <span className="block text-[9.5px] sm:text-[10.5px] font-bold text-[#5B21B6] leading-snug">
                       নিজে বেছে নিন (যেকোনো ১টি বা Skip)
                     </span>
                   </div>
@@ -345,7 +335,7 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => onSelectSpecialization(null)}
-                      className="text-[10px] font-bold text-[#B80D27] hover:bg-red-50 flex items-center gap-0.5 px-1.5 py-0.5 rounded-md bg-white border border-red-200 cursor-pointer transition-colors"
+                      className="text-[10px] font-bold text-[#B80D27] hover:bg-red-50 flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-white border border-red-200 cursor-pointer transition-colors"
                     >
                       <X className="w-2.5 h-2.5" />
                       <span>Skip</span>
@@ -357,7 +347,7 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5 sm:gap-2">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-1.5">
                 {specializationProducts.map((prod) => {
                   const isSelected = pricing.selectedSpecializationId === prod.id;
                   return (
@@ -366,13 +356,13 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                       type="button"
                       onClick={() => onSelectSpecialization(isSelected ? null : prod.id)}
                       aria-pressed={isSelected}
-                      className={`rounded-lg p-1.5 sm:p-2 border transition-all cursor-pointer flex items-center lg:flex-col lg:items-stretch gap-1.5 text-left select-none ${
+                      className={`rounded-lg p-1.5 border transition-all cursor-pointer flex items-center lg:flex-col lg:items-stretch gap-1.5 text-left select-none ${
                         isSelected
-                          ? 'bg-purple-50/80 border-[#7C3AED] ring-1 ring-[#7C3AED]/30 shadow-xs'
+                          ? 'bg-purple-50/80 border-[#7C3AED] ring-1 ring-[#7C3AED]/30'
                           : 'bg-white border-purple-200/90 hover:border-purple-400'
                       }`}
                     >
-                      <div className="w-8 h-10 lg:w-full lg:aspect-[3/4] lg:max-h-20 rounded overflow-hidden bg-white shrink-0 border border-neutral-200/80">
+                      <div className="w-7 h-9 lg:w-full lg:aspect-[3/4] lg:max-h-20 rounded overflow-hidden bg-white shrink-0 border border-neutral-200/80">
                         {prod.coverImageUrl || prod.imageUrl ? (
                           <img
                             src={prod.coverImageUrl || prod.imageUrl}
@@ -419,10 +409,10 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
             </div>
           </div>
 
-          {/* Right Column: Clean White + Deep Red Order Summary & Checkout CTA */}
-          <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-18">
-            <div className="rounded-xl p-3 sm:p-4 bg-white border border-red-200 shadow-[0_2px_12px_rgba(185,28,28,0.07)] space-y-2.5">
-              <div className="flex items-center justify-between pb-2 border-b border-red-100">
+          {/* Right Column: Compact White + Deep Red Order Summary & Checkout CTA */}
+          <div className="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-16">
+            <div className="rounded-xl p-2.5 sm:p-3.5 bg-white border border-red-200 shadow-[0_2px_10px_rgba(185,28,28,0.06)] space-y-2">
+              <div className="flex items-center justify-between pb-1.5 border-b border-red-100">
                 <div className="flex items-center gap-1.5">
                   <Layers className="w-4 h-4 text-[#C8102E]" aria-hidden="true" />
                   <h3 className="font-extrabold text-xs sm:text-sm text-[#111111]">Order Summary</h3>
@@ -434,7 +424,7 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
               </div>
 
               {/* Compact Selected Breakdown */}
-              <div className="space-y-1.5 text-[11.5px] pb-2 border-b border-neutral-100">
+              <div className="space-y-1 text-[11px] pb-1.5 border-b border-neutral-100">
                 <div className="flex items-center justify-between text-neutral-800">
                   <span className="font-semibold">✓ {coreProducts.length} Core Subjects (Fixed)</span>
                   <span className="font-extrabold text-[#111111] tabular-nums">₹{activeCorePrice}</span>
@@ -457,7 +447,7 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
               <div className="flex items-center justify-between">
                 <div className="flex items-baseline gap-1.5">
                   <span className="font-bold text-xs text-neutral-600">Total:</span>
-                  <span className="text-2xl font-black text-[#B80D27] tabular-nums leading-none">
+                  <span className="text-xl sm:text-2xl font-black text-[#B80D27] tabular-nums leading-none">
                     ₹{pricing.launchOfferPrice}
                   </span>
                   {pricing.regularPrice > pricing.launchOfferPrice && (
@@ -475,7 +465,7 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
               </div>
 
               {!isLoggedIn ? (
-                <div className="space-y-2 pt-0.5">
+                <div className="space-y-1.5 pt-0.5">
                   <p className="text-[10.5px] text-neutral-600 leading-snug">
                     পেমেন্টের আগে একবার <strong className="text-[#111111]">Register</strong> করুন (পরে শুধু ইমেইল দিয়েই লগইন করতে পারবেন)।
                   </p>
@@ -483,7 +473,7 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => (onOpenAuth ? onOpenAuth(true) : onProceedToCheckout())}
-                      className="flex-1 py-2.5 px-3 rounded-lg text-xs font-extrabold text-white bg-gradient-to-b from-[#DC143C] to-[#9E0B22] hover:from-[#C8102E] hover:to-[#8A091D] flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-all"
+                      className="flex-1 py-2 px-3 rounded-lg text-xs font-extrabold text-white bg-gradient-to-b from-[#DC143C] to-[#9E0B22] hover:from-[#C8102E] hover:to-[#8A091D] flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-all"
                     >
                       <UserPlus className="w-3.5 h-3.5 stroke-[2.4]" aria-hidden="true" />
                       <span>Register &amp; Pay (₹{pricing.launchOfferPrice})</span>
@@ -491,16 +481,16 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                     <button
                       type="button"
                       onClick={() => (onOpenAuth ? onOpenAuth(false) : onProceedToCheckout())}
-                      className="px-3.5 py-2.5 rounded-lg text-xs font-bold bg-white hover:bg-[#FFF1F2] text-[#C8102E] border border-[#C8102E]/85 cursor-pointer shrink-0 transition-colors"
+                      className="px-3 py-2 rounded-lg text-xs font-bold bg-white hover:bg-[#FFF1F2] text-[#C8102E] border border-[#C8102E]/85 cursor-pointer shrink-0 transition-colors"
                     >
                       Login
                     </button>
                   </div>
                 </div>
               ) : (
-                <div className="space-y-2 pt-0.5">
+                <div className="space-y-1.5 pt-0.5">
                   {studentName && (
-                    <div className="px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-[11px] text-[#15803D] flex items-center gap-1.5 font-bold truncate">
+                    <div className="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-[10.5px] text-[#15803D] flex items-center gap-1.5 font-bold truncate">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0" aria-hidden="true" />
                       <span className="truncate">Account: {studentName}</span>
                     </div>
@@ -508,7 +498,7 @@ export const PackagePricingSection: React.FC<PackagePricingSectionProps> = ({
                   <button
                     type="button"
                     onClick={onProceedToCheckout}
-                    className="w-full py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold text-white bg-gradient-to-b from-[#DC143C] to-[#9E0B22] hover:from-[#C8102E] hover:to-[#8A091D] flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all"
+                    className="w-full py-2 px-3 rounded-lg text-xs sm:text-sm font-extrabold text-white bg-gradient-to-b from-[#DC143C] to-[#9E0B22] hover:from-[#C8102E] hover:to-[#8A091D] flex items-center justify-center gap-1.5 cursor-pointer shadow-sm transition-all"
                   >
                     <span>Proceed to Payment (₹{pricing.launchOfferPrice})</span>
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" aria-hidden="true" />

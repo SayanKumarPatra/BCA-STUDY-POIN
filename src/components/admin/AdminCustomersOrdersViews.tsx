@@ -122,15 +122,15 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
       <div className="liquid-glass-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-base sm:text-lg font-extrabold text-white">Orders & Sales</h2>
-            <p className="text-xs text-white/65">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#111111]">Orders &amp; Sales</h2>
+            <p className="text-xs text-neutral-500">
               Check customer screenshots, inspect purchased subjects, approve or reject orders.
             </p>
           </div>
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#FFE7A3] bg-[#FFD34E]/15 hover:bg-[#FFD34E]/25 border border-[#FFD34E]/35 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#9E0B22] bg-[#FFF1F2] hover:bg-red-100 border border-red-200 cursor-pointer shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -155,7 +155,7 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                   statusFilter === t.id
                     ? 'btn-gold-primary shadow-xs'
-                    : 'bg-black/40 text-white/80 hover:text-white border border-white/15'
+                    : 'bg-neutral-50 text-neutral-700 hover:text-[#B80D27] border border-neutral-200 hover:bg-[#FFF5F6]'
                 }`}
               >
                 {t.label}
@@ -165,13 +165,13 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
 
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <div className="relative flex-1 min-w-[180px] sm:w-60 sm:flex-initial">
-              <Search className="w-3.5 h-3.5 text-[#FFE7A3]/60 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search order ID, name, mobile..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-black/45 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-[#FFD34E]"
+                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#B80D27]"
               />
             </div>
 
@@ -180,15 +180,15 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="px-2.5 py-1.5 rounded-xl bg-black/45 border border-white/20 text-white text-xs [color-scheme:dark] max-w-full"
+                className="px-2.5 py-1.5 rounded-xl bg-white border border-neutral-300 text-[#111111] text-xs [color-scheme:light] max-w-full"
                 title="From Date"
               />
-              <span className="text-white/40">—</span>
+              <span className="text-neutral-400">—</span>
               <input
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="px-2.5 py-1.5 rounded-xl bg-black/45 border border-white/20 text-white text-xs [color-scheme:dark] max-w-full"
+                className="px-2.5 py-1.5 rounded-xl bg-white border border-neutral-300 text-[#111111] text-xs [color-scheme:light] max-w-full"
                 title="To Date"
               />
             </div>
@@ -196,7 +196,7 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
               aria-label="Sort orders"
-              className="px-2.5 py-1.5 rounded-xl bg-black/55 border border-white/20 text-[#FFE7A3] text-xs font-semibold focus:outline-none focus:border-[#FFD34E] cursor-pointer"
+              className="px-2.5 py-1.5 rounded-xl bg-white border border-neutral-300 text-[#111111] text-xs font-semibold focus:outline-none focus:border-[#B80D27] cursor-pointer"
             >
               <option value="newest">Sort: Newest First</option>
               <option value="pending_first">Sort: Pending First</option>
@@ -206,22 +206,22 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] text-white/70">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-neutral-200 text-[11px] text-neutral-600">
           <span>
-            Showing <strong className="text-white tabular-nums">{filtered.length}</strong> of{' '}
-            <strong className="text-white tabular-nums">{orders.length}</strong> orders
+            Showing <strong className="text-[#111111] tabular-nums">{filtered.length}</strong> of{' '}
+            <strong className="text-[#111111] tabular-nums">{orders.length}</strong> orders
           </span>
           <span>
             Verified in view:{' '}
-            <strong className="text-[#FFD34E] tabular-nums">{formatInr(filteredVerifiedRevenue)}</strong>
+            <strong className="text-[#B80D27] tabular-nums">{formatInr(filteredVerifiedRevenue)}</strong>
           </span>
         </div>
       </div>
 
-      {/* Viewport-Safe Orders List (Never clips horizontally on any screen size) */}
+      {/* Viewport-Safe Orders List */}
       <div className="liquid-glass-card rounded-2xl overflow-hidden">
         {/* Desktop Header Bar */}
-        <div className="hidden xl:grid xl:grid-cols-12 gap-3 px-4 py-3 bg-black/45 border-b border-[#FFE7A3]/20 text-[11px] font-bold uppercase tracking-wider text-[#FFE7A3]">
+        <div className="hidden xl:grid xl:grid-cols-12 gap-3 px-4 py-3 bg-[#FFF5F6] border-b border-red-100 text-[11px] font-bold uppercase tracking-wider text-[#9E0B22]">
           <div className="col-span-3">Order &amp; Date</div>
           <div className="col-span-3">Customer</div>
           <div className="col-span-3">Subjects &amp; Proof</div>
@@ -229,25 +229,25 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
           <div className="col-span-2 text-right">Status &amp; Actions</div>
         </div>
 
-        <div className="divide-y divide-white/10">
+        <div className="divide-y divide-neutral-200">
           {filtered.map((ord) => (
             <div
               key={ord.orderId}
               onClick={() => onSelectOrder(ord)}
-              className="p-3.5 sm:px-4 sm:py-3.5 hover:bg-[#970014]/25 cursor-pointer transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3"
+              className="p-3.5 sm:px-4 sm:py-3.5 hover:bg-[#FFF5F6]/70 cursor-pointer transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3"
             >
               {/* Left 100%-contained Info Grid */}
               <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-10 gap-2.5 items-center">
                 {/* Order ID + Date */}
                 <div className="xl:col-span-3 min-w-0">
-                  <div className="font-mono font-bold text-xs text-[#FFD34E] truncate">{ord.orderId}</div>
-                  <div className="text-[11px] text-white/60 truncate">{formatDateTimeIST(ord.createdAt)}</div>
+                  <div className="font-mono font-bold text-xs text-[#B80D27] truncate">{ord.orderId}</div>
+                  <div className="text-[11px] text-neutral-500 truncate">{formatDateTimeIST(ord.createdAt)}</div>
                 </div>
 
                 {/* Customer */}
                 <div className="xl:col-span-3 min-w-0">
-                  <div className="font-bold text-xs text-white truncate">{ord.studentName}</div>
-                  <div className="text-[11px] text-white/65 truncate">
+                  <div className="font-bold text-xs text-[#111111] truncate">{ord.studentName}</div>
+                  <div className="text-[11px] text-neutral-500 truncate">
                     {ord.studentMobile || '—'} · {ord.studentEmail || '—'}
                   </div>
                 </div>
@@ -255,27 +255,27 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
                 {/* Subjects + Verification */}
                 <div className="xl:col-span-3 min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-semibold text-xs text-[#FFE7A3] truncate">
+                    <span className="font-semibold text-xs text-[#111111] truncate">
                       {ord.packageName || `${ord.items?.length || 0} Subject(s)`}
                     </span>
                     {ord.paymentScreenshotUrl ? (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 shrink-0">
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
                         Screenshot
                       </span>
                     ) : (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-white/10 text-white/75 truncate max-w-[110px]">
+                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-neutral-100 text-neutral-700 border border-neutral-200 truncate max-w-[110px]">
                         {ord.paymentReference || 'Manual'}
                       </span>
                     )}
                   </div>
-                  <div className="text-[11px] text-white/60 truncate mt-0.5">
+                  <div className="text-[11px] text-neutral-500 truncate mt-0.5">
                     {(ord.items || []).map((i) => i.subjectCode || i.subjectName).join(', ')}
                   </div>
                 </div>
 
                 {/* Amount + Status (Compact) */}
                 <div className="xl:col-span-1 flex sm:flex-col items-center sm:items-end justify-between gap-1 min-w-0">
-                  <span className="font-black text-sm text-[#FFD34E] tabular-nums">
+                  <span className="font-black text-sm text-[#111111] tabular-nums">
                     {formatInr(ord.totalAmount)}
                   </span>
                   <div className="xl:hidden">
@@ -284,9 +284,9 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
                 </div>
               </div>
 
-              {/* Right Pinned Status + Action Buttons (Always visible inside screen) */}
+              {/* Right Pinned Status + Action Buttons */}
               <div
-                className="shrink-0 flex flex-wrap items-center justify-between md:justify-end gap-1.5 pt-2.5 md:pt-0 border-t md:border-t-0 border-white/10"
+                className="shrink-0 flex flex-wrap items-center justify-between md:justify-end gap-1.5 pt-2.5 md:pt-0 border-t md:border-t-0 border-neutral-200"
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="hidden xl:block mr-1">
@@ -297,7 +297,7 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectOrder(ord)}
-                    className="p-1.5 rounded-lg text-white bg-white/10 hover:bg-white/20 cursor-pointer"
+                    className="p-1.5 rounded-lg text-neutral-700 bg-neutral-100 hover:bg-neutral-200 cursor-pointer"
                     title="Order Details"
                   >
                     <Eye className="w-3.5 h-3.5" />
@@ -306,7 +306,7 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onApproveOrder(ord.orderId)}
-                      className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-bold text-emerald-300 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 cursor-pointer"
+                      className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 cursor-pointer"
                       title="Approve Order"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
@@ -317,7 +317,7 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
                     <button
                       type="button"
                       onClick={() => onRejectOrderClick(ord)}
-                      className="p-1.5 rounded-lg text-amber-200 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 cursor-pointer"
+                      className="p-1.5 rounded-lg text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 cursor-pointer"
                       title="Reject Order"
                     >
                       <XCircle className="w-3.5 h-3.5" />
@@ -326,7 +326,7 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onDeleteOrderClick(ord)}
-                    className="p-1.5 rounded-lg text-rose-300 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 cursor-pointer"
+                    className="p-1.5 rounded-lg text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer"
                     title="Delete Order"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -337,7 +337,7 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
           ))}
 
           {filtered.length === 0 && (
-            <div className="py-12 text-center text-xs text-white/50">
+            <div className="py-12 text-center text-xs text-neutral-500">
               No matching orders found.
             </div>
           )}
@@ -435,17 +435,17 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
       <div className="liquid-glass-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
-            <h2 className="text-base sm:text-lg font-extrabold text-white">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#111111]">
               Customer Directory ({customers.length})
             </h2>
-            <p className="text-xs text-white/65">
+            <p className="text-xs text-neutral-500">
               View every customer&apos;s name, mobile, email, subject count, purchased PDFs &amp; spend. Click any customer to inspect full profile.
             </p>
           </div>
           <button
             type="button"
             onClick={handleExport}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#FFE7A3] bg-[#FFD34E]/15 hover:bg-[#FFD34E]/25 border border-[#FFD34E]/35 cursor-pointer shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#9E0B22] bg-[#FFF1F2] hover:bg-red-100 border border-red-200 cursor-pointer shrink-0"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -460,7 +460,7 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
               className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                 !onlyBuyers
                   ? 'btn-gold-primary'
-                  : 'bg-black/40 text-white/80 hover:text-white border border-white/15'
+                  : 'bg-neutral-50 text-neutral-700 hover:text-[#B80D27] border border-neutral-200 hover:bg-[#FFF5F6]'
               }`}
             >
               All Customers ({customers.length})
@@ -471,7 +471,7 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
               className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                 onlyBuyers
                   ? 'btn-gold-primary'
-                  : 'bg-black/40 text-white/80 hover:text-white border border-white/15'
+                  : 'bg-neutral-50 text-neutral-700 hover:text-[#B80D27] border border-neutral-200 hover:bg-[#FFF5F6]'
               }`}
             >
               With Purchases ({buyersCount})
@@ -480,31 +480,31 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
 
           <div className="flex flex-wrap items-center gap-2 min-w-0">
             <div className="relative flex-1 min-w-[180px] sm:w-64 sm:flex-initial">
-              <Search className="w-3.5 h-3.5 text-[#FFE7A3]/60 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search name, mobile, email, subject..."
-                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-black/45 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-[#FFD34E]"
+                className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#B80D27]"
               />
             </div>
 
             <div className="flex flex-wrap items-center gap-1.5 text-xs">
-              <Calendar className="w-3.5 h-3.5 text-[#FFE7A3]/60 hidden sm:inline shrink-0" />
+              <Calendar className="w-3.5 h-3.5 text-neutral-400 hidden sm:inline shrink-0" />
               <input
                 type="date"
                 value={dateFrom}
                 onChange={(e) => setDateFrom(e.target.value)}
-                className="px-2.5 py-1.5 rounded-xl bg-black/45 border border-white/20 text-white text-xs [color-scheme:dark] max-w-full"
+                className="px-2.5 py-1.5 rounded-xl bg-white border border-neutral-300 text-[#111111] text-xs [color-scheme:light] max-w-full"
                 title="Last Purchase From"
               />
-              <span className="text-white/40">—</span>
+              <span className="text-neutral-400">—</span>
               <input
                 type="date"
                 value={dateTo}
                 onChange={(e) => setDateTo(e.target.value)}
-                className="px-2.5 py-1.5 rounded-xl bg-black/45 border border-white/20 text-white text-xs [color-scheme:dark] max-w-full"
+                className="px-2.5 py-1.5 rounded-xl bg-white border border-neutral-300 text-[#111111] text-xs [color-scheme:light] max-w-full"
                 title="Last Purchase To"
               />
             </div>
@@ -512,7 +512,7 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as any)}
               aria-label="Sort customers"
-              className="px-2.5 py-1.5 rounded-xl bg-black/55 border border-white/20 text-[#FFE7A3] text-xs font-semibold focus:outline-none focus:border-[#FFD34E] cursor-pointer"
+              className="px-2.5 py-1.5 rounded-xl bg-white border border-neutral-300 text-[#111111] text-xs font-semibold focus:outline-none focus:border-[#B80D27] cursor-pointer"
             >
               <option value="recent">Sort: Latest Activity</option>
               <option value="spent_desc">Sort: Highest Spend</option>
@@ -523,10 +523,10 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
         </div>
       </div>
 
-      {/* 100% Viewport-Safe Customer List (Never clips buttons or columns on the right side) */}
+      {/* Viewport-Safe Customer List */}
       <div className="liquid-glass-card rounded-2xl overflow-hidden w-full">
         {/* Desktop Column Labels */}
-        <div className="hidden xl:flex items-center justify-between gap-3 px-4 py-3 bg-black/45 border-b border-[#FFE7A3]/20 text-[11px] font-bold uppercase tracking-wider text-[#FFE7A3]">
+        <div className="hidden xl:flex items-center justify-between gap-3 px-4 py-3 bg-[#FFF5F6] border-b border-red-100 text-[11px] font-bold uppercase tracking-wider text-[#9E0B22]">
           <div className="flex-1 min-w-0 grid grid-cols-12 gap-3">
             <div className="col-span-3">Customer</div>
             <div className="col-span-3">Mobile &amp; Email</div>
@@ -536,7 +536,7 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
           <div className="w-[190px] shrink-0 text-right">Actions</div>
         </div>
 
-        <div className="divide-y divide-white/10">
+        <div className="divide-y divide-neutral-200">
           {filtered.map((c) => {
             const cleanMobile = (c.mobile || '').replace(/\D/g, '');
             const previewProducts = c.purchasedProducts.slice(0, 2);
@@ -546,20 +546,20 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
               <div
                 key={c.customerId}
                 onClick={() => onSelectCustomer(c)}
-                className="p-3.5 sm:px-4 sm:py-3.5 hover:bg-[#970014]/25 cursor-pointer transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3"
+                className="p-3.5 sm:px-4 sm:py-3.5 hover:bg-[#FFF5F6]/70 cursor-pointer transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3"
               >
-                {/* Left Flexible Info Grid (shrinks gracefully inside viewport) */}
+                {/* Left Flexible Info Grid */}
                 <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-2.5 sm:gap-3 items-center">
                   {/* Customer Name */}
                   <div className="xl:col-span-3 min-w-0 flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#FFD34E]/15 border border-[#FFD34E]/35 text-[#FFD34E] font-black text-xs flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-xl bg-[#FFF1F2] border border-red-200 text-[#B80D27] font-black text-xs flex items-center justify-center shrink-0">
                       {(c.fullName || 'S').charAt(0).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <div className="font-bold text-xs sm:text-sm text-white truncate">
+                      <div className="font-bold text-xs sm:text-sm text-[#111111] truncate">
                         {c.fullName}
                       </div>
-                      <div className="text-[10px] text-white/55 truncate">
+                      <div className="text-[10px] text-neutral-500 truncate">
                         Joined {formatDateIST(c.registeredAt)}
                       </div>
                     </div>
@@ -567,10 +567,10 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
 
                   {/* Mobile & Email */}
                   <div className="xl:col-span-3 min-w-0">
-                    <div className="font-semibold text-xs text-white/95 tabular-nums truncate">
+                    <div className="font-semibold text-xs text-[#111111] tabular-nums truncate">
                       {c.mobile || '—'}
                     </div>
-                    <div className="text-[11px] text-white/60 truncate" title={c.email || ''}>
+                    <div className="text-[11px] text-neutral-500 truncate" title={c.email || ''}>
                       {c.email || '—'}
                     </div>
                   </div>
@@ -579,47 +579,47 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
                   <div className="xl:col-span-4 min-w-0">
                     {c.purchasedSubjectCount > 0 ? (
                       <div className="flex items-center flex-wrap gap-1">
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFD34E]/20 text-[#FFD34E] border border-[#FFD34E]/40 tabular-nums shrink-0">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF1F2] text-[#B80D27] border border-red-200 tabular-nums shrink-0">
                           <BookOpen className="w-3 h-3" />
                           {c.purchasedSubjectCount}
                         </span>
                         {previewProducts.map((p) => (
                           <span
                             key={p.productId}
-                            className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-black/45 border border-white/15 text-white/90 truncate max-w-[95px]"
+                            className="px-1.5 py-0.5 rounded-md text-[10px] font-semibold bg-neutral-100 border border-neutral-200 text-neutral-700 truncate max-w-[95px]"
                             title={p.subjectName}
                           >
                             {p.subjectCode || p.subjectName}
                           </span>
                         ))}
                         {extraCount > 0 && (
-                          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold text-[#FFE7A3] bg-white/10 border border-white/15 shrink-0">
+                          <span className="px-1.5 py-0.5 rounded-md text-[10px] font-bold text-[#9E0B22] bg-[#FFF5F6] border border-red-200 shrink-0">
                             +{extraCount} more
                           </span>
                         )}
                       </div>
                     ) : (
-                      <span className="text-[11px] text-white/45">No purchases yet</span>
+                      <span className="text-[11px] text-neutral-400">No purchases yet</span>
                     )}
                   </div>
 
                   {/* Spent & Date */}
                   <div className="xl:col-span-2 min-w-0 flex sm:flex-col items-center sm:items-end justify-between gap-1 text-right">
-                    <div className="font-black text-xs sm:text-sm text-[#FFD34E] tabular-nums">
+                    <div className="font-black text-xs sm:text-sm text-[#111111] tabular-nums">
                       {formatInr(c.totalAmountSpent)}{' '}
-                      <span className="text-[10px] font-normal text-white/60">
+                      <span className="text-[10px] font-normal text-neutral-500">
                         ({c.totalOrders})
                       </span>
                     </div>
-                    <div className="text-[10px] text-white/60 truncate max-w-full">
+                    <div className="text-[10px] text-neutral-500 truncate max-w-full">
                       {formatDateTimeIST(c.lastPurchaseDate || c.registeredAt)}
                     </div>
                   </div>
                 </div>
 
-                {/* Right Pinned Action Bar (Guaranteed 100% visible inside card on all viewports) */}
+                {/* Right Pinned Action Bar */}
                 <div
-                  className="shrink-0 flex items-center justify-end gap-1.5 pt-2.5 md:pt-0 border-t md:border-t-0 border-white/10"
+                  className="shrink-0 flex items-center justify-end gap-1.5 pt-2.5 md:pt-0 border-t md:border-t-0 border-neutral-200"
                   onClick={(e) => e.stopPropagation()}
                 >
                   {cleanMobile && (
@@ -627,7 +627,7 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
                       href={`https://wa.me/91${cleanMobile}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1.5 rounded-lg text-emerald-300 bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 shrink-0"
+                      className="p-1.5 rounded-lg text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 shrink-0"
                       title="WhatsApp Customer"
                     >
                       <Phone className="w-3.5 h-3.5" />
@@ -636,7 +636,7 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectCustomer(c)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[#FFD34E] bg-[#FFD34E]/15 hover:bg-[#FFD34E]/25 border border-[#FFD34E]/30 cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-[#9E0B22] bg-[#FFF1F2] hover:bg-red-100 border border-red-200 cursor-pointer shrink-0"
                   >
                     <Eye className="w-3.5 h-3.5" />
                     <span>Profile</span>
@@ -644,7 +644,7 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
                   <button
                     type="button"
                     onClick={() => onDeleteCustomerClick(c)}
-                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-rose-300 bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 cursor-pointer shrink-0"
+                    className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer shrink-0"
                     title="Delete Customer & Revoke Access"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -656,7 +656,7 @@ export const AdminCustomersView: React.FC<AdminCustomersViewProps> = ({
           })}
 
           {filtered.length === 0 && (
-            <div className="py-12 text-center text-xs text-white/50">
+            <div className="py-12 text-center text-xs text-neutral-500">
               No customers match your filter criteria.
             </div>
           )}

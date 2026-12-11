@@ -159,15 +159,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     <div
       className={
         isPage
-          ? 'min-h-[80vh] flex flex-col items-center justify-center p-3 sm:p-4 py-6'
-          : 'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md overflow-y-auto'
+          ? 'min-h-[78vh] flex flex-col items-center justify-center p-3 sm:p-4 py-5 bg-white text-[#111111]'
+          : 'fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50 backdrop-blur-xs overflow-y-auto'
       }
     >
       {isPage && (
-        <div className="w-full max-w-sm mb-3">
+        <div className="w-full max-w-sm mb-2.5">
           <button
             onClick={onClose}
-            className="inline-flex items-center gap-1.5 text-xs text-[#FFE7A3] hover:text-white px-3.5 py-1.5 rounded-full bg-black/50 border border-[#FFE7A3]/30 transition-all cursor-pointer shadow-sm"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B80D27] hover:bg-[#FFF1F2] px-3 py-1.5 rounded-lg bg-white border border-red-200 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Return to Home</span>
@@ -175,13 +175,11 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
       )}
 
-      <div className="liquid-glass-master rounded-2xl sm:rounded-3xl max-w-sm w-full p-5 sm:p-6 border border-[#FFE7A3]/30 shadow-[0_20px_60px_rgba(0,0,0,0.85)] relative my-auto text-white">
-        <div className="absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#FFD34E]/60 to-transparent pointer-events-none" />
-
+      <div className="rounded-2xl max-w-sm w-full p-4 sm:p-5 bg-white border border-red-200 shadow-[0_6px_24px_rgba(185,28,28,0.08)] relative my-auto text-[#111111]">
         {!isPage && (
           <button
             onClick={onClose}
-            className="absolute top-3.5 right-3.5 p-1 text-white/60 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+            className="absolute top-3 right-3 p-1 text-neutral-500 hover:text-[#B80D27] rounded-lg hover:bg-[#FFF1F2] transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-5 h-5" />
@@ -189,16 +187,16 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         )}
 
         {/* Brand Header */}
-        <div className="text-center mb-4">
+        <div className="text-center mb-3.5">
           <img
             src={BRAND.logoUrl}
             alt="BCA STUDY POINT"
-            className="w-12 h-12 rounded-full object-cover mx-auto mb-2 ring-2 ring-[#FFD34E] shadow-[0_0_18px_rgba(255,211,78,0.35)]"
+            className="w-12 h-12 rounded-full object-cover mx-auto mb-2 ring-2 ring-red-200 shadow-xs"
           />
-          <h2 className="text-lg font-black text-white tracking-tight">
+          <h2 className="text-base sm:text-lg font-extrabold text-[#111111] tracking-tight">
             {isRegister ? 'Student Registration' : 'Student Login'}
           </h2>
-          <p className="text-[11px] text-[#FFE7A3]/80 mt-0.5">
+          <p className="text-[11px] text-neutral-600 mt-0.5 font-medium">
             {isRegister
               ? 'নাম, WhatsApp/মোবাইল নম্বর ও ইমেইল দিয়ে রেজিস্টার করুন'
               : 'আপনার মোবাইল নম্বর অথবা ইমেইল আইডি দিয়ে লগইন করুন'}
@@ -206,7 +204,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
         </div>
 
         {/* Clean Tab Switcher */}
-        <div className="flex bg-black/50 p-1 rounded-xl text-xs font-bold mb-4 border border-white/10">
+        <div className="flex bg-[#FFF5F6] p-1 rounded-xl text-xs font-bold mb-3.5 border border-red-200/80">
           <button
             type="button"
             onClick={() => {
@@ -214,7 +212,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               setError('');
             }}
             className={`flex-1 py-1.5 rounded-lg transition-all cursor-pointer ${
-              !isRegister ? 'btn-gold-primary shadow-sm' : 'text-white/70 hover:text-white'
+              !isRegister
+                ? 'bg-gradient-to-b from-[#DC143C] to-[#9E0B22] text-white shadow-xs'
+                : 'text-neutral-700 hover:text-[#B80D27]'
             }`}
           >
             Login
@@ -226,7 +226,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               setError('');
             }}
             className={`flex-1 py-1.5 rounded-lg transition-all cursor-pointer ${
-              isRegister ? 'btn-gold-primary shadow-sm' : 'text-white/70 hover:text-white'
+              isRegister
+                ? 'bg-gradient-to-b from-[#DC143C] to-[#9E0B22] text-white shadow-xs'
+                : 'text-neutral-700 hover:text-[#B80D27]'
             }`}
           >
             Register
@@ -235,15 +237,15 @@ export const AuthModal: React.FC<AuthModalProps> = ({
 
         {/* Contextual Prompt Note when coming from Package Selection */}
         {promptNote && (
-          <div className="mb-3 px-3 py-2 rounded-xl bg-[#FFD34E]/15 border border-[#FFD34E]/45 text-[11px] font-semibold text-[#FFE7A3] text-center leading-snug">
+          <div className="mb-3 px-3 py-2 rounded-lg bg-[#FFF5F6] border border-red-200 text-[11px] font-semibold text-[#9E0B22] text-center leading-snug">
             {promptNote}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="space-y-3">
+        <form onSubmit={handleSubmit} className="space-y-2.5">
           {error && (
-            <div className="p-3 bg-rose-950/90 border border-rose-500/60 rounded-xl text-xs text-rose-200 text-left space-y-1.5 shadow-md">
-              <p>{error}</p>
+            <div className="p-2.5 bg-red-50 border border-red-300 rounded-lg text-xs text-[#9E0B22] text-left space-y-1.5">
+              <p className="font-semibold">{error}</p>
               {!isRegister ? (
                 <button
                   type="button"
@@ -251,7 +253,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     setIsRegister(true);
                     setError('');
                   }}
-                  className="text-xs font-bold text-[#FFD34E] hover:underline block cursor-pointer"
+                  className="text-xs font-extrabold text-[#B80D27] hover:underline block cursor-pointer"
                 >
                   👉 নতুন অ্যাকাউন্ট তৈরি করতে Register-এ ক্লিক করুন
                 </button>
@@ -262,7 +264,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     setIsRegister(false);
                     setError('');
                   }}
-                  className="text-xs font-bold text-[#FFD34E] hover:underline block cursor-pointer"
+                  className="text-xs font-extrabold text-[#B80D27] hover:underline block cursor-pointer"
                 >
                   👉 ইতিমধ্যে অ্যাকাউন্ট থাকলে Login-এ ক্লিক করুন
                 </button>
@@ -273,28 +275,28 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           {isRegister ? (
             <>
               <div>
-                <label className="block text-[11px] font-bold text-white mb-1">
-                  Full Name <span className="text-[#FFD34E]">*</span>
+                <label className="block text-[11px] font-bold text-[#111111] mb-1">
+                  Full Name <span className="text-[#C8102E]">*</span>
                 </label>
                 <div className="relative">
-                  <User className="w-3.5 h-3.5 text-white/50 absolute left-3 top-2.5" />
+                  <User className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-2.5" />
                   <input
                     type="text"
                     required
                     value={fullName}
                     onChange={(e) => setFullName(e.target.value)}
                     placeholder="আপনার সম্পূর্ণ নাম"
-                    className="w-full pl-8 pr-3 py-2 text-xs bg-black/40 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-[#FFD34E]"
+                    className="w-full pl-8 pr-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-white mb-1">
-                  WhatsApp / Mobile Number <span className="text-[#FFD34E]">*</span>
+                <label className="block text-[11px] font-bold text-[#111111] mb-1">
+                  WhatsApp / Mobile Number <span className="text-[#C8102E]">*</span>
                 </label>
                 <div className="relative">
-                  <Phone className="w-3.5 h-3.5 text-white/50 absolute left-3 top-2.5" />
+                  <Phone className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-2.5" />
                   <input
                     type="tel"
                     required
@@ -302,42 +304,42 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     onChange={(e) => setMobile(e.target.value)}
                     placeholder="9876543210"
                     maxLength={10}
-                    className="w-full pl-8 pr-3 py-2 text-xs bg-black/40 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-[#FFD34E]"
+                    className="w-full pl-8 pr-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-white mb-1">
-                  Email ID <span className="text-[#FFD34E]">*</span>
+                <label className="block text-[11px] font-bold text-[#111111] mb-1">
+                  Email ID <span className="text-[#C8102E]">*</span>
                 </label>
                 <div className="relative">
-                  <Mail className="w-3.5 h-3.5 text-white/50 absolute left-3 top-2.5" />
+                  <Mail className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-2.5" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="student@gmail.com"
-                    className="w-full pl-8 pr-3 py-2 text-xs bg-black/40 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-[#FFD34E]"
+                    className="w-full pl-8 pr-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
                   />
                 </div>
               </div>
             </>
           ) : (
             <div>
-              <label className="block text-[11px] font-bold text-white mb-1">
-                Mobile Number or Email ID <span className="text-[#FFD34E]">*</span>
+              <label className="block text-[11px] font-bold text-[#111111] mb-1">
+                Mobile Number or Email ID <span className="text-[#C8102E]">*</span>
               </label>
               <div className="relative">
-                <Mail className="w-3.5 h-3.5 text-white/50 absolute left-3 top-2.5" />
+                <Mail className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-2.5" />
                 <input
                   type="text"
                   required
                   value={loginIdentifier}
                   onChange={(e) => setLoginIdentifier(e.target.value)}
                   placeholder="9876543210 বা student@gmail.com"
-                  className="w-full pl-8 pr-3 py-2 text-xs bg-black/40 border border-white/20 rounded-xl text-white placeholder-white/40 focus:outline-none focus:border-[#FFD34E]"
+                  className="w-full pl-8 pr-3 py-2 text-xs bg-white border border-neutral-300 rounded-lg text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#C8102E] focus:ring-2 focus:ring-red-100"
                 />
               </div>
             </div>
@@ -346,7 +348,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           <button
             type="submit"
             disabled={isLoading}
-            className="btn-gold-primary w-full py-2.5 px-4 text-xs font-black rounded-full cursor-pointer shadow-[0_6px_20px_rgba(255,211,78,0.35)] mt-2 flex items-center justify-center"
+            className="btn-gold-primary w-full py-2.5 px-4 text-xs font-extrabold rounded-lg cursor-pointer mt-2 flex items-center justify-center disabled:opacity-60"
           >
             {isLoading ? 'Please Wait...' : isRegister ? 'Register Now' : 'Login Now'}
           </button>

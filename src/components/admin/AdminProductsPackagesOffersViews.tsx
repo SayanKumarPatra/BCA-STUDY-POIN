@@ -208,18 +208,18 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
       <div className="liquid-glass-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-white">
-              Products & PDF Catalog ({products.length})
+            <h2 className="text-base sm:text-lg font-extrabold text-[#111111]">
+              Products &amp; PDF Catalog ({products.length})
             </h2>
-            <p className="text-xs text-white/65">
-              Upload new PDFs, replace files, edit prices & regular MRP, update covers, and toggle visibility live.
+            <p className="text-xs text-neutral-500">
+              Upload new PDFs, replace files, edit prices &amp; regular MRP, update covers, and toggle visibility live.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={onSyncAllToFirebase}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#FFE7A3] bg-black/40 hover:bg-black/60 border border-[#FFE7A3]/30 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#9E0B22] bg-[#FFF1F2] hover:bg-red-100 border border-red-200 cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Sync RTDB</span>
@@ -254,7 +254,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
                   paperFilter === f.id
                     ? 'btn-gold-primary'
-                    : 'bg-black/40 text-white/80 hover:text-white border border-white/15'
+                    : 'bg-neutral-50 text-neutral-700 hover:text-[#B80D27] border border-neutral-200 hover:bg-[#FFF5F6]'
                 }`}
               >
                 {f.label}
@@ -263,13 +263,13 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
           </div>
 
           <div className="relative sm:w-72">
-            <Search className="w-3.5 h-3.5 text-[#FFE7A3]/60 absolute left-3 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search code, subject name..."
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-black/45 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-[#FFD34E]"
+              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] placeholder-neutral-400 focus:outline-none focus:border-[#B80D27]"
             />
           </div>
         </div>
@@ -285,7 +285,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
             }`}
           >
             <div className="flex items-start gap-3">
-              <div className="w-16 h-20 rounded-xl overflow-hidden bg-black/50 border border-white/15 shrink-0 flex items-center justify-center">
+              <div className="w-16 h-20 rounded-xl overflow-hidden bg-[#FFF5F6] border border-red-100 shrink-0 flex items-center justify-center">
                 {p.coverImageUrl || p.imageUrl ? (
                   <img
                     src={p.coverImageUrl || p.imageUrl}
@@ -293,48 +293,48 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                     className="w-full h-full object-contain p-1"
                   />
                 ) : (
-                  <FileText className="w-6 h-6 text-[#FFE7A3]/50" />
+                  <FileText className="w-6 h-6 text-[#B80D27]/50" />
                 )}
               </div>
 
               <div className="flex-1 min-w-0">
                 <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#FFD34E]/20 text-[#FFD34E] border border-[#FFD34E]/35">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#FFF1F2] text-[#B80D27] border border-red-200">
                     {p.subjectCode}
                   </span>
-                  <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-black/45 text-[#FFE7A3] border border-white/15 capitalize">
+                  <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-neutral-100 text-neutral-700 border border-neutral-200 capitalize">
                     {p.specialization || p.paperType || 'core'}
                   </span>
                   <span
                     className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${
                       p.published === false
-                        ? 'bg-white/10 text-white/60'
-                        : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/35'
+                        ? 'bg-neutral-100 text-neutral-500 border border-neutral-200'
+                        : 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                     }`}
                   >
                     {p.published === false ? 'Hidden' : 'Live'}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-white leading-snug line-clamp-2">
+                <h3 className="text-sm font-bold text-[#111111] leading-snug line-clamp-2">
                   {p.subjectName}
                 </h3>
-                <p className="text-[11px] text-white/65 mt-1 line-clamp-2">{p.description}</p>
+                <p className="text-[11px] text-neutral-500 mt-1 line-clamp-2">{p.description}</p>
               </div>
             </div>
 
-            <div className="pt-3 border-t border-white/15 flex flex-wrap items-center justify-between gap-2">
+            <div className="pt-3 border-t border-neutral-200 flex flex-wrap items-center justify-between gap-2">
               <div className="min-w-0">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-lg font-black text-[#FFD34E] tabular-nums">
+                  <span className="text-lg font-black text-[#B80D27] tabular-nums">
                     {formatInr(p.price)}
                   </span>
                   {p.originalPrice && p.originalPrice > p.price && (
-                    <span className="text-xs text-white/45 line-through tabular-nums">
+                    <span className="text-xs text-neutral-400 line-through tabular-nums">
                       {formatInr(p.originalPrice)}
                     </span>
                   )}
                 </div>
-                <div className="text-[10px] text-white/50 truncate max-w-[160px]" title={p.privateStoragePath}>
+                <div className="text-[10px] text-neutral-500 truncate max-w-[160px]" title={p.privateStoragePath}>
                   {p.pageCount || 30} pages · {p.privateStoragePath ? p.privateStoragePath.split('/').pop() : 'PDF ready'}
                 </div>
               </div>
@@ -343,7 +343,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => handleQuickTogglePublish(p)}
-                  className="p-2 rounded-xl text-white bg-white/10 hover:bg-white/20 cursor-pointer"
+                  className="p-2 rounded-xl text-neutral-700 bg-neutral-100 hover:bg-neutral-200 cursor-pointer"
                   title={p.published === false ? 'Activate Product' : 'Deactivate Product'}
                 >
                   {p.published === false ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
@@ -351,7 +351,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => openEditModal(p)}
-                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold text-[#FFD34E] bg-[#FFD34E]/15 hover:bg-[#FFD34E]/25 border border-[#FFD34E]/35 cursor-pointer"
+                  className="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold text-[#9E0B22] bg-[#FFF1F2] hover:bg-red-100 border border-red-200 cursor-pointer"
                 >
                   <Edit3 className="w-3.5 h-3.5" />
                   <span>Edit</span>
@@ -359,7 +359,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setDeleteTarget(p)}
-                  className="p-2 rounded-xl text-rose-300 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 cursor-pointer"
+                  className="p-2 rounded-xl text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer"
                   title="Delete Product"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -372,16 +372,16 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
 
       {/* Add / Edit Product Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md overflow-y-auto">
-          <div className="liquid-glass-master rounded-2xl max-w-2xl w-full border border-[#FFE7A3]/35 shadow-2xl overflow-hidden text-left my-auto text-white">
-            <div className="px-5 py-4 bg-gradient-to-r from-[#970014] to-[#3D0009] border-b border-[#FFE7A3]/25 text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-sm overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-2xl w-full border border-red-100 shadow-2xl overflow-hidden text-left my-auto text-[#111111]">
+            <div className="px-5 py-4 bg-gradient-to-r from-[#C8102E] to-[#9E0B22] text-white flex items-center justify-between">
               <h3 className="text-base font-extrabold">
                 {editingProduct ? `Edit Product — ${editingProduct.subjectCode}` : 'Add New PDF Product'}
               </h3>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer"
+                className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -390,14 +390,14 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
             <form onSubmit={handleSaveProduct} className="p-5 space-y-4 max-h-[82vh] overflow-y-auto">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Semester</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Semester</label>
                   <select
                     value={semesterId}
                     onChange={(e) => setSemesterId(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white [color-scheme:dark]"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] [color-scheme:light]"
                   >
                     {semesters.map((s) => (
-                      <option key={s.id} value={s.id} className="bg-[#240005]">
+                      <option key={s.id} value={s.id}>
                         Sem {s.semesterNumber} — {s.title}
                       </option>
                     ))}
@@ -405,19 +405,19 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Subject Code *</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Subject Code *</label>
                   <input
                     type="text"
                     required
                     value={subjectCode}
                     onChange={(e) => setSubjectCode(e.target.value)}
                     placeholder="BCA-301"
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Paper Group</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Paper Group</label>
                   <select
                     value={paperType}
                     onChange={(e) => {
@@ -426,121 +426,121 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                       if (val === 'core') setSpecialization('Core');
                       else if (specialization === 'Core') setSpecialization('Elective');
                     }}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white [color-scheme:dark]"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] [color-scheme:light]"
                   >
-                    <option value="core" className="bg-[#240005]">Core Subject</option>
-                    <option value="specialization" className="bg-[#240005]">Optional / Specialization</option>
+                    <option value="core">Core Subject</option>
+                    <option value="specialization">Optional / Specialization</option>
                   </select>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Subject Name *</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Subject Name *</label>
                   <input
                     type="text"
                     required
                     value={subjectName}
                     onChange={(e) => setSubjectName(e.target.value)}
                     placeholder="Data Structures & Algorithms"
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Specialization Label</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Specialization Label</label>
                   <input
                     type="text"
                     value={specialization}
                     onChange={(e) => setSpecialization(e.target.value)}
                     placeholder="Core / Language / AI & ML..."
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Selling Price (₹) *</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Selling Price (₹) *</label>
                   <input
                     type="number"
                     min={0}
                     required
                     value={price}
                     onChange={(e) => setPrice(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-xs font-bold rounded-xl bg-black/50 border border-white/20 text-[#FFD34E]"
+                    className="w-full px-3 py-2 text-xs font-bold rounded-xl bg-[#FFF5F6] border border-red-200 text-[#B80D27]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Regular Price (₹)</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Regular Price (₹)</label>
                   <input
                     type="number"
                     min={0}
                     value={originalPrice}
                     onChange={(e) => setOriginalPrice(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Page Count</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Page Count</label>
                   <input
                     type="number"
                     min={1}
                     value={pageCount}
                     onChange={(e) => setPageCount(Number(e.target.value))}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Status</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Status</label>
                   <select
                     value={published ? 'published' : 'hidden'}
                     onChange={(e) => setPublished(e.target.value === 'published')}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white [color-scheme:dark]"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] [color-scheme:light]"
                   >
-                    <option value="published" className="bg-[#240005]">Published (Live)</option>
-                    <option value="hidden" className="bg-[#240005]">Draft / Hidden</option>
+                    <option value="published">Published (Live)</option>
+                    <option value="hidden">Draft / Hidden</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Description</label>
+                <label className="block text-[11px] font-bold text-[#111111] mb-1">Description</label>
                 <textarea
                   rows={2}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Unit-wise solved question bank summary..."
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111]"
                 />
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Edition / Exam Year</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Edition / Exam Year</label>
                   <input
                     type="text"
                     value={examYear}
                     onChange={(e) => setExamYear(e.target.value)}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Syllabus Highlights (comma separated)</label>
+                  <label className="block text-[11px] font-bold text-[#111111] mb-1">Syllabus Highlights (comma separated)</label>
                   <input
                     type="text"
                     value={highlights}
                     onChange={(e) => setHighlights(e.target.value)}
                     placeholder="Arrays & Linked Lists, Trees & Graphs"
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111]"
                   />
                 </div>
               </div>
 
               {/* Cover Image Upload / URL / Presets */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-white/15 space-y-2.5">
+              <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="text-[11px] font-bold text-[#FFE7A3]">Cover Thumbnail Image</label>
-                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-[#3D0009] bg-[#FFD34E] hover:bg-[#FFE7A3] cursor-pointer">
+                  <label className="text-[11px] font-bold text-[#111111]">Cover Thumbnail Image</label>
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-bold text-white bg-[#B80D27] hover:bg-[#9E0B22] cursor-pointer">
                     <Upload className="w-3 h-3" />
                     <span>{isUploadingImage ? 'Uploading...' : 'Upload Image'}</span>
                     <input
@@ -560,7 +560,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                     <img
                       src={coverImageUrl}
                       alt="Cover Preview"
-                      className="w-12 h-16 rounded-lg object-contain bg-black/60 border border-white/20 p-0.5 shrink-0"
+                      className="w-12 h-16 rounded-lg object-contain bg-white border border-neutral-200 p-0.5 shrink-0"
                     />
                   )}
                   <div className="flex-1 space-y-1.5">
@@ -569,18 +569,18 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                       value={coverImageUrl}
                       onChange={(e) => setCoverImageUrl(e.target.value)}
                       placeholder="/uploads/... or /assets/aistudio/... or https://..."
-                      className="w-full px-3 py-1.5 text-xs rounded-lg bg-black/50 border border-white/20 text-white"
+                      className="w-full px-3 py-1.5 text-xs rounded-lg bg-white border border-neutral-300 text-[#111111]"
                     />
                     <select
                       value=""
                       onChange={(e) => {
                         if (e.target.value) setCoverImageUrl(e.target.value);
                       }}
-                      className="w-full px-2.5 py-1.5 text-[11px] rounded-lg bg-black/50 border border-white/20 text-white [color-scheme:dark]"
+                      className="w-full px-2.5 py-1.5 text-[11px] rounded-lg bg-white border border-neutral-300 text-[#111111] [color-scheme:light]"
                     >
-                      <option value="" className="bg-[#240005]">Or pick an existing 3D textbook cover preset...</option>
+                      <option value="">Or pick an existing 3D textbook cover preset...</option>
                       {PRESET_BOOK_COVERS.map((c) => (
-                        <option key={c.url} value={c.url} className="bg-[#240005]">
+                        <option key={c.url} value={c.url}>
                           {c.label}
                         </option>
                       ))}
@@ -590,12 +590,12 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
               </div>
 
               {/* PDF Upload / Replace */}
-              <div className="p-3.5 rounded-xl bg-black/40 border border-[#FFD34E]/35 space-y-2">
-                <label className="block text-[11px] font-bold text-[#FFD34E]">
+              <div className="p-3.5 rounded-xl bg-[#FFF5F6] border border-red-200 space-y-2">
+                <label className="block text-[11px] font-bold text-[#9E0B22]">
                   {editingProduct ? 'Replace PDF File (Optional — keeps existing PDF if empty)' : 'Upload Question Bank PDF *'}
                 </label>
                 {editingProduct?.privateStoragePath && (
-                  <p className="text-[11px] text-white/65 font-mono">
+                  <p className="text-[11px] text-neutral-600 font-mono">
                     Current file: {editingProduct.privateStoragePath}
                   </p>
                 )}
@@ -604,20 +604,20 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                   accept="application/pdf"
                   required={!editingProduct}
                   onChange={(e) => setPdfFile(e.target.files?.[0] || null)}
-                  className="block w-full text-xs text-white/80 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#FFD34E] file:text-[#3D0009] hover:file:bg-[#FFE7A3] cursor-pointer"
+                  className="block w-full text-xs text-neutral-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#B80D27] file:text-white hover:file:bg-[#9E0B22] cursor-pointer"
                 />
                 {pdfFile && (
-                  <p className="text-[11px] font-semibold text-emerald-300">
+                  <p className="text-[11px] font-semibold text-emerald-700">
                     Selected: {pdfFile.name} ({Math.round(pdfFile.size / 1024)} KB)
                   </p>
                 )}
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-white/15">
+              <div className="flex justify-end gap-2 pt-2 border-t border-neutral-200">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/20 cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -756,12 +756,12 @@ export const AdminPackagesView: React.FC<AdminPackagesViewProps> = ({
     <form onSubmit={handleSave} className="space-y-5">
       <div className="liquid-glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#FFD34E]/20 border border-[#FFD34E]/40 text-[#FFD34E] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] text-[#B80D27] flex items-center justify-center">
             <Package className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-white">Package Management</h2>
-            <p className="text-xs text-white/65">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#111111]">Package Management</h2>
+            <p className="text-xs text-neutral-600">
               Configure package structure, subject tiers, regular prices & offer prices. Past verified orders stay unchanged.
             </p>
           </div>
@@ -779,13 +779,13 @@ export const AdminPackagesView: React.FC<AdminPackagesViewProps> = ({
       {/* Metadata + Active Status */}
       <div className="liquid-glass-card rounded-2xl p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-sm font-bold text-white">Package Details & Tier Pricing</h3>
-          <label className="inline-flex items-center gap-2 text-xs font-bold text-[#FFE7A3] cursor-pointer">
+          <h3 className="text-sm font-bold text-[#111111]">Package Details & Tier Pricing</h3>
+          <label className="inline-flex items-center gap-2 text-xs font-bold text-[#111111] cursor-pointer">
             <input
               type="checkbox"
               checked={active}
               onChange={(e) => setActive(e.target.checked)}
-              className="w-4 h-4 accent-[#FFD34E]"
+              className="w-4 h-4 accent-[#B80D27]"
             />
             <span>Package Active on Storefront</span>
           </label>
@@ -793,127 +793,127 @@ export const AdminPackagesView: React.FC<AdminPackagesViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Package Name</label>
+            <label className="block text-[11px] font-bold text-neutral-700 mb-1">Package Name</label>
             <input
               type="text"
               required
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl bg-black/45 border border-white/20 text-white"
+              className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Description</label>
+            <label className="block text-[11px] font-bold text-neutral-700 mb-1">Description</label>
             <input
               type="text"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-xl bg-black/45 border border-white/20 text-white"
+              className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
             />
           </div>
         </div>
 
         {/* Tier Prices Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
-          <div className="p-3 rounded-xl bg-black/40 border border-white/15 space-y-2">
-            <span className="text-[11px] font-bold text-[#FFE7A3] block">Compulsory Core</span>
+          <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2">
+            <span className="text-[11px] font-bold text-[#111111] block">Compulsory Core</span>
             <div>
-              <label className="text-[10px] text-white/60 block">Offer Price (₹)</label>
+              <label className="text-[10px] text-neutral-600 block">Offer Price (₹)</label>
               <input
                 type="number"
                 value={coreOffer}
                 onChange={(e) => setCoreOffer(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 text-xs font-bold rounded-lg bg-black/50 border border-white/20 text-[#FFD34E]"
+                className="w-full px-2.5 py-1.5 text-xs font-bold rounded-lg bg-white border border-neutral-300 text-[#B80D27] focus:outline-none focus:border-[#B80D27]"
               />
             </div>
             <div>
-              <label className="text-[10px] text-white/60 block">Regular Price (₹)</label>
+              <label className="text-[10px] text-neutral-600 block">Regular Price (₹)</label>
               <input
                 type="number"
                 value={coreReg}
                 onChange={(e) => setCoreReg(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-black/50 border border-white/20 text-white"
+                className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
               />
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/15 space-y-2">
-            <span className="text-[11px] font-bold text-[#FFE7A3] block">Optional Language Add-on</span>
+          <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2">
+            <span className="text-[11px] font-bold text-[#111111] block">Optional Language Add-on</span>
             <div>
-              <label className="text-[10px] text-white/60 block">Offer Price (₹)</label>
+              <label className="text-[10px] text-neutral-600 block">Offer Price (₹)</label>
               <input
                 type="number"
                 value={langOffer}
                 onChange={(e) => setLangOffer(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 text-xs font-bold rounded-lg bg-black/50 border border-white/20 text-[#FFD34E]"
+                className="w-full px-2.5 py-1.5 text-xs font-bold rounded-lg bg-white border border-neutral-300 text-[#B80D27] focus:outline-none focus:border-[#B80D27]"
               />
             </div>
             <div>
-              <label className="text-[10px] text-white/60 block">Regular Price (₹)</label>
+              <label className="text-[10px] text-neutral-600 block">Regular Price (₹)</label>
               <input
                 type="number"
                 value={langReg}
                 onChange={(e) => setLangReg(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-black/50 border border-white/20 text-white"
+                className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
               />
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-black/40 border border-white/15 space-y-2">
-            <span className="text-[11px] font-bold text-[#FFE7A3] block">Optional Specialization</span>
+          <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200 space-y-2">
+            <span className="text-[11px] font-bold text-[#111111] block">Optional Specialization</span>
             <div>
-              <label className="text-[10px] text-white/60 block">Offer Price (₹)</label>
+              <label className="text-[10px] text-neutral-600 block">Offer Price (₹)</label>
               <input
                 type="number"
                 value={specOffer}
                 onChange={(e) => setSpecOffer(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 text-xs font-bold rounded-lg bg-black/50 border border-white/20 text-[#FFD34E]"
+                className="w-full px-2.5 py-1.5 text-xs font-bold rounded-lg bg-white border border-neutral-300 text-[#B80D27] focus:outline-none focus:border-[#B80D27]"
               />
             </div>
             <div>
-              <label className="text-[10px] text-white/60 block">Regular Price (₹)</label>
+              <label className="text-[10px] text-neutral-600 block">Regular Price (₹)</label>
               <input
                 type="number"
                 value={specReg}
                 onChange={(e) => setSpecReg(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-black/50 border border-white/20 text-white"
+                className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
               />
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-[#970014]/45 border border-[#FFD34E]/45 space-y-2">
-            <span className="text-[11px] font-bold text-[#FFD34E] block">Full Package Bundle</span>
+          <div className="p-3 rounded-xl bg-[#FFF5F6] border border-[#FECDD3] space-y-2">
+            <span className="text-[11px] font-bold text-[#B80D27] block">Full Package Bundle</span>
             <div>
-              <label className="text-[10px] text-[#FFE7A3]/80 block">Offer Price (₹)</label>
+              <label className="text-[10px] text-neutral-600 block">Offer Price (₹)</label>
               <input
                 type="number"
                 value={fullOffer}
                 onChange={(e) => setFullOffer(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 text-xs font-black rounded-lg bg-black/50 border border-[#FFD34E]/40 text-[#FFD34E]"
+                className="w-full px-2.5 py-1.5 text-xs font-black rounded-lg bg-white border border-[#FECDD3] text-[#B80D27] focus:outline-none focus:border-[#B80D27]"
               />
             </div>
             <div>
-              <label className="text-[10px] text-[#FFE7A3]/80 block">Regular Price (₹)</label>
+              <label className="text-[10px] text-neutral-600 block">Regular Price (₹)</label>
               <input
                 type="number"
                 value={fullReg}
                 onChange={(e) => setFullReg(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-black/50 border border-white/20 text-white"
+                className="w-full px-2.5 py-1.5 text-xs rounded-lg bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
               />
             </div>
           </div>
         </div>
 
         {effectivePricing && (
-          <div className="p-3 rounded-xl bg-black/40 border border-[#FFD34E]/35 text-xs text-[#FFE7A3] flex flex-wrap items-center justify-between gap-2">
+          <div className="p-3 rounded-xl bg-[#FFF5F6] border border-[#FECDD3] text-xs text-neutral-700 flex flex-wrap items-center justify-between gap-2">
             <span>
               Currently active storefront rate:{' '}
-              <strong className="text-[#FFD34E]">
+              <strong className="text-[#B80D27]">
                 Core {formatInr(effectivePricing.core.launchPrice)} · Full Package{' '}
                 {formatInr(effectivePricing.fullPackageOfferPrice)}
               </strong>
             </span>
-            <span className="text-[11px] font-semibold">
+            <span className="text-[11px] font-semibold text-[#111111]">
               {effectivePricing.offerActive ? 'Offer Pricing Active' : 'Regular Pricing Active (Offer Inactive/Expired)'}
             </span>
           </div>
@@ -928,7 +928,7 @@ export const AdminPackagesView: React.FC<AdminPackagesViewProps> = ({
           { key: 'spec' as const, title: `Optional Specialization (${specIds.length})`, ids: specIds },
         ].map((grp) => (
           <div key={grp.key} className="liquid-glass-card rounded-2xl p-4 space-y-2.5">
-            <h4 className="text-xs font-bold text-[#FFE7A3] pb-2 border-b border-white/15">{grp.title}</h4>
+            <h4 className="text-xs font-bold text-[#111111] pb-2 border-b border-neutral-200">{grp.title}</h4>
             <div className="space-y-1.5 max-h-72 overflow-y-auto pr-1">
               {products.map((prod) => {
                 const checked = grp.ids.includes(prod.id);
@@ -937,17 +937,17 @@ export const AdminPackagesView: React.FC<AdminPackagesViewProps> = ({
                     key={`${grp.key}-${prod.id}`}
                     className={`flex items-center gap-2 p-2 rounded-xl border text-xs cursor-pointer transition-colors ${
                       checked
-                        ? 'liquid-glass-card-selected text-white font-semibold'
-                        : 'bg-black/35 border-white/15 text-white/75 hover:bg-black/50'
+                        ? 'bg-[#FFF1F2] border-[#B80D27] text-[#111111] font-semibold'
+                        : 'bg-neutral-50 border-neutral-200 text-neutral-700 hover:bg-neutral-100'
                     }`}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleProductInGroup(grp.key, prod.id)}
-                      className="accent-[#FFD34E] shrink-0"
+                      className="accent-[#B80D27] shrink-0"
                     />
-                    <span className="font-mono text-[10px] font-bold text-[#FFD34E] shrink-0">
+                    <span className="font-mono text-[10px] font-bold text-[#B80D27] shrink-0">
                       {prod.subjectCode}
                     </span>
                     <span className="truncate">{prod.subjectName}</span>
@@ -1057,14 +1057,14 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
       {/* Header */}
       <div className="liquid-glass-card rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#FFD34E]/20 border border-[#FFD34E]/40 text-[#FFD34E] flex items-center justify-center">
+          <div className="w-10 h-10 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] text-[#B80D27] flex items-center justify-center">
             <Tag className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base sm:text-lg font-extrabold text-white">
+            <h2 className="text-base sm:text-lg font-extrabold text-[#111111]">
               Pricing & Offers Management
             </h2>
-            <p className="text-xs text-white/65">
+            <p className="text-xs text-neutral-600">
               Manage the ₹99 Full Package Offer & promotional pricing. Expired offers automatically fall back to regular prices on the server.
             </p>
           </div>
@@ -1082,17 +1082,17 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
 
       {/* Live Storefront Effective Pricing Preview */}
       {effectivePricing && (
-        <div className="liquid-glass-master rounded-2xl p-4 sm:p-5 border border-[#FFD34E]/40 space-y-3">
+        <div className="liquid-glass-master rounded-2xl p-4 sm:p-5 border border-[#FECDD3] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-[#FFD34E]" />
-              <h3 className="text-sm font-bold text-white">Live Storefront Pricing Preview</h3>
+              <CheckCircle2 className="w-4 h-4 text-[#B80D27]" />
+              <h3 className="text-sm font-bold text-[#111111]">Live Storefront Pricing Preview</h3>
             </div>
             <span
               className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${
                 effectivePricing.offerActive
-                  ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/40'
-                  : 'bg-amber-500/20 text-amber-200 border-amber-400/40'
+                  ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                  : 'bg-amber-50 text-amber-800 border-amber-200'
               }`}
             >
               {effectivePricing.offerActive
@@ -1104,10 +1104,10 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
           </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-            <div className="p-3 rounded-xl bg-black/40 border border-white/15">
-              <span className="text-[11px] text-white/65 block">Compulsory Core (4)</span>
+            <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200">
+              <span className="text-[11px] text-neutral-600 block">Compulsory Core (4)</span>
               <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="text-lg font-black text-[#FFD34E] tabular-nums">
+                <span className="text-lg font-black text-[#111111] tabular-nums">
                   {formatInr(
                     effectivePricing.offerActive
                       ? effectivePricing.core.launchPrice
@@ -1115,17 +1115,17 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
                   )}
                 </span>
                 {effectivePricing.offerActive && (
-                  <span className="text-white/45 line-through">
+                  <span className="text-neutral-400 line-through">
                     {formatInr(effectivePricing.core.regularPrice)}
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-black/40 border border-white/15">
-              <span className="text-[11px] text-white/65 block">+ Language Add-on</span>
+            <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200">
+              <span className="text-[11px] text-neutral-600 block">+ Language Add-on</span>
               <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="text-lg font-black text-[#FFD34E] tabular-nums">
+                <span className="text-lg font-black text-[#111111] tabular-nums">
                   +{formatInr(
                     effectivePricing.offerActive
                       ? effectivePricing.language.launchPrice
@@ -1135,10 +1135,10 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-black/40 border border-white/15">
-              <span className="text-[11px] text-white/65 block">+ Specialization</span>
+            <div className="p-3 rounded-xl bg-neutral-50 border border-neutral-200">
+              <span className="text-[11px] text-neutral-600 block">+ Specialization</span>
               <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="text-lg font-black text-[#FFD34E] tabular-nums">
+                <span className="text-lg font-black text-[#111111] tabular-nums">
                   +{formatInr(
                     effectivePricing.offerActive
                       ? effectivePricing.specialization.launchPrice
@@ -1148,10 +1148,10 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
               </div>
             </div>
 
-            <div className="p-3 rounded-xl bg-[#970014]/50 border border-[#FFD34E]/50">
-              <span className="text-[11px] font-bold text-[#FFE7A3] block">Full Package Total</span>
+            <div className="p-3 rounded-xl bg-[#FFF5F6] border border-[#FECDD3]">
+              <span className="text-[11px] font-bold text-[#B80D27] block">Full Package Total</span>
               <div className="mt-1 flex items-baseline gap-1.5">
-                <span className="text-lg font-black text-[#FFD34E] tabular-nums">
+                <span className="text-lg font-black text-[#B80D27] tabular-nums">
                   {formatInr(
                     effectivePricing.offerActive
                       ? effectivePricing.fullPackageOfferPrice
@@ -1159,7 +1159,7 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
                   )}
                 </span>
                 {effectivePricing.offerActive && (
-                  <span className="text-white/45 line-through">
+                  <span className="text-neutral-400 line-through">
                     {formatInr(effectivePricing.fullPackageRegularPrice)}
                   </span>
                 )}
@@ -1182,58 +1182,58 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-1.5">
                     {offer.isFullPackageOffer && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFD34E]/20 text-[#FFD34E] border border-[#FFD34E]/40">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FFF1F2] text-[#B80D27] border border-[#FECDD3]">
                         Main Full Package Offer
                       </span>
                     )}
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-black/45 text-[#FFE7A3] border border-white/15">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 text-neutral-700 border border-neutral-200">
                       {offer.badgeText}
                     </span>
                   </div>
                   <span
-                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                    className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${
                       !offer.active
-                        ? 'bg-white/10 text-white/60'
+                        ? 'bg-neutral-100 text-neutral-600 border-neutral-200'
                         : isExpired
-                        ? 'bg-rose-500/20 text-rose-200 border border-rose-400/40'
-                        : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
+                        ? 'bg-red-50 text-red-700 border-red-200'
+                        : 'bg-emerald-50 text-emerald-700 border-emerald-200'
                     }`}
                   >
                     {!offer.active ? 'Inactive' : isExpired ? 'Expired' : 'Active'}
                   </span>
                 </div>
 
-                <h3 className="text-base font-bold text-white">{offer.title}</h3>
-                <p className="text-xs text-white/70">{offer.description || offer.bannerText}</p>
+                <h3 className="text-base font-bold text-[#111111]">{offer.title}</h3>
+                <p className="text-xs text-neutral-600">{offer.description || offer.bannerText}</p>
 
                 <div className="flex flex-wrap items-baseline gap-2 pt-1">
-                  <span className="text-2xl font-black text-[#FFD34E] tabular-nums">
+                  <span className="text-2xl font-black text-[#B80D27] tabular-nums">
                     {formatInr(offer.offerPrice)}
                   </span>
-                  <span className="text-sm text-white/45 line-through tabular-nums">
+                  <span className="text-sm text-neutral-400 line-through tabular-nums">
                     {formatInr(offer.regularPrice)}
                   </span>
-                  <span className="text-xs font-bold text-emerald-300">
+                  <span className="text-xs font-bold text-emerald-700">
                     ({offer.discountPercent}% OFF)
                   </span>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-[11px] text-white/65 pt-1">
-                  <Clock className="w-3.5 h-3.5 text-[#FFD34E]" />
+                <div className="flex items-center gap-1.5 text-[11px] text-neutral-600 pt-1">
+                  <Clock className="w-3.5 h-3.5 text-[#B80D27]" />
                   <span>
                     Valid: {formatDateIST(offer.startDate)} → {formatDateIST(offer.expiryDate)}
                   </span>
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-white/15 flex items-center justify-between gap-2">
+              <div className="pt-3 border-t border-neutral-200 flex items-center justify-between gap-2">
                 <button
                   type="button"
                   onClick={() => handleToggleActive(offer)}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold cursor-pointer border ${
                     offer.active
-                      ? 'text-amber-200 bg-amber-500/20 hover:bg-amber-500/30 border-amber-400/40'
-                      : 'text-emerald-300 bg-emerald-500/20 hover:bg-emerald-500/30 border-emerald-400/40'
+                      ? 'text-amber-800 bg-amber-50 hover:bg-amber-100 border-amber-200'
+                      : 'text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border-emerald-200'
                   }`}
                 >
                   {offer.active ? 'Deactivate' : 'Activate'}
@@ -1243,7 +1243,7 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setEditingOffer(offer)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-[#FFD34E] bg-[#FFD34E]/15 hover:bg-[#FFD34E]/25 border border-[#FFD34E]/35 cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-[#B80D27] bg-[#FFF1F2] hover:bg-[#FFE4E6] border border-[#FECDD3] cursor-pointer"
                   >
                     <Edit3 className="w-3.5 h-3.5" />
                     <span>Edit</span>
@@ -1251,7 +1251,7 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setDeleteTarget(offer)}
-                    className="p-1.5 rounded-xl text-rose-300 bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/35 cursor-pointer"
+                    className="p-1.5 rounded-xl text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer"
                     title="Delete Offer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -1265,16 +1265,16 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
 
       {/* Edit / Create Offer Modal */}
       {editingOffer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/80 backdrop-blur-md overflow-y-auto">
-          <div className="liquid-glass-master rounded-2xl max-w-lg w-full border border-[#FFE7A3]/35 shadow-2xl overflow-hidden text-left my-auto text-white">
-            <div className="px-5 py-4 bg-gradient-to-r from-[#970014] to-[#3D0009] border-b border-[#FFE7A3]/25 text-white flex items-center justify-between">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-black/55 backdrop-blur-sm overflow-y-auto">
+          <div className="bg-white rounded-2xl max-w-lg w-full border border-neutral-200 shadow-2xl overflow-hidden text-left my-auto text-[#111111]">
+            <div className="px-5 py-4 bg-gradient-to-r from-[#C8102E] to-[#9E0B22] text-white flex items-center justify-between">
               <h3 className="text-base font-extrabold">
                 {editingOffer.id ? 'Edit Offer' : 'Create Offer'}
               </h3>
               <button
                 type="button"
                 onClick={() => setEditingOffer(null)}
-                className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 cursor-pointer"
+                className="p-1.5 rounded-lg bg-white/15 hover:bg-white/25 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1282,132 +1282,132 @@ export const AdminOffersView: React.FC<AdminOffersViewProps> = ({
 
             <form onSubmit={handleSaveOffer} className="p-5 space-y-3.5">
               <div>
-                <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Offer Title *</label>
+                <label className="block text-[11px] font-bold text-neutral-700 mb-1">Offer Title *</label>
                 <input
                   type="text"
                   required
                   value={editingOffer.title || ''}
                   onChange={(e) => setEditingOffer({ ...editingOffer, title: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Discount Badge Text</label>
+                  <label className="block text-[11px] font-bold text-neutral-700 mb-1">Discount Badge Text</label>
                   <input
                     type="text"
                     value={editingOffer.badgeText || ''}
                     onChange={(e) => setEditingOffer({ ...editingOffer, badgeText: e.target.value })}
                     placeholder="Up to 34% OFF"
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Promo Banner Text</label>
+                  <label className="block text-[11px] font-bold text-neutral-700 mb-1">Promo Banner Text</label>
                   <input
                     type="text"
                     value={editingOffer.bannerText || ''}
                     onChange={(e) => setEditingOffer({ ...editingOffer, bannerText: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Regular Price (₹)</label>
+                  <label className="block text-[11px] font-bold text-neutral-700 mb-1">Regular Price (₹)</label>
                   <input
                     type="number"
                     min={1}
                     required
                     value={editingOffer.regularPrice ?? 149}
                     onChange={(e) => setEditingOffer({ ...editingOffer, regularPrice: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Offer Price (₹)</label>
+                  <label className="block text-[11px] font-bold text-neutral-700 mb-1">Offer Price (₹)</label>
                   <input
                     type="number"
                     min={1}
                     required
                     value={editingOffer.offerPrice ?? 99}
                     onChange={(e) => setEditingOffer({ ...editingOffer, offerPrice: Number(e.target.value) })}
-                    className="w-full px-3 py-2 text-xs font-bold rounded-xl bg-black/50 border border-white/20 text-[#FFD34E]"
+                    className="w-full px-3 py-2 text-xs font-bold rounded-xl bg-white border border-neutral-300 text-[#B80D27] focus:outline-none focus:border-[#B80D27]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Start Date</label>
+                  <label className="block text-[11px] font-bold text-neutral-700 mb-1">Start Date</label>
                   <input
                     type="date"
                     required
                     value={(editingOffer.startDate || '').slice(0, 10)}
                     onChange={(e) => setEditingOffer({ ...editingOffer, startDate: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white [color-scheme:dark]"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] [color-scheme:light] focus:outline-none focus:border-[#B80D27]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Expiry Date</label>
+                  <label className="block text-[11px] font-bold text-neutral-700 mb-1">Expiry Date</label>
                   <input
                     type="date"
                     required
                     value={(editingOffer.expiryDate || '').slice(0, 10)}
                     onChange={(e) => setEditingOffer({ ...editingOffer, expiryDate: e.target.value })}
-                    className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white [color-scheme:dark]"
+                    className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] [color-scheme:light] focus:outline-none focus:border-[#B80D27]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-[#FFE7A3] mb-1">Offer Description</label>
+                <label className="block text-[11px] font-bold text-neutral-700 mb-1">Offer Description</label>
                 <textarea
                   rows={2}
                   value={editingOffer.description || ''}
                   onChange={(e) => setEditingOffer({ ...editingOffer, description: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-xl bg-black/50 border border-white/20 text-white"
+                  className="w-full px-3 py-2 text-xs rounded-xl bg-white border border-neutral-300 text-[#111111] focus:outline-none focus:border-[#B80D27]"
                 />
               </div>
 
               <div className="flex flex-wrap items-center gap-4 pt-1 text-xs">
-                <label className="inline-flex items-center gap-2 font-semibold text-white cursor-pointer">
+                <label className="inline-flex items-center gap-2 font-semibold text-[#111111] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={editingOffer.active !== false}
                     onChange={(e) => setEditingOffer({ ...editingOffer, active: e.target.checked })}
-                    className="accent-[#FFD34E]"
+                    className="accent-[#B80D27]"
                   />
                   <span>Active Offer</span>
                 </label>
 
-                <label className="inline-flex items-center gap-2 font-semibold text-white cursor-pointer">
+                <label className="inline-flex items-center gap-2 font-semibold text-[#111111] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={Boolean(editingOffer.isFullPackageOffer)}
                     onChange={(e) =>
                       setEditingOffer({ ...editingOffer, isFullPackageOffer: e.target.checked })
                     }
-                    className="accent-[#FFD34E]"
+                    className="accent-[#B80D27]"
                   />
                   <span>Controls Main Package Pricing</span>
                 </label>
               </div>
 
-              <div className="p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-[11px] text-amber-200 flex items-start gap-2">
-                <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-[#FFD34E]" />
+              <div className="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-[11px] text-amber-800 flex items-start gap-2">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-600" />
                 <span>
                   After the expiry date passes, the server automatically reverts storefront checkout totals to the regular package price.
                 </span>
               </div>
 
-              <div className="flex justify-end gap-2 pt-2 border-t border-white/15">
+              <div className="flex justify-end gap-2 pt-2 border-t border-neutral-200">
                 <button
                   type="button"
                   onClick={() => setEditingOffer(null)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold text-white bg-white/10 hover:bg-white/20 cursor-pointer"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-neutral-700 bg-neutral-100 hover:bg-neutral-200 cursor-pointer"
                 >
                   Cancel
                 </button>

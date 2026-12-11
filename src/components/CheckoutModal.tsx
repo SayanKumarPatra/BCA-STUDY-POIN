@@ -162,7 +162,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       ctx.fillStyle = '#FFFFFF';
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      ctx.fillStyle = '#5F259F';
+      ctx.fillStyle = '#B80D27';
       ctx.font = 'bold 26px system-ui, -apple-system, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('BCA STUDY POINT', canvas.width / 2, 46);
@@ -325,12 +325,12 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
     <div
       className={
         isPage
-          ? 'min-h-[85vh] flex flex-col items-center justify-center p-3 sm:p-5 py-6'
-          : 'fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/85 backdrop-blur-md overflow-y-auto'
+          ? 'min-h-[82vh] flex flex-col items-center justify-center p-2.5 sm:p-4 py-4 bg-white text-[#111111]'
+          : 'fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-black/50 backdrop-blur-xs overflow-y-auto'
       }
     >
       {isPage && (
-        <div className="w-full max-w-md mb-3">
+        <div className="w-full max-w-md mb-2.5">
           <button
             onClick={() => {
               if (step === 'confirmed' && onConfirmedExit) {
@@ -339,16 +339,16 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 onClose();
               }
             }}
-            className="inline-flex items-center gap-1.5 text-xs text-[#FFE7A3] hover:text-white px-3.5 py-1.5 rounded-full bg-black/50 border border-[#FFE7A3]/30 transition-all cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B80D27] hover:bg-[#FFF1F2] px-3 py-1.5 rounded-lg bg-white border border-red-200 transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Return to Public Website</span>
+            <span>Return to Home</span>
           </button>
         </div>
       )}
 
-      {/* 2026 Liquid Glass Modal — Compact Single-Screen Fit */}
-      <div className="liquid-glass-master rounded-2xl sm:rounded-3xl max-w-md w-full max-h-[94vh] overflow-y-auto p-3.5 sm:p-4 border border-[#FFE7A3]/30 shadow-2xl relative text-left my-auto text-white">
+      {/* Clean White + Soft Red Compact Checkout Card */}
+      <div className="rounded-2xl max-w-md w-full max-h-[94vh] overflow-y-auto p-3.5 sm:p-4 bg-white border border-red-200 shadow-[0_6px_24px_rgba(185,28,28,0.08)] relative text-left my-auto text-[#111111]">
         {!isPage && (
           <button
             onClick={() => {
@@ -358,45 +358,45 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 onClose();
               }
             }}
-            className="absolute top-3 right-3 p-1 text-white/60 hover:text-white rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
+            className="absolute top-3 right-3 p-1 text-neutral-500 hover:text-[#B80D27] rounded-lg hover:bg-[#FFF1F2] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         )}
 
         {/* Compact Modal Header */}
-        <div className="flex items-center gap-2 mb-2 pb-2 border-b border-white/15">
+        <div className="flex items-center gap-2 mb-2.5 pb-2 border-b border-red-100">
           <img
             src={BRAND.logoUrl}
             alt="Logo"
-            className="w-8 h-8 rounded-full object-cover ring-2 ring-[#FFD34E]/60 shadow-xs"
+            className="w-8 h-8 rounded-full object-cover ring-1 ring-red-200 shadow-xs"
           />
           <div>
-            <h2 className="text-sm sm:text-base font-black text-white leading-tight">
+            <h2 className="text-sm sm:text-base font-extrabold text-[#111111] leading-tight">
               {step === 'confirmed'
                 ? 'Order Placed Successfully!'
                 : step === 'payment'
                 ? 'UPI QR Payment'
                 : 'Registration Required'}
             </h2>
-            <p className="text-[10.5px] text-[#FFE7A3]">
+            <p className="text-[10.5px] font-bold text-[#B80D27]">
               {selectedProducts.length} Subject(s) · Fixed Total: ₹{totalPayable}
             </p>
           </div>
         </div>
 
-        {/* STEP 1 (Fallback if reached without login): Prompt direct Registration / Login */}
+        {/* STEP 1 (Fallback if reached without login) */}
         {step === 'auth_required' && (
           <div className="space-y-3 py-1">
-            <div className="bg-black/40 p-3.5 rounded-2xl border border-[#FFE7A3]/35 space-y-2 text-center">
-              <div className="w-11 h-11 rounded-full bg-[#FFD34E]/15 border border-[#FFD34E]/45 text-[#FFD34E] flex items-center justify-center mx-auto">
+            <div className="bg-[#FFF5F6] p-3.5 rounded-xl border border-red-200 space-y-2 text-center">
+              <div className="w-10 h-10 rounded-full bg-white border border-red-200 text-[#B80D27] flex items-center justify-center mx-auto shadow-xs">
                 <UserPlus className="w-5 h-5" />
               </div>
-              <h3 className="text-sm font-black text-white">
+              <h3 className="text-sm font-extrabold text-[#111111]">
                 আগে রেজিস্ট্রেশন বা লগইন করুন
               </h3>
-              <p className="text-xs text-white/80 leading-relaxed">
-                অর্ডার করার আগে আপনার নাম, মোবাইল নম্বর ও ইমেইল আইডি দিয়ে একবার <strong className="text-[#FFD34E]">রেজিস্ট্রেশন</strong> করে নিন। এটি ফায়ারবেস ও লাইভ সার্ভারে সেভ থাকবে — পরে লগআউট হয়ে গেলেও শুধু <strong className="text-white">ইমেইল আইডি</strong> দিয়েই লগইন করতে পারবেন।
+              <p className="text-xs text-neutral-700 leading-relaxed">
+                অর্ডার করার আগে আপনার নাম, মোবাইল নম্বর ও ইমেইল আইডি দিয়ে একবার <strong className="text-[#B80D27]">রেজিস্ট্রেশন</strong> করে নিন। এটি ফায়ারবেস ও লাইভ সার্ভারে সেভ থাকবে — পরে লগআউট হয়ে গেলেও শুধু <strong className="text-[#111111]">ইমেইল আইডি</strong> দিয়েই লগইন করতে পারবেন।
               </p>
             </div>
 
@@ -404,7 +404,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenAuth && onOpenAuth(true)}
-                className="btn-gold-primary w-full py-2.5 rounded-full text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 shadow-md cursor-pointer"
+                className="btn-gold-primary w-full py-2.5 rounded-lg text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
               >
                 <UserPlus className="w-4 h-4 stroke-[2.5]" />
                 <span>Register Now (নতুন অ্যাকাউন্ট)</span>
@@ -412,7 +412,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenAuth && onOpenAuth(false)}
-                className="w-full py-2.5 rounded-full text-xs font-bold bg-white/10 hover:bg-white/20 text-white border border-white/20 cursor-pointer"
+                className="w-full py-2.5 rounded-lg text-xs font-bold bg-white hover:bg-[#FFF1F2] text-[#B80D27] border border-red-200 cursor-pointer"
               >
                 ইতিমধ্যে অ্যাকাউন্ট আছে? Login করুন
               </button>
@@ -420,48 +420,46 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
           </div>
         )}
 
-        {/* STEP 2: Single-Screen Compact PhonePe-Themed Fixed-Amount Payment */}
+        {/* STEP 2: Compact White + Soft Red Fixed-Amount Payment */}
         {step === 'payment' && (
-          <form onSubmit={handleConfirmPaymentSubmission} className="space-y-2">
+          <form onSubmit={handleConfirmPaymentSubmission} className="space-y-2.5">
             {errorMessage && (
-              <div className="p-2 bg-rose-950/80 border border-rose-500/50 rounded-xl text-[11px] text-rose-200">
+              <div className="p-2 bg-red-50 border border-red-300 rounded-lg text-[11px] font-semibold text-[#9E0B22]">
                 {errorMessage}
               </div>
             )}
 
             {/* Ultra-Compact Verified Student Strip */}
-            <div className="px-2.5 py-1 rounded-lg bg-black/40 border border-emerald-400/35 flex items-center justify-between gap-2 text-[10.5px]">
-              <span className="text-emerald-200 font-semibold truncate">
+            <div className="px-2.5 py-1.5 rounded-lg bg-[#F0FDF4] border border-emerald-200 flex items-center justify-between gap-2 text-[10.5px]">
+              <span className="text-[#15803D] font-bold truncate">
                 ✓ {activeName} · {activeMobile || activeEmail}
               </span>
-              <span className="text-[10px] text-[#FFE7A3] font-bold shrink-0">
+              <span className="text-[10px] text-[#B80D27] font-extrabold shrink-0">
                 {packagePricing.totalPdfs} Subjects
               </span>
             </div>
 
-            {/* PhonePe Purple Theme Compact Fixed-Amount QR Card (Fits One Screen) */}
-            <div className="bg-gradient-to-br from-[#5F259F] via-[#4A1A82] to-[#2F0D57] p-2.5 sm:p-3 rounded-2xl border border-[#C4B5FD]/40 shadow-xl space-y-2">
-              {/* Top Row: Fixed Amount + PhonePe-Style Verified Badge */}
-              <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-white/15">
+            {/* Clean White + Soft Pink Fixed-Amount QR Card */}
+            <div className="bg-[#FFF5F6] p-2.5 sm:p-3 rounded-xl border border-red-200 space-y-2">
+              <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-red-200/70">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[10.5px] text-purple-100/85 font-bold">Pay Fixed:</span>
-                  <span className="text-xl font-black text-white tabular-nums leading-none">
+                  <span className="text-[10.5px] text-neutral-600 font-bold">Pay Fixed:</span>
+                  <span className="text-xl font-black text-[#B80D27] tabular-nums leading-none">
                     ₹{totalPayable}
                   </span>
-                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-400/20 text-emerald-200 border border-emerald-300/40">
+                  <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-emerald-50 text-[#15803D] border border-emerald-300">
                     <Lock className="w-2.5 h-2.5" />
                     <span>Fixed</span>
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-white/15 text-white border border-white/25">
-                  <ShieldCheck className="w-3 h-3 text-emerald-300 shrink-0" />
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-white text-[#111111] border border-red-200">
+                  <ShieldCheck className="w-3 h-3 text-[#16A34A] shrink-0" />
                   <span>BCA Study Point</span>
                 </span>
               </div>
 
-              {/* Side-by-Side QR Scanner + Download & Copy Controls (Saves Vertical Height) */}
-              <div className="flex items-center gap-2.5 bg-black/25 p-2 rounded-xl border border-white/15">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 bg-white p-1.5 rounded-xl shrink-0 shadow-lg ring-2 ring-white/80">
+              <div className="flex items-center gap-2.5 bg-white p-2 rounded-lg border border-red-100">
+                <div className="w-28 h-28 sm:w-32 sm:h-32 bg-white p-1.5 rounded-lg shrink-0 border border-neutral-200 shadow-xs">
                   <img
                     src={activeQrSrc}
                     alt={`Scan UPI QR to Pay Fixed ₹${totalPayable}`}
@@ -470,32 +468,32 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                 </div>
 
                 <div className="flex-1 min-w-0 space-y-1.5">
-                  <p className="text-[10.5px] font-bold text-purple-100 leading-tight">
-                    স্ক্যান করলেই <span className="text-[#FFD34E]">₹{totalPayable} ফিক্সড</span> দেখাবে (এডিট হবে না)
+                  <p className="text-[10.5px] font-bold text-[#111111] leading-tight">
+                    স্ক্যান করলেই <span className="text-[#B80D27] font-extrabold">₹{totalPayable} ফিক্সড</span> দেখাবে (এডিট হবে না)
                   </p>
-                  <p className="text-[9.5px] text-purple-200/80 leading-tight">
+                  <p className="text-[9.5px] text-neutral-600 leading-tight">
                     PhonePe / GPay / Paytm দিয়ে স্ক্যান বা Gallery থেকে পেমেন্ট করুন।
                   </p>
 
                   <button
                     type="button"
                     onClick={handleDownloadQr}
-                    className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-purple-50 active:scale-[0.99] text-[#5F259F] text-[11px] font-black shadow-md cursor-pointer transition-all"
+                    className="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#FFF1F2] hover:bg-red-100 text-[#B80D27] border border-red-200 text-[11px] font-extrabold cursor-pointer transition-colors"
                   >
-                    {qrDownloaded ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Download className="w-3.5 h-3.5" />}
+                    {qrDownloaded ? <Check className="w-3.5 h-3.5 text-[#16A34A]" /> : <Download className="w-3.5 h-3.5" />}
                     <span>{qrDownloaded ? 'QR Saved!' : `Download QR (₹${totalPayable})`}</span>
                   </button>
 
-                  <div className="flex items-center justify-between gap-1 bg-black/40 px-2 py-1 rounded-lg border border-white/15">
-                    <code className="text-[9.5px] font-mono font-bold text-purple-100 truncate select-all">
+                  <div className="flex items-center justify-between gap-1 bg-neutral-50 px-2 py-1 rounded-lg border border-neutral-200">
+                    <code className="text-[9.5px] font-mono font-bold text-neutral-800 truncate select-all">
                       {OFFICIAL_UPI_ID}
                     </code>
                     <button
                       type="button"
                       onClick={handleCopyUpi}
-                      className="px-1.5 py-0.5 bg-white/15 hover:bg-white/25 text-white rounded text-[9.5px] font-bold flex items-center gap-0.5 shrink-0 cursor-pointer"
+                      className="px-1.5 py-0.5 bg-white hover:bg-[#FFF1F2] text-[#B80D27] border border-red-200 rounded text-[9.5px] font-bold flex items-center gap-0.5 shrink-0 cursor-pointer"
                     >
-                      {copiedUpi ? <Check className="w-2.5 h-2.5 text-emerald-300" /> : <Copy className="w-2.5 h-2.5" />}
+                      {copiedUpi ? <Check className="w-2.5 h-2.5 text-[#16A34A]" /> : <Copy className="w-2.5 h-2.5" />}
                       <span>{copiedUpi ? 'Copied' : 'Copy'}</span>
                     </button>
                   </div>
@@ -504,10 +502,10 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
             </div>
 
             {/* Compact Single-Row Screenshot Upload + WhatsApp Verification */}
-            <div className="bg-black/40 p-2 rounded-xl border border-[#FFE7A3]/20 space-y-1.5">
+            <div className="bg-neutral-50 p-2 rounded-xl border border-neutral-200 space-y-1.5">
               <div className="flex items-center justify-between gap-2">
-                <label className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold bg-white/10 hover:bg-white/20 border border-white/20 text-white cursor-pointer truncate">
-                  <Upload className="w-3 h-3 text-[#FFD34E] shrink-0" />
+                <label className="flex-1 inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold bg-white hover:bg-[#FFF1F2] border border-neutral-300 text-[#111111] cursor-pointer truncate">
+                  <Upload className="w-3 h-3 text-[#C8102E] shrink-0" />
                   <span className="truncate">
                     {isUploadingScreenshot
                       ? 'Uploading...'
@@ -530,7 +528,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold bg-[#25D366]/20 hover:bg-[#25D366]/30 border border-[#25D366]/40 text-[#25D366] shrink-0"
+                  className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg text-[10.5px] font-bold bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-[#15803D] shrink-0"
                 >
                   <MessageSquare className="w-3 h-3" />
                   <span>WhatsApp</span>
@@ -542,9 +540,9 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                   <img
                     src={paymentScreenshotUrl}
                     alt="Uploaded Payment Screenshot"
-                    className="w-9 h-9 rounded-md object-cover border border-[#FFD34E]/50"
+                    className="w-9 h-9 rounded-md object-cover border border-emerald-300"
                   />
-                  <span className="text-[10px] text-emerald-300 font-semibold">
+                  <span className="text-[10px] text-[#15803D] font-bold">
                     ✓ Screenshot attached to order
                   </span>
                 </div>
@@ -556,14 +554,14 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="py-2 px-3 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs font-bold cursor-pointer"
+                className="py-2 px-3 rounded-lg bg-white hover:bg-neutral-100 text-neutral-700 border border-neutral-300 text-xs font-bold cursor-pointer"
               >
                 Back
               </button>
               <button
                 type="submit"
                 disabled={isSubmitting || isUploadingScreenshot}
-                className="btn-gold-primary flex-1 py-2 rounded-full text-xs font-black shadow-md cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
+                className="btn-gold-primary flex-1 py-2 rounded-lg text-xs font-extrabold cursor-pointer flex items-center justify-center gap-1.5 disabled:opacity-60"
               >
                 {isSubmitting ? <span>Submitting...</span> : <span>I Have Paid — Submit Order</span>}
               </button>
@@ -574,26 +572,26 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
         {/* STEP 3: Clean Confirmation */}
         {step === 'confirmed' && (
           <div className="text-center py-2 space-y-3">
-            <div className="w-12 h-12 bg-emerald-500/20 border border-emerald-500/50 rounded-full flex items-center justify-center mx-auto text-emerald-400">
+            <div className="w-12 h-12 bg-emerald-50 border border-emerald-300 rounded-full flex items-center justify-center mx-auto text-[#16A34A]">
               <CheckCircle2 className="w-6 h-6" />
             </div>
 
             <div>
-              <h3 className="text-base font-black text-white">Order Submitted!</h3>
-              <p className="text-xs text-[#FFE7A3] mt-0.5">
-                Order ID: <span className="font-mono font-bold text-white">{generatedOrderId}</span>
+              <h3 className="text-base font-extrabold text-[#111111]">Order Submitted!</h3>
+              <p className="text-xs text-neutral-600 mt-0.5">
+                Order ID: <span className="font-mono font-extrabold text-[#B80D27]">{generatedOrderId}</span>
               </p>
-              <p className="text-[11px] text-white/75 mt-1 leading-relaxed">
-                আপনার অর্ডারটি সাবমিট হয়েছে। পেমেন্ট স্ক্রিনশট নিচের WhatsApp বাটনে ক্লিক করে <strong>{WHATSAPP_PHONE}</strong> নম্বরে পাঠিয়ে দিন—অ্যাডমিন চেক করে অ্যাক্সেস চালু করে দেবেন।
+              <p className="text-[11px] text-neutral-700 mt-1 leading-relaxed">
+                আপনার অর্ডারটি সাবমিট হয়েছে। পেমেন্ট স্ক্রিনশট নিচের WhatsApp বাটনে ক্লিক করে <strong className="text-[#111111]">{WHATSAPP_PHONE}</strong> নম্বরে পাঠিয়ে দিন—অ্যাডমিন চেক করে অ্যাক্সেস চালু করে দেবেন।
               </p>
             </div>
 
-            <div className="flex flex-col gap-2 pt-2">
+            <div className="flex flex-col gap-2 pt-1">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-2.5 rounded-full bg-[#25D366] hover:bg-[#22c55e] text-[#052e16] text-xs font-black inline-flex items-center justify-center gap-1.5 shadow-md"
+                className="w-full py-2.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-extrabold inline-flex items-center justify-center gap-1.5 shadow-xs"
               >
                 <Phone className="w-3.5 h-3.5" />
                 <span>Send Payment Screenshot on WhatsApp ({WHATSAPP_PHONE})</span>
@@ -607,7 +605,7 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
                     onClose();
                   }
                 }}
-                className="btn-gold-primary w-full py-2.5 rounded-full text-xs font-black cursor-pointer shadow-md"
+                className="btn-gold-primary w-full py-2.5 rounded-lg text-xs font-extrabold cursor-pointer"
               >
                 Go to My Notes
               </button>
