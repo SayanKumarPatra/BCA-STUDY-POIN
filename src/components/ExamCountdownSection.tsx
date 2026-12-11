@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import {
   BCA_3RD_SEM_EXAM_SCHEDULE_2026,
   computeExamScheduleSnapshot,
@@ -10,6 +11,7 @@ function padTwo(value: number): string {
 
 export const ExamCountdownSection: React.FC = () => {
   const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const [isMobileScheduleOpen, setIsMobileScheduleOpen] = useState<boolean>(false);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -110,18 +112,48 @@ export const ExamCountdownSection: React.FC = () => {
           )}
         </div>
 
-        {/* Compact Examination Schedule Table (Mobile Horizontal Scroll Safe, Zero Truncation) */}
-        <div className="px-2 py-2 sm:px-4 sm:py-2.5 bg-white">
-          <div className="flex items-center justify-between gap-2 mb-1.5 px-0.5">
-            <h2 className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wide text-black">
+        {/* Compact Examination Schedule Table (Collapsible Accordion on Mobile, Always Open on Desktop) */}
+        <div className="px-2 py-1.5 sm:px-4 sm:py-2.5 bg-white">
+          {/* Mobile Accordion Trigger Button (Collapsed by Default) */}
+          <button
+            type="button"
+            onClick={() => setIsMobileScheduleOpen((prev) => !prev)}
+            aria-expanded={isMobileScheduleOpen}
+            aria-controls="exam-schedule-table-panel"
+            className="md:hidden w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg border border-red-200 bg-red-50/60 hover:bg-red-50 active:bg-red-100/70 transition-colors cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-[#9E0B22]"
+          >
+            <span className="text-xs font-extrabold tracking-wide text-black">
+              Examination Schedule{' '}
+              <span className="text-[#9E0B22]">(2026)</span>
+            </span>
+            <ChevronDown
+              aria-hidden="true"
+              className={`w-4 h-4 text-[#9E0B22] shrink-0 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+                isMobileScheduleOpen ? 'rotate-180' : 'rotate-0'
+              }`}
+            />
+          </button>
+
+          {/* Desktop Static Header (Unchanged Desktop Layout) */}
+          <div className="hidden md:flex items-center justify-between gap-2 mb-1.5 px-0.5">
+            <h2 className="text-xs font-extrabold uppercase tracking-wide text-black">
               Examination Schedule <span className="text-[#9E0B22]">(2026)</span>
             </h2>
-            <span className="text-[10px] sm:text-[11px] font-semibold text-neutral-500">
+            <span className="text-[11px] font-semibold text-neutral-500">
               Time: 11:00 AM · 6 Papers
             </span>
           </div>
 
-          <div className="overflow-x-auto rounded-lg border border-neutral-200">
+          <div
+            id="exam-schedule-table-panel"
+            className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none md:block ${
+              isMobileScheduleOpen
+                ? 'grid-rows-[1fr] opacity-100 mt-2 md:mt-0'
+                : 'grid-rows-[0fr] opacity-0 pointer-events-none md:opacity-100 md:pointer-events-auto'
+            }`}
+          >
+            <div className="overflow-hidden md:overflow-visible">
+              <div className="overflow-x-auto rounded-lg border border-neutral-200">
             <table className="w-full min-w-[540px] border-collapse text-left bg-white">
               <thead>
                 <tr className="bg-[#9E0B22] text-white text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wide">
@@ -213,6 +245,8 @@ export const ExamCountdownSection: React.FC = () => {
                 })}
               </tbody>
             </table>
+              </div>
+            </div>
           </div>
         </div>
       </div>
