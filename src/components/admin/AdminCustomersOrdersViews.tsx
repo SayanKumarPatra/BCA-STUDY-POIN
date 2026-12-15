@@ -11,8 +11,78 @@ import {
   Calendar,
 } from 'lucide-react';
 import type { CustomerSummary, Order } from '../../types';
+import { LANGUAGE_SUBJECT_IDS, SPECIALIZATION_SUBJECT_IDS } from '../../constants/packageConfig';
+import { FALLBACK_PRODUCTS } from '../../constants/fallbackProducts';
 import { exportCsv, formatDateIST, formatDateTimeIST, formatInr } from './adminTypes';
 import { OrderStatusBadge } from './AdminModals';
+
+const FRIENDLY_PAPER_NAMES: Record<string, string> = {
+  'prod-bca-aec3-bengali': 'Bengali AEC-3',
+  'prod-bca-aec3-sanskrit': 'Sanskrit AEC-3',
+  'prod-spec-ai': 'Artificial Intelligence (AI)',
+  'prod-spec-ml': 'Machine Learning (ML)',
+  'prod-spec-ds': 'Data Science (DS)',
+  'prod-spec-cs': 'Cyber Security (CS)',
+  'prod-spec-iot': 'ITES & IoT (ITES)',
+};
+
+const LANGUAGE_ID_SET = new Set<string>(LANGUAGE_SUBJECT_IDS);
+const SPECIALIZATION_ID_SET = new Set<string>(SPECIALIZATION_SUBJECT_IDS);
+const FALLBACK_PRODUCT_MAP = new Map(FALLBACK_PRODUCTS.map((p) => [p.id, p]));
+
+function getOrderPaperColumns(order: Order): { languagePaper: string; specializationPaper: string } {
+  const languagePapers: string[] = [];
+  const specializationPapers: string[] = [];
+  const seenLang = new Set<string>();
+  const seenSpec = new Set<string>();
+
+  const classifyAndAdd = (productId: string, subjectCode?: string, subjectName?: string) => {
+    const id = (productId || '').trim();
+    const code = (subjectCode || '').trim().toUpperCase();
+    const name = (subjectName || '').trim();
+    const nameUpper = name.toUpperCase();
+    const fallback = FALLBACK_PRODUCT_MAP.get(id);
+    const label = FRIENDLY_PAPER_NAMES[id] || name || fallback?.subjectName || code || id;
+
+    const isLanguage =
+      LANGUAGE_ID_SET.has(id) ||
+      id.includes('aec3') ||
+      code.startsWith('AEC') ||
+      nameUpper.includes('BENGALI') ||
+      nameUpper.includes('SANSKRIT');
+
+    const isSpecialization =
+      SPECIALIZATION_ID_SET.has(id) ||
+      id.startsWith('prod-spec-') ||
+      code.startsWith('SPEC') ||
+      fallback?.paperType === 'specialization';
+
+    if (isLanguage && label && !seenLang.has(label.toLowerCase())) {
+      seenLang.add(label.toLowerCase());
+      languagePapers.push(label);
+    }
+    if (isSpecialization && label && !seenSpec.has(label.toLowerCase())) {
+      seenSpec.add(label.toLowerCase());
+      specializationPapers.push(label);
+    }
+  };
+
+  (order.items || []).forEach((it) => {
+    classifyAndAdd(it.productId, it.subjectCode, it.subjectName);
+  });
+
+  if (languagePapers.length === 0 || specializationPapers.length === 0) {
+    (order.selectedProductIds || []).forEach((pid) => {
+      const fb = FALLBACK_PRODUCT_MAP.get(pid);
+      classifyAndAdd(pid, fb?.subjectCode, fb?.subjectName);
+    });
+  }
+
+  return {
+    languagePaper: languagePapers.join(', '),
+    specializationPaper: specializationPapers.join(', '),
+  };
+}
 
 interface AdminOrdersViewProps {
   orders: Order[];
@@ -100,19 +170,37 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
   const handleExport = () => {
     exportCsv(
       `bca_orders_${new Date().toISOString().slice(0, 10)}.csv`,
-      ['Order ID', 'Date', 'Customer Name', 'Mobile', 'Email', 'Subjects', 'Package', 'Reference', 'Amount', 'Status'],
-      filtered.map((o) => [
-        o.orderId,
-        formatDateTimeIST(o.createdAt),
-        o.studentName,
-        o.studentMobile || '',
-        o.studentEmail || '',
-        (o.items || []).map((i) => i.subjectCode || i.subjectName).join('; '),
-        o.packageName || 'Custom Selection',
-        o.paymentReference || 'Screenshot',
-        o.totalAmount,
-        o.paymentStatus,
-      ])
+      [
+        'Order ID',
+        'Date',
+        'Customer Name',
+        'Language Paper',
+        'Specialization Paper',
+        'Mobile',
+        'Email',
+        'Subjects',
+        'Package',
+        'Reference',
+        'Amount',
+        'Status',
+      ],
+      filtered.map((o) => {
+        const { languagePaper, specializationPaper } = getOrderPaperColumns(o);
+        return [
+          o.orderId,
+          formatDateTimeIST(o.createdAt),
+          o.studentName,
+          languagePaper || '—',
+          specializationPaper || '—',
+          o.studentMobile || '',
+          o.studentEmail || '',
+          (o.items || []).map((i) => i.subjectCode || i.subjectName).join('; '),
+          o.packageName || 'Custom Selection',
+          o.paymentReference || 'Screenshot',
+          o.totalAmount,
+          o.paymentStatus,
+        ];
+      })
     );
   };
 
@@ -221,120 +309,161 @@ export const AdminOrdersView: React.FC<AdminOrdersViewProps> = ({
       {/* Viewport-Safe Orders List */}
       <div className="liquid-glass-card rounded-2xl overflow-hidden">
         {/* Desktop Header Bar */}
-        <div className="hidden xl:grid xl:grid-cols-12 gap-3 px-4 py-3 bg-[#FFF5F6] border-b border-red-100 text-[11px] font-bold uppercase tracking-wider text-[#9E0B22]">
-          <div className="col-span-3">Order &amp; Date</div>
-          <div className="col-span-3">Customer</div>
-          <div className="col-span-3">Subjects &amp; Proof</div>
-          <div className="col-span-1 text-right">Amount</div>
-          <div className="col-span-2 text-right">Status &amp; Actions</div>
+        <div className="hidden xl:flex xl:items-center gap-3 px-4 py-3 bg-[#FFF5F6] border-b border-red-100 text-[11px] font-bold uppercase tracking-wider text-[#9E0B22]">
+          <div className="flex-1 min-w-0 grid grid-cols-12 gap-2.5 items-center">
+            <div className="col-span-2">Order &amp; Date</div>
+            <div className="col-span-2">Customer</div>
+            <div className="col-span-2">Language Paper</div>
+            <div className="col-span-2">Specialization Paper</div>
+            <div className="col-span-3">Subjects &amp; Proof</div>
+            <div className="col-span-1 text-right">Amount</div>
+          </div>
+          <div className="w-[210px] shrink-0 text-right">Status &amp; Actions</div>
         </div>
 
         <div className="divide-y divide-neutral-200">
-          {filtered.map((ord) => (
-            <div
-              key={ord.orderId}
-              onClick={() => onSelectOrder(ord)}
-              className="p-3.5 sm:px-4 sm:py-3.5 hover:bg-[#FFF5F6]/70 cursor-pointer transition-colors flex flex-col md:flex-row md:items-center justify-between gap-3"
-            >
-              {/* Left 100%-contained Info Grid */}
-              <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-10 gap-2.5 items-center">
-                {/* Order ID + Date */}
-                <div className="xl:col-span-3 min-w-0">
-                  <div className="font-mono font-bold text-xs text-[#B80D27] truncate">{ord.orderId}</div>
-                  <div className="text-[11px] text-neutral-500 truncate">{formatDateTimeIST(ord.createdAt)}</div>
-                </div>
-
-                {/* Customer */}
-                <div className="xl:col-span-3 min-w-0">
-                  <div className="font-bold text-xs text-[#111111] truncate">{ord.studentName}</div>
-                  <div className="text-[11px] text-neutral-500 truncate">
-                    {ord.studentMobile || '—'} · {ord.studentEmail || '—'}
+          {filtered.map((ord) => {
+            const { languagePaper, specializationPaper } = getOrderPaperColumns(ord);
+            return (
+              <div
+                key={ord.orderId}
+                onClick={() => onSelectOrder(ord)}
+                className="p-3.5 sm:px-4 sm:py-3.5 hover:bg-[#FFF5F6]/70 cursor-pointer transition-colors flex flex-col xl:flex-row xl:items-center justify-between gap-3"
+              >
+                {/* Left 100%-contained Info Grid */}
+                <div className="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-12 gap-2.5 items-center">
+                  {/* Order ID + Date */}
+                  <div className="xl:col-span-2 min-w-0">
+                    <div className="font-mono font-bold text-xs text-[#B80D27] truncate">{ord.orderId}</div>
+                    <div className="text-[11px] text-neutral-500 truncate">{formatDateTimeIST(ord.createdAt)}</div>
                   </div>
-                </div>
 
-                {/* Subjects + Verification */}
-                <div className="xl:col-span-3 min-w-0">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="font-semibold text-xs text-[#111111] truncate">
-                      {ord.packageName || `${ord.items?.length || 0} Subject(s)`}
-                    </span>
-                    {ord.paymentScreenshotUrl ? (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-                        Screenshot
+                  {/* Customer */}
+                  <div className="xl:col-span-2 min-w-0">
+                    <div className="font-bold text-xs text-[#111111] truncate">{ord.studentName}</div>
+                    <div className="text-[11px] text-neutral-500 truncate">
+                      {ord.studentMobile || '—'} · {ord.studentEmail || '—'}
+                    </div>
+                  </div>
+
+                  {/* Language Paper */}
+                  <div className="xl:col-span-2 min-w-0">
+                    <div className="xl:hidden text-[10px] font-bold uppercase tracking-wide text-neutral-500 mb-0.5">
+                      Language Paper
+                    </div>
+                    {languagePaper ? (
+                      <span
+                        title={languagePaper}
+                        className="inline-block max-w-full truncate px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200"
+                      >
+                        {languagePaper}
                       </span>
                     ) : (
-                      <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-neutral-100 text-neutral-700 border border-neutral-200 truncate max-w-[110px]">
-                        {ord.paymentReference || 'Manual'}
-                      </span>
+                      <span className="text-xs text-neutral-400 font-medium">—</span>
                     )}
                   </div>
-                  <div className="text-[11px] text-neutral-500 truncate mt-0.5">
-                    {(ord.items || []).map((i) => i.subjectCode || i.subjectName).join(', ')}
+
+                  {/* Specialization Paper */}
+                  <div className="xl:col-span-2 min-w-0">
+                    <div className="xl:hidden text-[10px] font-bold uppercase tracking-wide text-neutral-500 mb-0.5">
+                      Specialization Paper
+                    </div>
+                    {specializationPaper ? (
+                      <span
+                        title={specializationPaper}
+                        className="inline-block max-w-full truncate px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200"
+                      >
+                        {specializationPaper}
+                      </span>
+                    ) : (
+                      <span className="text-xs text-neutral-400 font-medium">—</span>
+                    )}
+                  </div>
+
+                  {/* Subjects + Verification */}
+                  <div className="xl:col-span-3 min-w-0">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="font-semibold text-xs text-[#111111] truncate">
+                        {ord.packageName || `${ord.items?.length || 0} Subject(s)`}
+                      </span>
+                      {ord.paymentScreenshotUrl ? (
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+                          Screenshot
+                        </span>
+                      ) : (
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-neutral-100 text-neutral-700 border border-neutral-200 truncate max-w-[110px]">
+                          {ord.paymentReference || 'Manual'}
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[11px] text-neutral-500 truncate mt-0.5">
+                      {(ord.items || []).map((i) => i.subjectCode || i.subjectName).join(', ')}
+                    </div>
+                  </div>
+
+                  {/* Amount + Status (Compact) */}
+                  <div className="xl:col-span-1 flex sm:flex-col items-center sm:items-end justify-between gap-1 min-w-0">
+                    <span className="font-black text-sm text-[#111111] tabular-nums">
+                      {formatInr(ord.totalAmount)}
+                    </span>
+                    <div className="xl:hidden">
+                      <OrderStatusBadge status={ord.paymentStatus} />
+                    </div>
                   </div>
                 </div>
 
-                {/* Amount + Status (Compact) */}
-                <div className="xl:col-span-1 flex sm:flex-col items-center sm:items-end justify-between gap-1 min-w-0">
-                  <span className="font-black text-sm text-[#111111] tabular-nums">
-                    {formatInr(ord.totalAmount)}
-                  </span>
-                  <div className="xl:hidden">
+                {/* Right Pinned Status + Action Buttons */}
+                <div
+                  className="xl:w-[210px] shrink-0 flex flex-wrap items-center justify-between xl:justify-end gap-1.5 pt-2.5 xl:pt-0 border-t xl:border-t-0 border-neutral-200"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <div className="hidden xl:block mr-1">
                     <OrderStatusBadge status={ord.paymentStatus} />
                   </div>
-                </div>
-              </div>
 
-              {/* Right Pinned Status + Action Buttons */}
-              <div
-                className="shrink-0 flex flex-wrap items-center justify-between md:justify-end gap-1.5 pt-2.5 md:pt-0 border-t md:border-t-0 border-neutral-200"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <div className="hidden xl:block mr-1">
-                  <OrderStatusBadge status={ord.paymentStatus} />
-                </div>
-
-                <div className="inline-flex flex-wrap items-center gap-1.5 ml-auto">
-                  <button
-                    type="button"
-                    onClick={() => onSelectOrder(ord)}
-                    className="p-1.5 rounded-lg text-neutral-700 bg-neutral-100 hover:bg-neutral-200 cursor-pointer"
-                    title="Order Details"
-                  >
-                    <Eye className="w-3.5 h-3.5" />
-                  </button>
-                  {ord.paymentStatus !== 'verified' && (
+                  <div className="inline-flex flex-wrap items-center gap-1.5 ml-auto">
                     <button
                       type="button"
-                      onClick={() => onApproveOrder(ord.orderId)}
-                      className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 cursor-pointer"
-                      title="Approve Order"
+                      onClick={() => onSelectOrder(ord)}
+                      className="p-1.5 rounded-lg text-neutral-700 bg-neutral-100 hover:bg-neutral-200 cursor-pointer"
+                      title="Order Details"
                     >
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span className="hidden sm:inline">Approve</span>
+                      <Eye className="w-3.5 h-3.5" />
                     </button>
-                  )}
-                  {ord.paymentStatus !== 'rejected' && ord.paymentStatus !== 'failed' && (
+                    {ord.paymentStatus !== 'verified' && (
+                      <button
+                        type="button"
+                        onClick={() => onApproveOrder(ord.orderId)}
+                        className="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 cursor-pointer"
+                        title="Approve Order"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <span className="hidden sm:inline">Approve</span>
+                      </button>
+                    )}
+                    {ord.paymentStatus !== 'rejected' && ord.paymentStatus !== 'failed' && (
+                      <button
+                        type="button"
+                        onClick={() => onRejectOrderClick(ord)}
+                        className="p-1.5 rounded-lg text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 cursor-pointer"
+                        title="Reject Order"
+                      >
+                        <XCircle className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => onRejectOrderClick(ord)}
-                      className="p-1.5 rounded-lg text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200 cursor-pointer"
-                      title="Reject Order"
+                      onClick={() => onDeleteOrderClick(ord)}
+                      className="p-1.5 rounded-lg text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer"
+                      title="Delete Order"
                     >
-                      <XCircle className="w-3.5 h-3.5" />
+                      <Trash2 className="w-3.5 h-3.5" />
                     </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={() => onDeleteOrderClick(ord)}
-                    className="p-1.5 rounded-lg text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 cursor-pointer"
-                    title="Delete Order"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
 
           {filtered.length === 0 && (
             <div className="py-12 text-center text-xs text-neutral-500">
